@@ -42,7 +42,7 @@ They also work without Claude, from `en/lean-token/scripts/`. Python 3.8 or late
 | `plusieurs.py` | Several tests at once, with a correct exit code | `python3 plusieurs.py -j 3 --attendu DONE -- "python3 tests/a.py" "python3 tests/b.py"` |
 | `avant-apres.py` | Says whether the speedup is real and the result unchanged | `python3 avant-apres.py --avant "python3 old.py" --apres "python3 new.py" --sortie-identique` |
 | `ou-partent-les-tokens.py` | Reread or written, agents or main session, day by day | `python3 ou-partent-les-tokens.py ./TRANSCRIPT_FOLDER` |
-| `memoire-perdue.py` | What waiting costs: context paid again once the cache has expired | `python3 memoire-perdue.py ./TRANSCRIPT_FOLDER` |
+| `memoire-perdue.py` | What waiting costs: context paid again once the cache has expired | `python3 memoire-perdue.py ./TRANSCRIPT_FOLDER --jours 7` |
 | `vieilles-sorties.py` | How much of what is reread comes from old command outputs, plus repeated and failed calls | `python3 vieilles-sorties.py ./TRANSCRIPT_FOLDER` |
 | `ce-qui-reste.py` | Which written lines are still there, and which were overwritten | `python3 ce-qui-reste.py GIT_FOLDER` |
 | `cout-par-tache.py` | What a finished task really costs, rework included | `python3 cout-par-tache.py TASKS.jsonl TRANSCRIPT_FOLDER` |

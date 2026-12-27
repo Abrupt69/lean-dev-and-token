@@ -2,7 +2,7 @@
 """ou-passe-le-temps.py : où part le temps d'un développement, avant de toucher à quoi que ce soit.
 
   1. Transcriptions d'agents (fichiers .jsonl de Claude Code, ou dossiers qui en contiennent)
-       ou-passe-le-temps.py DOSSIER_OU_FICHIER... [--depuis HEURES]
+       ou-passe-le-temps.py DOSSIER_OU_FICHIER... [--jours N | --depuis HEURES]
   2. Sans transcription : chronométrer ses commandes, puis lire la liste
        ou-passe-le-temps.py --note temps.tsv -- COMMANDE...      (rend le code de la commande)
        ou-passe-le-temps.py temps.tsv
@@ -12,13 +12,15 @@
 
   --essais "expression"      ce qui lance les essais dans CE projet (le moteur, un script maison…), répétable
   --regle "nom=expression"   classer d'abord ainsi les commandes qui contiennent l'expression (répétable)
-  --depuis HEURES            seulement les fichiers modifiés depuis ce nombre d'heures
+  --jours N, --depuis HEURES seulement ce qui s'est passé dans cette période (une liste : si le fichier a changé depuis)
   --longues N                nombre de commandes longues affichées (8)
 
 Le classement se fait par mots-clés : il est approximatif. Donner --essais et --regle pour les outils du projet,
 puis regarder la liste des plus longues pour voir si elles sont bien rangées.
-Compté comme attente : aussi le temps d'une autorisation à donner. Ce qui tourne en arrière-plan n'est pas
-compté comme attente, sauf si l'agent s'arrête jusqu'à la notification. Une machine en veille est comptée en réflexion.
+Mis à part, hors calcul, « pause probable » : plus de 5 min pour lire, écrire un fichier ou un outil simple, ou plus de 10 min
+sans rien entre deux étapes. C'est d'habitude une autorisation à donner, une veille ou une coupure ; un outil vraiment lent y tombe aussi.
+Pas vu : une veille ou une autorisation pendant une commande, comptée avec elle. Ce qui tourne en arrière-plan n'est pas compté
+comme attente, sauf si l'agent s'arrête jusqu'à la notification.
 La sortie montre des commandes : la relire avant de la partager. Rien n'est envoyé nulle part.
 Python 3.8 ou plus, sans dépendance. Lecture seule. Essayé sous Linux ; rien de propre à Linux dedans.
 """
@@ -27,6 +29,7 @@ from datetime import datetime
 
 ESSAI, FILE, DORT = "essais et contrôles", "attendre son tour dans la file", "attendre sans rien faire (sleep)"
 FOND, AGENT, PERSONNE = "attendre une tâche de fond", "attendre un autre agent", "attendre une personne"
+PAUSE, SIMPLES, OUTIL_MAX, VIDE_MAX = "pause probable", ("lire des fichiers", "écrire des fichiers", "autres outils"), 300, 600
 FABRIQUE, COPIE, CALCUL = "fabrication et installation", "copies et réseau", "autres scripts et calculs"
 LONG, PART = 5, 4                          # « dort ou attend » : au moins 5 s, dont moins d'un quart à calculer
 REGLES = [
@@ -64,7 +67,7 @@ def textes(contenu):
     return ""
 
 
-def lit_transcription(chemin, regles):
+def lit_transcription(chemin, regles, lim=0):
     """Rend (durée totale, intervalles, commandes, passages identiques sans écriture)."""
     pend, inter, cmds, vus = {}, [], [], {}
     debut = fin = dernier = None; dernier_type = ""; ecritures = 0
@@ -72,7 +75,7 @@ def lit_transcription(chemin, regles):
         for ligne in f:
             try: j = json.loads(ligne); t = datetime.fromisoformat(j["timestamp"].replace("Z", "+00:00")).timestamp()
             except (ValueError, KeyError, TypeError, AttributeError): continue
-            if j.get("type") not in ("assistant", "user"): continue
+            if t < lim or j.get("type") not in ("assistant", "user"): continue
             m = j.get("message"); c = m.get("content") if isinstance(m, dict) else None
             # départ à la première réponse de l'agent : son premier message peut porter une date bien plus ancienne
             if debut is None:
@@ -89,7 +92,8 @@ def lit_transcription(chemin, regles):
                 elif x.get("type") == "tool_result":
                     reponse = True
                     if x.get("tool_use_id") not in pend: continue
-                    a, outil, cmd, desc = pend.pop(x["tool_use_id"]); k = classe(outil, cmd, regles)
+                    a, outil, cmd, desc = pend.pop(x["tool_use_id"]); k = PERSONNE if outil == "AskUserQuestion" else classe(outil, cmd, regles)
+                    if k in SIMPLES and t - a > OUTIL_MAX: k = PAUSE
                     att = re.findall(r"file : (?:parti|abandon) après (\d+(?:\.\d+)?) s", textes(x.get("content")))
                     att = min(sum(map(float, att)), t - a)         # une commande peut passer plusieurs fois par la file
                     if att: inter.append((a, a + att, FILE))
@@ -99,6 +103,7 @@ def lit_transcription(chemin, regles):
                     cmds.append((t - a, k, cmd or desc or outil, pour_rien))
             if j["type"] == "user" and not reponse and dernier_type == "assistant" and not j.get("isMeta") and dernier is not None:
                 inter.append((dernier, t, FOND if "<task-notification>" in textes(c) else PERSONNE))
+            elif not reponse and dernier is not None and t - dernier > VIDE_MAX: inter.append((dernier, t, PAUSE))
             dernier, dernier_type = fin, j["type"]
     return ((fin - debut) if debut is not None else 0), inter, cmds
 
@@ -159,7 +164,7 @@ def main():
         return note(argv[1], argv[3:])
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("sources", nargs="+"); p.add_argument("--regle", action="append", default=[]); p.add_argument("--essais", action="append", default=[])
-    p.add_argument("--depuis", type=float); p.add_argument("--longues", type=int, default=8)
+    p.add_argument("--depuis", type=float); p.add_argument("--jours", type=float); p.add_argument("--longues", type=int, default=8)
     o = p.parse_args(argv); regles = []
     for r in o.regle + [f"{ESSAI}={x}" for x in o.essais]:
         nom, _, motif = r.partition("=")
@@ -174,21 +179,23 @@ def main():
         elif os.path.isfile(s): fichiers.append(s)
         else: p.error(f"introuvable : {s}")
     fichiers = sorted(f for f in set(fichiers) if os.path.isfile(f))
-    if o.depuis: fichiers = [f for f in fichiers if os.path.getmtime(f) > time.time() - o.depuis * 3600]
+    if o.jours and o.depuis: p.error("--jours ou --depuis, pas les deux")
+    lim = time.time() - (o.jours * 24 if o.jours else o.depuis) * 3600 if o.jours or o.depuis else 0
+    fichiers = [f for f in fichiers if os.path.getmtime(f) > lim]
     if not fichiers: p.error("aucun fichier à lire")
 
     total, n_ag, u, cmds, listes, dorment, flous = 0.0, 0, collections.Counter(), [], 0, [], 0
     for f in fichiers:
         if f.endswith(".jsonl"):
-            t, inter, c = lit_transcription(f, regles)
+            t, inter, c = lit_transcription(f, regles, lim)
             if not t: continue
             n_ag += 1
         else: inter, c, z, n = lit_liste(f, regles); dorment += z; flous += n; t = sum(couvre(inter).values()); listes += 1
         total += t; u.update(couvre(inter)); cmds += c
-    actif = total - u.pop(PERSONNE, 0)
+    pause = u.pop(PAUSE, 0); perso = u.pop(PERSONNE, 0); actif = total - pause - perso
     if actif <= 0: sys.exit("rien de mesurable dans ces fichiers")
     quoi = " et ".join(x for x in (f"{n_ag} transcription(s)" if n_ag else "", f"{listes} liste(s)" if listes else "") if x)
-    print(f"{quoi} : {duree(actif)} cumulées" + (f", plus {duree(total-actif)} à attendre une personne (hors calcul)" if total - actif > 1 else ""))
+    print(f"{quoi} : {duree(actif)} cumulées" + (f", plus {duree(perso)} à attendre une personne (hors calcul)" if perso > 1 else "") + (f", plus {duree(pause)} de pause probable (hors calcul)" if pause > 1 else ""))
     nb = collections.Counter(k for _, k, _, _ in cmds)
     for k, v in u.most_common(): print(f"  {100*v/actif:3.0f} %  {duree(v):>9}  {nb[k] or '':>5}  {k}")
     if n_ag: print(f"  {100*(actif-sum(u.values()))/actif:3.0f} %  {duree(actif-sum(u.values())):>9}         réfléchir et écrire (le reste)")

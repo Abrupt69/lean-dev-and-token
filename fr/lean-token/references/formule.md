@@ -57,6 +57,6 @@ C'était une semaine chargée en agents. Sur tout l'historique d'une des deux ma
 *Corrigé le 27 décembre : les premiers chiffres (22 % repayés, 31 réponses) supposaient une relecture à 0,1 pour tous les modèles et un seul prix de mise en cache.*
 
 ## Faire
-1. Un agent **lance un long essai et rend la main**. Un programme attend, puis réveille la session principale.
+1. Un agent **lance un long essai et rend la main**. Un programme attend, puis réveille la session principale. **Jamais le même agent** : après 5 minutes, son cache a expiré et il repaie tout son contexte. Si l'essai rate, un agent neuf reçoit une consigne courte avec les lignes en erreur.
 2. Attente certaine de plus de 5 minutes : finir l'agent avec une fiche courte, en relancer un neuf ensuite s'il le faut.
 3. Vérifier chez soi la durée du cache : le tableau de `memoire-perdue.py` montre après quelle attente il se perd.

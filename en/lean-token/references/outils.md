@@ -9,7 +9,7 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 
 | Script | Usage | Good to know |
 |---|---|---|
-| `ou-passe-le-temps.py` | `SOURCES... [--depuis HEURES] [--essais EXPR] [--regle "nom=EXPR"] [--longues N]` or `--note F.tsv -- CMD` | Read-only, except `--note`, which runs the command and returns its code. « Dort ou attend »: with `--note` only, not on Windows. The output shows commands: read it before sharing it. |
+| `ou-passe-le-temps.py` | `SOURCES... [--jours N or --depuis HOURS] [--essais EXPR] [--regle "nom=EXPR"] [--longues N]` or `--note F.tsv -- CMD` | Read-only, except `--note`, which runs the command and returns its code. « Dort ou attend »: with `--note` only, not on Windows. The output shows commands: read it before sharing it. |
 | `deja-bon.py` | `NOM [--dep CHEMIN]... [--exclut MOTIF] [--env NOM] [--attendu FINI] [--interdit ERREUR] [--perime HEURES] [--exact] [--tout] -- CMD` | `--tout` (or `TOUT=1`) reruns everything: for delivery. Texts are matched to the letter, including case. Does not see databases, network or time. Above 20 MB, size and date only, unless `--exact`. |
 | `file-places.py` | `[--groupe NOM] [--places N] [--libre MO] [--ecart S] [--ressource NOM] [--seul] [--patience S] [--duree S] [--dossier D] -- CMD` or `--etat` | Code 75: never started. Code 124: stopped. No Windows without WSL. |
 | `poids.py` | `mesure NAME -- CMD` or `combien NAME [--reserve MB] [--jeu]` or `garde MB [--reserve MB] [--minutes N] -- CMD` (guard: refuses with 3, low memory 4, too long 5) | Memory: the highest of the last 10 runs + 20%. Duration: the average. Keeps 2000 MB for the person. `--jeu`: someone is playing. Code 1: no room. Linux only. Not connected to `file-places.py` yet. |
@@ -20,7 +20,7 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 | `ou-partent-les-tokens.py` | `./TRANSCRIPT_FOLDER... [--jours 7] [--json]` | Read-only. Reread or written, agents or main session, per day. Says where it goes, not whether it was useful. |
 | `ce-qui-reste.py` | `[GIT_FOLDER] [--jours 30] [--ext .py,.ts] [--sans PATTERN] [--json]` | Read-only. Lines written, still there or overwritten since. Does not see what is redone before a commit. |
 | `vieilles-sorties.py` | `FOLDERS... [--jours 7] [--gros 8000] [--json]` | Read only. Estimate: 1 token = 3.5 characters, images not counted. Code 2: nothing to count. |
-| `memoire-perdue.py` | `FOLDERS... [--json]` | Read only. Counts the context written again instead of reread. The model's public price, hard-coded: check again if the list changes. Code 2: nothing to count. |
+| `memoire-perdue.py` | `FOLDERS... [--jours N] [--json]` | Read only. Without `--jours`: the whole history. Counts the context written again instead of reread. The model's public price, hard-coded: check again if the list changes. Code 2: nothing to count. |
 | `antiseche.py` | `cherche "QUESTION" [-n N]`, `verifie ANSWER.md`, `etat`, `nouvelle NAME --source S`, and `[--fiches FOLDER]... [--en]` | Compares the quoted text with the card, not with the original source. Code 1: nothing found, false evidence or card to redo. Code 2: no card. Code 3: no evidence quoted. A line saying "assumed" or "computed" is not judged on its figures. |
 | `verifie.py` | no option, or the name of a tool | Checks the other ten. Run it on a new machine or after touching a script. |
 

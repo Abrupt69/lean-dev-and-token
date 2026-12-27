@@ -290,6 +290,21 @@ def essaie_ou_passe_le_temps():
     n = lambda *l: ecrit("d.tsv", "".join(f"{100*i}\t{x}\n" for i, x in enumerate(l))); n("60.00\t0\tcalcul=0.10\tpython3 file-places.py -- npm test", "60.00\t143\tcalcul=0.10\tnpm test", "60.00\t124\tcalcul=0.10\ttimeout 60 npm test", "4.90\t0\tcalcul=0.00\tcourt", "60.00\t0\tcalcul=15.00\tquart", "60.00\t0\tcalcul=300.00\tdix coeurs")
     c, s = temps("d.tsv"); ok("temps : file, commande coupée, courte, ou qui calcule : pas d'alerte, et c'est dit", c == 0 and "dort ou attend" not in s and "pas jugées : 3 " in s, s)
     n("60.00\t0\tnpm test", "60.00\t0\tcalcul=14.90\tpresque rien"); c, s = temps("d.tsv"); ok("temps : ancienne note lue sans alerte, à côté d'une nouvelle signalée", c == 0 and "2.0 min cumulées" in s and "dort ou attend, 1 commande(s), 60.0 s" in s and "] npm test" in s and "calcul=" not in s, s)
+    essaie_ou_passe_le_temps_pauses()
+
+
+def essaie_ou_passe_le_temps_pauses():
+    b = time.time() - 7200; h = lambda x: time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(b + x)); L = []; temps = lambda *a: o("ou-passe-le-temps", *a)
+    def a(t, *c): L.append({"type": "assistant", "timestamp": h(t), "message": {"content": list(c) or [{"type": "text", "text": "ok"}]}})
+    def u(t, i, outil, cmd=""): a(t, {"type": "tool_use", "id": i, "name": outil, "input": {"command": cmd}})
+    def r(t, i): L.append({"type": "user", "timestamp": h(t), "message": {"content": [{"type": "tool_result", "tool_use_id": i, "content": "ok"}]}})
+    def pose(): ecrit("pa/s.jsonl", "\n".join(map(json.dumps, L)) + "\n"); return temps("pa")
+    a(0); u(0, "a", "Edit"); r(1200, "a"); u(1200, "b", "Edit"); r(1260, "b"); a(1320); a(2520); u(2520, "c", "Bash", "pytest tests"); r(3120, "c"); c, s = pose()
+    ok("temps : 20 min pour un Edit et 20 min de vide, mis à part ; un long essai et une courte réflexion, gardés", c == 0 and "12.0 min cumulées, plus 40.0 min de pause probable" in s and "10.0 min      1  essais" in s and "60.0 s         réfléchir" in s, s)
+    L.clear(); a(0); u(0, "q", "AskUserQuestion"); r(1200, "q"); u(1200, "w", "Bash", "pytest tests"); u(1200, "x", "Edit"); r(1201, "x"); r(2400, "w"); c, s = pose()
+    ok("temps : question à la personne comptée comme telle, essai de 20 min lancé avec un autre outil pas pris pour une pause", c == 0 and "20.0 min cumulées, plus 20.0 min à attendre une personne" in s and "pause probable" not in s, s)
+    c, s = temps("pa", "--depuis", "1.68"); ok("temps : --depuis coupe dans une même conversation", c == 0 and "20.0 min cumulées" in s and "personne" not in s, s)
+    ok("temps : --jours et --depuis ensemble, refusés", temps("pa", "--jours", 1, "--depuis", 2)[0] == 2)
 
 
 def essaie_cout_par_tache():
@@ -358,6 +373,10 @@ def essaie_memoire_perdue():
     ok("mémoire : contexte repayé après 10 min d'attente, vu une fois", [d.get("sans_cache"), d.get("apres_une_attente", {}).get("5 à 60 min")] == [1, 1], s)
     ok("mémoire : surcoût de 1,15 fois le contexte", d.get("part") == round(115000 / 270000, 3), s)
     L.clear(); rep("e", 0, 100000, 0, "claude-opus-5-6"); rep("f", 600, 100000, 0, "claude-opus-5-6"); ecrit("mo/agent-2.jsonl", "\n".join(L) + "\n"); s = o("memoire-perdue", "mo", "--json")[1]; ok("mémoire : surcoût de 1,20 fois le contexte sur Opus 5.6", json.loads(s)["agents"]["part"] == .48, s)
+    L.clear(); v = -40 * 86400; rep("g", v, 100000, 0); rep("i", v + 600, 100000, 0); rep("j", 0, 100000, 0); rep("k", 600, 100000, 0); ecrit("mj/agent-3.jsonl", "\n".join(L) + "\n")
+    m, p = [json.loads(o(x, "mj", "--jours", 30, "--json")[1]) for x in ("memoire-perdue", "ou-partent-les-tokens")]; t = json.loads(o("memoire-perdue", "mj", "--json")[1])
+    ok("mémoire : --jours ne compte que la période, et le même total que ou-partent-les-tokens", [m["agents"]["cout_millions"], p["total"], t["agents"]["cout_millions"]] == [.25, .25, .5] and m["agents"]["sans_cache"] == 2 and m["du"] != t["du"], (m, p, t))
+    r = [o("memoire-perdue", "mj", "--jours", *x)[0] for x in ([], ["x"], [0], ["nan"])]; ok("mémoire : --jours illisible, refusé", r == [2] * 4, r)
     ok("mémoire : rien à compter : code 2", o("memoire-perdue", "absent")[0] == 2)
 
 
@@ -453,8 +472,8 @@ def essaie_devis():
 
 
 def essaie_une_tache():
-    outil = os.path.abspath(f"{ICI}/../../../atelier/une-tache.py")
-    if not os.path.exists(outil): return saute("une-tache", "outil de l'atelier, absent de cette copie")
+    outil = os.path.abspath(os.environ.get("UNE_TACHE") or f"{ICI}/../../../atelier/une-tache.py")
+    if not os.path.exists(outil): return saute("une-tache", f"introuvable ici : {outil}. Normal, il est dans le dossier atelier/ du dépôt, pas dans le skill. Pour l'essayer : UNE_TACHE=/chemin/une-tache.py")
     if not shutil.which("git"): return saute("une-tache", "git manque")
     G = os.path.join(T, "ut"); os.makedirs(G); H = f"{G}/.git/une-tache.histoire.jsonl"
     def git(*x): return subprocess.run(["git", "-C", G, "-c", "user.name=x", "-c", "user.email=x@x", "-c", "commit.gpgsign=false", *x], capture_output=True, text=True, env=ENV).returncode

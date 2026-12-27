@@ -42,7 +42,7 @@ Ils marchent aussi sans Claude, depuis `fr/lean-token/scripts/`. Python 3.8 ou p
 | `plusieurs.py` | Plusieurs essais à la fois, un code d'erreur juste | `python3 plusieurs.py -j 3 --attendu FINI -- "python3 essais/a.py" "python3 essais/b.py"` |
 | `avant-apres.py` | Dit si l'accélération est réelle et si le résultat est resté le même | `python3 avant-apres.py --avant "python3 ancien.py" --apres "python3 nouveau.py" --sortie-identique` |
 | `ou-partent-les-tokens.py` | Relu ou écrit, agents ou session principale, jour par jour | `python3 ou-partent-les-tokens.py ./DOSSIER_DE_TRANSCRIPTIONS` |
-| `memoire-perdue.py` | Ce que coûtent les attentes : le contexte repayé quand le cache a expiré | `python3 memoire-perdue.py ./DOSSIER_DE_TRANSCRIPTIONS` |
+| `memoire-perdue.py` | Ce que coûtent les attentes : le contexte repayé quand le cache a expiré | `python3 memoire-perdue.py ./DOSSIER_DE_TRANSCRIPTIONS --jours 7` |
 | `vieilles-sorties.py` | La part de ce qui est relu qui vient de vieilles sorties de commandes, les appels répétés et en erreur | `python3 vieilles-sorties.py ./DOSSIER_DE_TRANSCRIPTIONS` |
 | `ce-qui-reste.py` | Les lignes écrites qui sont encore là, et celles qu'on a écrasées | `python3 ce-qui-reste.py DOSSIER_GIT` |
 | `cout-par-tache.py` | Ce que coûte vraiment une tâche finie, reprises comprises | `python3 cout-par-tache.py TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS` |

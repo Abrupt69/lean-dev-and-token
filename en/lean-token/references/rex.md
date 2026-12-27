@@ -12,9 +12,11 @@ What cost time, why, and what we change. One file per project, `REX.md`, next to
 
 ## The starting review: the skill joins a project already under way
 The project has already made mistakes, and they are written in its history. Better to read them once than to make them again. Offer it on first use; the person says yes or no.
-1. **Measure with the scripts, without re-reading everything**: `ou-passe-le-temps.py`, `ou-partent-les-tokens.py`, `memoire-perdue.py`, `ce-qui-reste.py`. This is the starting yield: without it, no gain can be proven.
+- **The first time, the log is empty**: `devis.py` and `cout-par-tache.py` have nothing to say. This is normal, do not dig: they become useful after a few logged tasks.
+- **Not allowed to write in the project** (read-only, or no yes yet): give the text of the review in the reply, without creating a file.
+1. **Measure with the scripts, without re-reading everything**: `ou-passe-le-temps.py`, `ou-partent-les-tokens.py`, `memoire-perdue.py`, `ce-qui-reste.py`. Give all four the same period, `--jours 30` for example, otherwise the totals cannot be compared. This is the starting yield: without it, no gain can be proven.
 2. **Look for what keeps coming back**: in the Git history and the log, the same defect fixed twice, the same file touched again and again, tests rerun for nothing.
-3. **Write `REX.md`**: five lessons at most, each with its evidence (commit, measurement or date). Without evidence: "assumed".
+3. **Write `REX.md`**, or offer it in the reply: five lessons at most, each with its evidence (commit, measurement or date). Without evidence: "assumed".
 4. **Start the log**: past tasks whose start, end and result are known. If no first guess was noted at the time, they give no coefficient. Do not invent one.
 5. **Offer a single improvement**, for the biggest loss. Measure again at the next version.
 

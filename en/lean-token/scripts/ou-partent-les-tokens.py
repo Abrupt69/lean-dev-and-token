@@ -49,7 +49,7 @@ def main():
     if o.json: print(json.dumps(r, ensure_ascii=False)); return
     print(f"{'jour':<12}{'coût (M)':>10}{'relu':>8}{'agents':>8}{'M par agent':>13}")
     for k, v in r["jours"].items(): print(f"{k:<12}{v['total']:>10.1f}{(v['part_relue'] or 0):>8.0%}{v['agents']:>8}{(v['cout_agents'] / v['agents'] if v['agents'] else 0):>13.1f}")
-    print(f"\nTOTAL {tot:.1f} M : {1 - ecrit / tot:.0%} de contexte chargé ou relu, {ecrit / tot:.0%} d'écriture ; {ag / tot:.0%} dépensé par {n} agent(s)")
+    print(f"\nTOTAL sur {o.jours:g} jours, {tot:.1f} M (millions d'unités pondérées) : {1 - ecrit / tot:.0%} de contexte chargé ou relu, {ecrit / tot:.0%} d'écriture ; {ag / tot:.0%} dépensé par {n} agent(s)")
 
 
 if __name__ == "__main__": main()

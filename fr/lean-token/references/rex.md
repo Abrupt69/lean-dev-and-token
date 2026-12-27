@@ -12,9 +12,11 @@ Un REX est un retour d'expérience : ce qui a coûté du temps, pourquoi, et ce 
 
 ## Le REX de départ : le skill arrive dans un projet déjà commencé
 Le projet a déjà fait des erreurs, et elles sont écrites dans son histoire. Autant les lire une fois, avant de les refaire. À proposer au premier usage ; la personne dit oui ou non.
-1. **Mesurer par les scripts, sans tout relire** : `ou-passe-le-temps.py`, `ou-partent-les-tokens.py`, `memoire-perdue.py`, `ce-qui-reste.py`. C'est le TRS de départ : sans lui, aucun gain ne pourra être prouvé.
+- **La première fois, le carnet est vide** : `devis.py` et `cout-par-tache.py` n'ont rien à dire. C'est normal, ne pas chercher : ils serviront après quelques tâches notées.
+- **Pas le droit d'écrire dans le projet** (lecture seule, pas encore de oui) : donner le texte du REX dans la réponse, sans créer de fichier.
+1. **Mesurer par les scripts, sans tout relire** : `ou-passe-le-temps.py`, `ou-partent-les-tokens.py`, `memoire-perdue.py`, `ce-qui-reste.py`. Donner la même période aux quatre, `--jours 30` par exemple, sinon les totaux ne se comparent pas. C'est le TRS de départ : sans lui, aucun gain ne pourra être prouvé.
 2. **Chercher ce qui revient** : dans l'historique Git et le journal, le même défaut corrigé deux fois, le même fichier retouché sans arrêt, les essais relancés pour rien.
-3. **Écrire `REX.md`** : cinq leçons au plus, chacune avec sa preuve (enregistrement Git, mesure ou date). Sans preuve : « supposé ».
+3. **Écrire `REX.md`**, ou le proposer dans la réponse : cinq leçons au plus, chacune avec sa preuve (enregistrement Git, mesure ou date). Sans preuve : « supposé ».
 4. **Commencer le carnet** : les tâches passées dont le début, la fin et le résultat sont connus. Sans première idée notée à l'époque, elles ne donnent aucun coefficient. Ne pas en inventer.
 5. **Proposer une seule amélioration**, celle de la plus grosse perte. Mesurer de nouveau à la version suivante.
 

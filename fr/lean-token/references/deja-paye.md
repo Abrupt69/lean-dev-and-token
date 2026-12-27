@@ -7,7 +7,7 @@ Elles nous ont coûté du temps ou des tokens. Lire avant un gros chantier : deu
 | **Trop de sessions ouvertes** : jusqu'à cinq sur chacune des deux machines | pas mesuré ; travaux en double, décisions qui se croisent | une tâche ouverte à la fois ; en parallèle, seulement ce qui ne touche à rien de commun |
 | **Des copies du projet partout** | pas mesuré ; correction faite dans une copie, absente de l'autre | une seule copie de référence ; une copie de travail se jette dès que son lot est entré |
 | **Des centaines d'agents** : 678 en une semaine | environ 83 % de la dépense sur quatre jours | seul par défaut ; un agent seulement pour un travail indépendant et court |
-| **Des agents qui attendent un essai** | 28 % du coût, en contexte payé deux fois | un programme attend, l'agent rend la main |
+| **Des agents qui attendent un essai** | 28 % du coût, en contexte payé deux fois | l'agent finit, un programme attend, la session principale lit le résultat |
 | **Une attente qui se cherche elle-même** (`pgrep -f` trouve sa propre ligne) | une commande oubliée quatre jours | attendre un numéro de processus ; passer en revue les attentes de plus d'une heure |
 | **Des essais en avance ou en retard sur le programme** | 12 à 20 minutes d'attente par passage | un essai change avec ce qu'il surveille ; une erreur au démarrage l'arrête tout de suite |
 | **Un essai bon tout seul, faux dans l'ensemble** | une sauvegarde bonne à 51 contrôles qui ne démarrait pas en vrai | un passage dans le vrai lieu avant de livrer |

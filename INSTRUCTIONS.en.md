@@ -31,7 +31,7 @@ Goal: no token that solves nothing, without ever lowering tests or quality.
 - **One task at a time.** What changes the project goes one after the other. What only reads it can move in parallel. A new request goes into the queue, unless something prevents work.
 - **Before launching a task or an agent**: needed now? already done elsewhere? another task open? how will we know it is good? One answer missing: do not launch.
 - **An agent wears blinkers**: it only knows what it is told. Tell it what is linked and what it must not touch, or keep the work. Delegate a question, never a responsibility.
-- **An agent never waits more than 5 minutes**: it launches, hands back, and a program waits. Before adding one, look at the yield of those already running.
+- **An agent never waits more than 5 minutes**: it launches and ends, a program waits, and the main session reads the result. The same agent is not woken afterwards. Before adding one, look at the yield of those already running.
 - **A precise fact** (option, version, price, limit) is checked at the source, passage quoted. Otherwise: "assumed" or "I do not know".
 - **A mistake that comes back**: 5 whys, evidence for each answer, then a program that blocks it.
 - **Detect while working**: same action done three times, waiting in front of a test, a fix redone, an agent relaunched on the same subject, work about to be overwritten.

@@ -57,6 +57,6 @@ That was a week heavy with agents. Over the whole history of one of the two mach
 *Corrected on 27 December: the first figures (22% paid again, 31 answers) assumed rereading at 0.1 for every model and a single price for writing to cache.*
 
 ## Do
-1. An agent **launches a long test and hands back**. A program waits, then wakes the main session.
+1. An agent **launches a long test and hands back**. A program waits, then wakes the main session. **Never the same agent**: after 5 minutes its cache has expired and it pays for its whole context again. If the test fails, a new agent gets a short brief with the failing lines.
 2. A wait certain to exceed 5 minutes: end the agent with a short sheet, start a fresh one afterwards if needed.
 3. Check your own cache lifetime: the table of `memoire-perdue.py` shows after which wait it is lost.

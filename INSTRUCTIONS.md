@@ -31,7 +31,7 @@ But : aucun token qui ne résout rien, sans jamais baisser les essais ni la qual
 - **Une tâche à la fois.** Ce qui change le projet passe l'un après l'autre. Ce qui le lit seulement peut avancer en parallèle. Une nouvelle demande va dans la file, sauf si quelque chose empêche de travailler.
 - **Avant de lancer une tâche ou un agent** : à faire maintenant ? déjà fait ailleurs ? une autre tâche est ouverte ? comment saura-t-on que c'est bon ? Une réponse manque : ne pas lancer.
 - **Un agent a des œillères** : il ne sait que ce qu'on lui écrit. Lui dire ce qui est relié et ce qu'il ne touche pas, ou garder le travail. Déléguer une question, jamais une responsabilité.
-- **Un agent n'attend jamais plus de 5 minutes** : il lance, il rend la main, un programme attend. Avant d'en ajouter un, regarder le rendement de ceux qui tournent.
+- **Un agent n'attend jamais plus de 5 minutes** : il lance et il finit, un programme attend, la session principale lit le résultat. On ne réveille pas le même agent ensuite. Avant d'en ajouter un, regarder le rendement de ceux qui tournent.
 - **Un fait précis** (option, version, prix, limite) se vérifie à la source, passage cité. Sinon : « supposé » ou « je ne sais pas ».
 - **Une erreur qui revient** : 5 pourquoi, une preuve à chaque réponse, puis un programme qui la bloque.
 - **Détecter en travaillant** : même action faite trois fois, attente devant un essai, correction refaite, agent relancé sur le même sujet, travail bientôt écrasé.
