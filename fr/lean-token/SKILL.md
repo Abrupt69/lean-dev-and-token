@@ -99,7 +99,7 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 ### Cas 8. L'IA dépense, le résultat n'avance pas
 - **Signe** : agents relancés sur le même sujet, version qui reste ouverte, même correction refaite ailleurs, longues relectures.
 - **Avant de lancer** : ce travail doit-il être fait maintenant ? Déjà fait ailleurs ? Une tâche est-elle ouverte ? Un travail en double bien optimisé reste un gaspillage.
-- **Faire** : une tâche ouverte à la fois, une livraison par sujet, une seule copie du projet. Seul par défaut ; un agent reçoit les fichiers et les lignes utiles. Ce qui se compte passe par un script.
+- **Faire** : une tâche ouverte à la fois, une livraison par sujet, une seule copie du projet. Seul par défaut. Un agent a des œillères : jamais une tâche plus grande que ce qu'il voit ; lui dire ce qui est autour, avec les lignes utiles ([comment](references/qui-fait-quoi.md)). Ce qui se compte passe par un script.
 - **Entre deux tâches sans lien** : session neuve, avec une fiche d'une page. Couper sans alléger ne rapporte presque rien ([mesure](references/dmaic.md)).
 - **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
 - **Piège** : trop comprimer ce que l'IA lit. Dans une étude (arXiv 2607.12161), 38 % de tokens d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).

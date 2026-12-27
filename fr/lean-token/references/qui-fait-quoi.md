@@ -24,6 +24,27 @@ Un modèle qui répète une tâche connue paie sa relecture à chaque fois. Un p
 
 Ne pas automatiser ce qui n'arrive qu'une fois, ce qui change à chaque fois, ni un jugement de goût.
 
+## L'agent a des œillères
+« Mets la pièce dans le carton » : tout est sous ses yeux, l'agent réussit. « Fais la ligne qui met la pièce dans le carton » : il dessine une ligne parfaite, qui traverse un pilier. Il n'a pas mal travaillé, personne ne lui a parlé du pilier. Et il annonce « fini » de bonne foi.
+
+**La tâche confiée ne dépasse jamais ce que l'agent voit.** On délègue une question, pas une responsabilité.
+
+Avant de déléguer :
+1. Qu'y a-t-il **autour** de cette tâche ? Ce qui est relié, les autres copies, les décisions déjà prises.
+2. L'agent **le sait-il** ? Il ne connaît que ce qu'on lui écrit.
+
+Non à la deuxième question : lui donner le plan, ou garder le travail.
+
+| Bon pour un agent | À garder par celui qui a la vue d'ensemble |
+|---|---|
+| lire des documents et rapporter des faits | décider ce qu'on change |
+| chercher où se trouve une chose | corriger ce qui est relié à autre chose |
+| relire avec un œil neuf | assembler, valider, livrer |
+
+Sa consigne tient en cinq points : pourquoi on le fait, ce qui est relié, ce qu'il ne touche pas, ce qui a déjà été essayé, quand s'arrêter et le dire. Consigne plus longue que le travail : pas d'agent. À son retour, vérifier les piliers, pas seulement la pièce.
+
+Règle tirée de l'expérience d'un projet, effet pas encore mesuré. La vue d'ensemble ne protège pas de tout : elle coûte cher à garder, et on peut l'avoir et se tromper.
+
 ## L'algorithme d'une tâche
 ```
 TANT QUE la file n'est pas vide :

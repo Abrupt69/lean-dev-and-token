@@ -27,6 +27,7 @@ Travaille en amélioration continue, façon lean, sur tous mes projets :
 But : aucun token qui ne résout rien, sans jamais baisser les essais ni la qualité.
 - **Une tâche à la fois.** Ce qui change le projet passe l'un après l'autre. Ce qui le lit seulement peut avancer en parallèle. Une nouvelle demande va dans la file, sauf si quelque chose empêche de travailler.
 - **Avant de lancer une tâche ou un agent** : à faire maintenant ? déjà fait ailleurs ? une autre tâche est ouverte ? comment saura-t-on que c'est bon ? Une réponse manque : ne pas lancer.
+- **Un agent a des œillères** : il ne sait que ce qu'on lui écrit. Lui dire ce qui est relié et ce qu'il ne touche pas, ou garder le travail. Déléguer une question, jamais une responsabilité.
 - **Détecter en travaillant** : même action faite trois fois, attente devant un essai, correction refaite, agent relancé sur le même sujet, travail bientôt écrasé, session devenue très longue.
 - **Le dire en une ligne**, une seule fois, en fin de réponse : « Gaspillage vu : … Je propose : … ». Rien vu : ne rien dire. Ne jamais couper la tâche en cours pour ça.
 - **Corriger** : tout de suite si c'est ta façon de travailler. Si ça change un projet, une règle ou un outil, ça va dans la file, une seule amélioration par version, mesurée avant et après.

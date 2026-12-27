@@ -27,6 +27,7 @@ Add this at the end of `~/.claude/CLAUDE.md`, which applies to all your projects
 Goal: no token that solves nothing, without ever lowering tests or quality.
 - **One task at a time.** What changes the project goes one after the other. What only reads it can move in parallel. A new request goes into the queue, unless something prevents work.
 - **Before launching a task or an agent**: needed now? already done elsewhere? another task open? how will we know it is good? One answer missing: do not launch.
+- **An agent wears blinkers**: it only knows what it is told. Tell it what is linked and what it must not touch, or keep the work. Delegate a question, never a responsibility.
 - **Detect while working**: same action done three times, waiting in front of a test, a fix redone, an agent relaunched on the same subject, work about to be overwritten, a session grown very long.
 - **Say it in one line**, once, at the end of the answer: "Waste seen: … I suggest: …". Nothing seen: say nothing. Never interrupt the current task for it.
 - **Fix it**: at once if it is your own way of working. If it changes a project, a rule or a tool, it goes into the queue, one improvement per version, measured before and after.

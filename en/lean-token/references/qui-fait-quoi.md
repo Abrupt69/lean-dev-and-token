@@ -22,6 +22,27 @@ A model that repeats a known task pays for its rereading every time. A program i
 5. **Make it mandatory** when forgetting it is expensive (a lock, a git hook), not just written in an instruction.
 6. **Measure again** the share of rereading. No gain: remove it.
 
+## An agent wears blinkers
+"Put the part in the box": everything is in front of it, the agent succeeds. "Build the line that puts the part in the box": it draws a perfect line, straight through a pillar. It did not work badly, nobody told it about the pillar. And it reports "done" in good faith.
+
+**The task handed over is never larger than what the agent can see.** Delegate a question, not a responsibility.
+
+Before delegating:
+1. What is **around** this task? Whatever is linked, the other copies, the decisions already made.
+2. Does the agent **know it**? It only knows what it is told.
+
+If the second answer is no: give it the plan, or keep the work.
+
+| Good for an agent | To be kept by whoever has the overall view |
+|---|---|
+| read documents and report facts | decide what to change |
+| find where something is | fix what is linked to something else |
+| review with fresh eyes | assemble, validate, deliver |
+
+Its brief holds in five points: why it is done, what is linked, what it must not touch, what has already been tried, when to stop and say so. A brief longer than the work: no agent. When it comes back, check the pillars, not only the part.
+
+A rule drawn from one project's experience, effect not measured yet. The overall view does not protect from everything: it is expensive to keep, and one can have it and still be wrong.
+
 ## The algorithm of a task
 ```
 WHILE the queue is not empty:
