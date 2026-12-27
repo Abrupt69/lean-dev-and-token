@@ -146,3 +146,6 @@ These rows partly overlap: do not add them up. Shortening a session also has a r
 - [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161) cuts tool-output tokens by 38.4% and sees the bill rise by 6.8%.
 
 We read the abstracts of the three papers, not the full texts. What we add is a dated case: causes in the organisation, a measured cost, and programs that enforce the rules.
+
+## What came next: when, and how much?
+On 27 December 2026, another question came back: the announced end time kept slipping, 3:50, 4:20, 4:50, then 5:05. One real version announced at 1 hour took 1 h 32. That gave us the **estimate**: note the first guess, compare it with what really happened, correct the next one. Takt, the project sheet and the SQDCEP dashboard complete it. Only one measured case so far, so nothing is proven. [The method](en/lean-token/references/methodes.md) · [On one page](SUMMARY.md)

@@ -9,6 +9,7 @@ Une seule méthode à la fois, choisie par le problème. Les traductions sont le
 | La même erreur revient | 5 pourquoi, puis détrompeur | ci-dessous |
 | Le rendement baisse, cause inconnue | Muri, Mura, Muda | ci-dessous |
 | Le budget fond trop vite | Takt | ci-dessous |
+| On ne sait pas quand ce sera fini, ni combien ça coûtera | Devis | ci-dessous |
 | Règles, fichiers et outils s'entassent | 5S | ci-dessous |
 | Le démarrage pèse lourd | SMED | ci-dessous |
 | Combien de ce qu'on paie sert ? | TRS du token | [formule.md](formule.md) |
@@ -50,6 +51,63 @@ Le comparer au coût réel d'une tâche restée bonne (`cout-par-tache.py`, mêm
 Exemple fictif : 60 millions restants, 20 tâches, takt de 3 millions. À 4 millions la tâche, 15 seulement passeront.
 
 Ce n'est ni une vitesse ni une puissance : les watts dépendent des tokens par seconde et de l'énergie de chacun.
+
+## Devis : avant de lancer
+Le takt dit ce qu'on peut dépenser. Le devis dit ce que la tâche va sans doute prendre, et la personne décide **avant**.
+
+**Coefficient = réel ÷ première idée** et **devis = première idée × coefficient du milieu** (la médiane des tâches semblables)
+
+1. **Avant** : l'IA regarde les fichiers concernés, puis écrit sa première idée, en minutes et en tokens. Elle ne la retouche plus jamais. Sur un dépôt Git, l'outil du [dépôt](https://github.com/Abrupt69/lean-dev-and-token/tree/main/atelier) `une-tache.py commence "nom" --qui MOI --idee 40` tient le carnet tout seul : heures, idée, essais ratés.
+2. `devis.py CARNET --duree 40` la corrige, et donne une fourchette, la qualité habituelle et la confiance.
+3. **Après** : noter le réel et le nombre de refus au contrôle. Sans l'outil, une ligne par tâche suffit : `{"nom": "porte", "debut": "2026-12-27 05:07", "fin": "2026-12-27 06:40", "idee": 60, "refus": 0}`. Les tokens se lisent avec `--transcriptions DOSSIER`.
+4. `devis.py CARNET --bilan` dit combien de tâches ont fini dans la fourchette, et si l'écart diminue.
+
+| Le devis | D'où il vient |
+|---|---|
+| **Temps** | réel ÷ idée des tâches finies |
+| **Coût** | pareil en tokens, comparé au takt |
+| **Qualité** | part des tâches bonnes du premier coup |
+
+Exemple réel, une seule tâche : annoncée 1 h, faite en 1 h 32, coefficient 1,53. Une tâche semblable pensée à 40 minutes serait donc annoncée à environ 1 h.
+
+**En argent** : coût = millions de tokens pondérés × prix d'un million de tokens lus par le modèle.
+Relire, mettre en cache et écrire ont déjà leur poids, donc un seul prix suffit (`--prix`). Exemple : 3 millions avec Claude Opus 5.6, à 4 $ le million lu, font 12 $. Prix relevé le 27/12/2026 sur la [grille officielle](https://platform.claude.com/docs/en/about-claude/pricing) : le revérifier avant de l'annoncer. Avec un abonnement, c'est un équivalent, pas la facture.
+
+**C'est le triangle qualité, coût, délai.** On ne tire pas sur un côté sans bouger les autres : plus vite en contrôlant moins, c'est de la qualité qu'on dépense. Le lean cherche à améliorer les trois en enlevant le gaspillage. Donc toujours les annoncer ensemble.
+
+**Pour un projet entier** : additionner les idées du **chemin critique**, la plus longue suite de tâches qui s'attendent, et donner ce total à `--duree`. Compter à part les demandes ajoutées en route : ce sont souvent elles qui repoussent la fin. Refaire le calcul à chaque tâche finie, et montrer où on en est : fini, en cours, reste.
+- **En parallèle**, seulement si les tâches n'ont pas de lien, pas la même machine et pas le même budget. Dans le doute, l'une après l'autre.
+- **Juste-à-temps** : le bon token, au bon moment, au rythme du takt. Ni préparer trop tôt ce qui changera, ni lancer ce que personne n'attend.
+- **Heure repoussée une fois** : un imprévu. **Deux fois** : on arrête d'annoncer et on cherche la cause.
+- **Piège** : gonfler la première idée pour avoir l'air juste. Le coefficient baisse et le devis redevient faux.
+- **Pourquoi un carnet** : une IA seule estime mal. Dans une étude (arXiv 2604.00010, 68 tâches), les durées annoncées dépassaient le réel de 4 à 7 fois. Dans une autre (arXiv 2604.22750), celles qui explorent le projet avant de prédire leurs tokens sont les plus justes.
+- **Déjà fait par d'autres** : [agent-estimate](https://pypi.org/project/agent-estimate/) (temps et coût) et [tokencast](https://pypi.org/project/tokencast/) (coût) apprennent aussi du réel. Ici, le devis ajoute la qualité et se relie au TRS, au takt et au SQDCEP. Nous ne les avons pas comparés.
+- **Pas encore prouvé chez nous** : que l'écart diminue avec le temps. Il faut une vingtaine de tâches notées.
+
+## La fiche du projet : à la fin
+`devis.py CARNET --projet --prix 4 --kwh 0.2` additionne tout : temps, tokens, argent, énergie, qualité.
+- **Énergie** = watts moyens **mesurés** × heures. La puissance écrite sur l'alimentation (600 W, par exemple) est un maximum, pas la dépense.
+- **IA en ligne** : son énergie n'est pas donnée par tâche. Laisser vide plutôt que l'inventer.
+- **Donnée absente** : la fiche dit sur combien de tâches porte chaque total. Jamais comptée comme zéro.
+
+**Puis la boucle se referme** : la plus grosse perte de la fiche (temps, tokens, refus) devient la prochaine amélioration de la méthode ou de ce skill. Une seule à la fois, avec sa cause prouvée, mesurée avant et après sur le projet suivant. La personne donne son accord. Pas de gain : on la retire.
+
+## SQDCEP : le tableau de bord
+Six familles d'indicateurs, comme à l'atelier. Un seul chiffre par ligne, lu une fois par version. Pas mesuré : l'écrire, ne rien inventer.
+
+| | La question | L'indicateur |
+|---|---|---|
+| **S**écurité | L'IA a-t-elle fait une chose risquée sans accord ? | paiements, publications, suppressions sans oui : zéro |
+| **Q**ualité | Bon du premier coup ? | tâches sans refus ni reprise (`devis.py`) |
+| **D**élai | Fini à l'heure annoncée ? | tâches finies dans la fourchette (`devis.py --bilan`) |
+| **C**oût | Combien de tokens ont servi ? | rendement, et coût par tâche restée bonne comparé au takt |
+| **E**nvironnement | Combien d'énergie ? | wattheures par réponse, seulement si on peut les mesurer |
+| **P**ersonnes | L'équipe est-elle à la bonne taille, et la personne sereine ? | nombre d'agents en même temps ; une question à la personne, à chaque version |
+
+L'énergie et les tokens restent deux lignes séparées : l'une ne prouve pas l'autre.
+
+## Les plus demandés à portée de main (high runners)
+En atelier, les pièces les plus demandées sont rangées près du poste. Ici aussi : compter ce qui est relu ou relancé le plus souvent, et le mettre au plus court (fiche d'une page, script, réponse gardée). Le reste va plus loin, mais n'est pas jeté. Vérifier que l'ensemble y gagne : chez nous, un réglage qui écrivait deux fois plus vite lisait six fois plus lentement.
 
 ## 5S : entre deux versions
 1. **Supprimer** : règles, outils et fichiers qui ne servent plus. Proposer la liste, la personne décide.

@@ -37,3 +37,5 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/devrapide" -p PROJECT_FOLDER essais
 - A link the tool cannot see (a call through a constructed name, a setting read at startup) can make it miss a test. That is why the full series stays mandatory.
 - Never on a real database, never with real passwords.
 - After touching the scripts: `python3 "${CLAUDE_SKILL_DIR}/scripts/verifier.py"`.
+
+By Dorian Boyer, MIT licence.

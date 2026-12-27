@@ -9,6 +9,7 @@ One method at a time, picked by the problem. The translations are ours; their ef
 | The same mistake comes back | 5 whys, then mistake-proofing | below |
 | Yield drops, cause unknown | Muri, Mura, Muda | below |
 | The budget melts too fast | Takt | below |
+| Nobody knows when it will be done, or what it will cost | Estimate | below |
 | Rules, files and tools pile up | 5S | below |
 | Starting up is heavy | SMED | below |
 | How much of what we pay is useful? | Token yield (OEE) | [formule.md](formule.md) |
@@ -50,6 +51,63 @@ Compare it with the real cost of a task that stayed good (`cout-par-tache.py`, s
 Made-up example: 60 million left, 20 tasks, a takt of 3 million. At 4 million per task, only 15 will fit.
 
 It is neither a speed nor a power: watts depend on tokens per second and on the energy of each one.
+
+## Estimate (devis): before starting
+Takt tells you what you can spend. The estimate tells you what the task will probably take, and the person decides **beforehand**.
+
+**Coefficient = actual ÷ first guess** and **estimate = first guess × middle coefficient** (the median of similar tasks)
+
+1. **Before**: the AI looks at the files involved, then writes its first guess, in minutes and tokens. It never touches it again. In a Git repository, `une-tache.py commence "name" --qui ME --idee 40` (from the [repository](https://github.com/Abrupt69/lean-dev-and-token/tree/main/atelier)) keeps the log by itself: times, guess, failed tests.
+2. `devis.py LOG --duree 40` corrects it, and gives a range, the usual quality and the confidence.
+3. **After**: note the actual time and how many times the check refused the work. Without the tool, one line per task is enough: `{"nom": "door", "debut": "2026-12-27 05:07", "fin": "2026-12-27 06:40", "idee": 60, "refus": 0}`. Tokens are read with `--transcriptions FOLDER`.
+4. `devis.py LOG --bilan` tells how many tasks ended within the range, and whether the gap is shrinking.
+
+| The estimate | Where it comes from |
+|---|---|
+| **Time** | actual ÷ guess on finished tasks |
+| **Cost** | the same in tokens, compared with takt |
+| **Quality** | share of tasks right first time |
+
+Real example, a single task: announced at 1 h, done in 1 h 32, coefficient 1.53. A similar task guessed at 40 minutes would therefore be announced at about 1 h.
+
+**In money**: cost = millions of weighted tokens × price of one million tokens read by the model.
+Re-reading, caching and writing already carry their weight, so a single price is enough (`--prix`). Example: 3 million with Claude Opus 5.6, at $4 per million read, is $12. Price noted on 27 December 2026 from the [official price list](https://platform.claude.com/docs/en/about-claude/pricing): check it again before announcing it. With a subscription, it is an equivalent, not the bill.
+
+**This is the quality, cost, time triangle.** You cannot pull one side without moving the others: going faster by checking less is spending quality. Lean tries to improve all three by removing waste. So always announce them together.
+
+**For a whole project**: add up the guesses on the **critical path**, the longest chain of tasks waiting for each other, and give that total to `--duree`. Count requests added along the way separately: they are often what pushes the end back. Do the sum again after each finished task, and show where things stand: done, in progress, left.
+- **In parallel** only if the tasks are not linked, do not use the same machine and do not draw on the same budget. When in doubt, one after the other.
+- **Just in time**: the right token, at the right moment, at the pace of takt. Do not prepare too early what will change, nor start what nobody is waiting for.
+- **End time pushed back once**: bad luck. **Twice**: stop announcing and look for the cause.
+- **Trap**: inflating the first guess to look accurate. The coefficient drops and the estimate is wrong again.
+- **Why a log**: an AI on its own estimates badly. In one study (arXiv 2604.00010, 68 tasks), announced durations were 4 to 7 times the actual ones. In another (arXiv 2604.22750), agents that explore the project before predicting their tokens are the most accurate.
+- **Already done by others**: [agent-estimate](https://pypi.org/project/agent-estimate/) (time and cost) and [tokencast](https://pypi.org/project/tokencast/) (cost) also learn from actual results. Here, the estimate adds quality and connects to yield, takt and SQDCEP. We have not compared them.
+- **Not proven on our side yet**: that the gap shrinks over time. It takes about twenty recorded tasks.
+
+## The project sheet: at the end
+`devis.py LOG --projet --prix 4 --kwh 0.2` adds everything up: time, tokens, money, energy, quality.
+- **Energy** = average **measured** watts × hours. The power printed on the power supply (600 W, for example) is a maximum, not what was used.
+- **Online AI**: its energy is not given per task. Leave it empty rather than invent it.
+- **Missing data**: the sheet says how many tasks each total covers. Never counted as zero.
+
+**Then the loop closes**: the biggest loss on the sheet (time, tokens, refusals) becomes the next improvement to the method or to this skill. One at a time, with a proven cause, measured before and after on the next project. The person gives their approval. No gain: remove it.
+
+## SQDCEP: the dashboard
+Six families of indicators, as on the shop floor. One figure per line, read once per version. Not measured: say so, invent nothing.
+
+| | The question | The indicator |
+|---|---|---|
+| **S**afety | Did the AI do anything risky without approval? | payments, publications, deletions without a yes: zero |
+| **Q**uality | Right first time? | tasks without refusal or rework (`devis.py`) |
+| **D**elivery | Done at the announced time? | tasks finished within the range (`devis.py --bilan`) |
+| **C**ost | How many tokens were useful? | yield, and cost per task that stayed good compared with takt |
+| **E**nvironment | How much energy? | watt-hours per answer, only if they can be measured |
+| **P**eople | Is the team the right size, and the person at ease? | number of agents at once; one question to the person, at each version |
+
+Energy and tokens stay on two separate lines: one does not prove the other.
+
+## High runners within reach
+On the shop floor, the parts in highest demand are stored next to the workstation. Same here: count what is re-read or rerun most often, and put it closest (one-page sheet, script, saved answer). The rest goes further away, but is not thrown out. Check that the whole gains: on our side, one setting wrote twice as fast but read six times slower.
 
 ## 5S: between two versions
 1. **Sort**: rules, tools and files no longer used. Propose the list, the person decides.

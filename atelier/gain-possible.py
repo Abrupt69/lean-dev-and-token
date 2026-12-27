@@ -19,7 +19,7 @@ def prix(m):
     return [u.get("input_tokens") or 0, 1.25 * (w - h) + 2 * h, r * (u.get("cache_read_input_tokens") or 0), 5 * (u.get("output_tokens") or 0)]
 P={'input_tokens':1,'cache_creation_input_tokens':1.25,'cache_read_input_tokens':.1,'output_tokens':5}
 tot=0; relu=0; A={p:0. for p in PLAF}; B=C=0.; nB=nC=0; vus=set(); lus={}; ctxs=[]; nses=0
-fs=sorted({f for s in a for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True) if os.path.getmtime(f)>=lim},key=os.path.getmtime)
+fs=sorted({f for s in a for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True) if os.path.exists(f) and os.path.getmtime(f)>=lim},key=os.path.getmtime)
 for f in fs:
     rep={}; ordre=[]; ev=[]            # réponses dans l'ordre ; lectures (position, clé, taille)
     att={}; modif={}

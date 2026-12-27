@@ -1,6 +1,6 @@
 ---
 name: lean-token
-description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield". Thirteen measuring and testing scripts. Not for finding the cause of a failure.
+description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield", "estimate", "when will it be done". Fourteen measuring and testing scripts. Not for finding the cause of a failure.
 ---
 
 # Lean Token: fewer tokens, less time, without checking anything less
@@ -34,6 +34,7 @@ This applies to any project run with an AI, even one without code.
 - **Pitfall**: squeezing too hard what the AI reads. In one study (arXiv 2607.12161), 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **A mistake that comes back**: 5 whys, evidence for each answer, then a program that blocks it. Yield dropping: overload (Muri), unevenness (Mura), then waste (Muda). With the budget per task (takt), 5S and SMED: [methodes.md](references/methodes.md).
 - **A fact to state** (option, version, price, limit): not from memory. Pull out the cheat sheet, quote the exact passage, have `antiseche.py` check the evidence. Nothing found: "I do not know" ([antiseches.md](references/antiseches.md)).
+- **An estimate before starting**: time, tokens and quality, from tasks already finished, never by feel. The AI writes its first guess, `devis.py` corrects it, the person decides; at the end the actual figures are noted. No past: "I don't know yet" ([methodes.md](references/methodes.md)).
 - **The full approach**, for any project: [dmaic.md](references/dmaic.md).
 
 ## With the person
@@ -65,14 +66,17 @@ Measure first: `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" TRANS
 - A small project of a few days: the method may cost more than it returns ([B/C](references/dmaic.md)).
 
 ## Improving at every version
+**First use on a project already under way**: offer the starting review. Measure, see what the machine can already do on the spot, look for what keeps coming back, write five proven lessons, thirty minutes at most ([rex.md](references/rex.md)).
+
 One `REX.md` file per project: read before a version, completed with five lines after. **A single improvement per version**, the one for the largest measured item, measured again at the next, then kept or removed. Whoever is judged does not choose the judge. Detail: [rex.md](references/rex.md). Before a large piece of work, read [the mistakes already paid for](references/deja-paye.md).
 
-## The thirteen scripts
+## The fourteen scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the options, [outils.md](references/outils.md) the exit codes and limits. The command comes after `--`.
 
 | Question | Script |
 |---|---|
 | Where does the time go? | `ou-passe-le-temps.py` |
+| How long, how many tokens, and what quality to expect? | `devis.py` |
 | Where do the tokens go? | `ou-partent-les-tokens.py` |
 | What do waiting agents cost? | `memoire-perdue.py` |
 | How much of old outputs is reread? | `vieilles-sorties.py` |
@@ -81,7 +85,7 @@ Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the op
 | Does this evidence exist in the card? | `antiseche.py` |
 | Has this test already passed? | `deja-bon.py` |
 | How do we share the machine? | `file-places.py` |
-| How many tests can this machine take? | `poids.py` |
+| How many tests can this machine take? How to start one without saturating it? | `poids.py` |
 | How do we run several tests? | `plusieurs.py` |
 | Is it really faster? | `avant-apres.py` |
 | Do the tools work here? | `verifie.py` |
@@ -93,3 +97,5 @@ Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the op
 - **Large project**, a version that never ends, a series over 30 minutes: [gros-projets.md](references/gros-projets.md). Small closed versions, cascading tests, sorting failures.
 - **Too many tokens**, the AI launches, waits and rereads: [qui-fait-quoi.md](references/qui-fait-quoi.md). The machine repeats, the AI thinks, the human decides.
 - **Computing** passages, holds, cover: [marquer.md](references/marquer.md).
+
+By Dorian Boyer, MIT licence.

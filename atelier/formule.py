@@ -11,7 +11,7 @@ def prix(m):
     r = .025 if any(k in x for k in ("fable-5-1", "fable-5-2", "mythos-5-1", "mythos-5-2")) else .05 if any(k in x for k in ("opus-5-5", "opus-5-6", "sonnet-5-5", "sonnet-5-6")) else .1
     return [u.get("input_tokens") or 0, 1.25 * (w - h) + 2 * h, r * (u.get("cache_read_input_tokens") or 0), 5 * (u.get("output_tokens") or 0)]
 P=[]; vus=set()
-for f in sorted({f for s in sys.argv[1:] for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True)},key=os.path.getmtime):
+for f in sorted({f for s in sys.argv[1:] for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True) if os.path.exists(f)},key=os.path.getmtime):
     seg=[]; rep={}; ordre=[]
     for l in open(f,encoding='utf-8',errors='ignore'):
         if '"usage"' not in l: continue

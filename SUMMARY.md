@@ -2,6 +2,8 @@
 
 *[Français](SYNTHESE.md)* · [Back to the front page](README.md)
 
+By Dorian Boyer, continuous improvement engineer.
+
 When people work with an AI, they try to **save** tokens. But spending less is not the same as spending well. Skip a review or a check and the count goes down, but sometimes the work then has to be redone. You can even end up paying more: in one [study](https://arxiv.org/abs/2607.12161), cutting tool-output tokens by 38% raised the bill by 6.8%.
 
 So the right question is not "How many tokens did we cut?" but "**How many did real work?**"
@@ -53,6 +55,15 @@ DMAIC is a five-step improvement method. Each step answers a question, and you d
 Before that, we had made some tests up to 15 times faster. Spending kept rising anyway: we had improved one step without looking for the cause.
 
 [DMAIC for tokens, step by step](en/lean-token/references/dmaic.md)
+
+## Back to the first question: when, and how much?
+OEE tells you whether tokens do real work. What was still missing: **when it will be done, and what it will cost**.
+- **Takt**: the budget left, divided by the tasks still to finish. That is what you can spend per task.
+- **The estimate**: compare actual time with announced time on past tasks, then correct the next announcement. It gives time, cost and usual quality. With no past task, it says nothing.
+- **The loop**: after each version, look for where the gap comes from, improve one thing, and redo the estimate.
+- **SQDCEP**: at the end, six lines to follow the project. Safety, quality, delivery, cost, environment, people.
+
+Other tools already estimate time or cost. Here, the estimate is connected to the whole approach. **It is not proven yet**: that takes about twenty recorded tasks. [The details](en/lean-token/references/methodes.md)
 
 ## The tool that came out of it
 We turned this method into a **skill**: a set of instructions the AI looks up on its own when it needs them. It is called **Lean Dev and Token**. It is free and works with Claude Code.

@@ -9,3 +9,19 @@ Un REX est un retour d'expérience : ce qui a coûté du temps, pourquoi, et ce 
 6. **Celui qui est jugé ne choisit pas le juge** : l'indicateur, les essais et le seuil sont fixés avant, et l'IA ne les change pas pour réussir.
 7. Une leçon qui vaut pour tout projet monte dans ce skill, en une ligne, à la place d'une ligne moins utile. Le skill ne doit pas grossir.
 - **Piège** : passer plus de temps à améliorer qu'à livrer. Une fiche prend cinq minutes, et la chasse ne retarde jamais une version prête.
+
+## Le REX de départ : le skill arrive dans un projet déjà commencé
+Le projet a déjà fait des erreurs, et elles sont écrites dans son histoire. Autant les lire une fois, avant de les refaire. À proposer au premier usage ; la personne dit oui ou non.
+1. **Mesurer par les scripts, sans tout relire** : `ou-passe-le-temps.py`, `ou-partent-les-tokens.py`, `memoire-perdue.py`, `ce-qui-reste.py`. C'est le TRS de départ : sans lui, aucun gain ne pourra être prouvé.
+2. **Chercher ce qui revient** : dans l'historique Git et le journal, le même défaut corrigé deux fois, le même fichier retouché sans arrêt, les essais relancés pour rien.
+3. **Écrire `REX.md`** : cinq leçons au plus, chacune avec sa preuve (enregistrement Git, mesure ou date). Sans preuve : « supposé ».
+4. **Commencer le carnet** : les tâches passées dont le début, la fin et le résultat sont connus. Sans première idée notée à l'époque, elles ne donnent aucun coefficient. Ne pas en inventer.
+5. **Proposer une seule amélioration**, celle de la plus grosse perte. Mesurer de nouveau à la version suivante.
+
+**Regarder aussi la machine**, en lecture seule : cœurs, mémoire libre, disque, outils déjà là, IA locale déjà installée. Puis dire en trois lignes ce qui peut se faire sur place :
+- **Sans demander** : compter, trier, comparer, chercher, lancer les essais. Un script ne coûte aucun token.
+- **Avec un oui clair** : installer un outil, confier des tâches simples à une IA locale déjà présente, laisser un programme en fond. Dire à quoi ça sert, la place prise, et ce qu'on perd à dire non.
+- **Avant tout travail lourd** : `poids.py garde MO -- COMMANDE`. Il refuse s'il n'y a pas la place et coupe avant la saturation. La machine sert à la personne d'abord.
+
+- **Limite** : trente minutes au plus, fixées avant. Lecture seule. Projet de quelques jours : s'en passer.
+- **Pas encore prouvé** : combien ce départ fait gagner. Le noter sur les premiers projets.

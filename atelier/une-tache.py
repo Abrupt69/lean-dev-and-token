@@ -2,10 +2,11 @@
 """One task at a time / Une tâche à la fois. Python 3.8+, git, Linux.
   une-tache.py installe                                   the git repository of the current folder refuses commits without an open task
   une-tache.py etat                                       what is open
-  une-tache.py commence "name" --qui WHO [--urgence] [--reprise-de "finished task"]     refused if a task is already open
+  une-tache.py commence "name" --qui WHO [--urgence] [--reprise-de "finished task"] [--idee MINUTES] [--idee-tokens MILLIONS] [--genre KIND] [--devis LOW LIKELY HIGH]     refused if a task is already open
   une-tache.py finit --essai "COMMAND" --vu "what was seen working"     the test runs here and must pass
   une-tache.py abandonne "reason"                         refused until the project is back to what it was before the task
-History is kept in .git/une-tache.histoire.jsonl: cout-par-tache.py reads it.
+Give --idee every time: devis.py needs it, and it cannot be changed afterwards. Every failed test is counted in "refus".
+History is kept in .git/une-tache.histoire.jsonl: cout-par-tache.py and devis.py read it.
 A guard rail, not a safe: --no-verify still goes around it."""
 import json,os,sys,subprocess,time,argparse,fcntl
 r=subprocess.run(['git','rev-parse','--show-toplevel','--absolute-git-dir','--git-path','hooks'],capture_output=True,text=True)
@@ -25,6 +26,8 @@ def propre():
     if s.stdout.strip(): non('le projet a des changements pas enregistrés :\n'+s.stdout[:600])
 a=argparse.ArgumentParser(); s=a.add_subparsers(dest='c',required=True); s.add_parser('etat'); s.add_parser('installe'); s.add_parser('crochet')
 c=s.add_parser('commence'); c.add_argument('nom'); c.add_argument('--qui',required=True); c.add_argument('--urgence',action='store_true'); c.add_argument('--reprise-de')
+for x in('--idee','--idee-tokens'): c.add_argument(x,type=float)
+c.add_argument('--genre'); c.add_argument('--devis',type=float,nargs=3)
 f=s.add_parser('finit'); f.add_argument('--essai',required=True); f.add_argument('--vu',required=True)
 b=s.add_parser('abandonne'); b.add_argument('raison'); o=a.parse_args()
 if o.c=='installe':
@@ -44,15 +47,19 @@ elif o.c=='commence':
     faites=[json.loads(l)['nom'] for l in open(H,encoding='utf-8')] if os.path.exists(H) else []
     if o.nom in faites: non('ce nom a déjà servi, prends-en un autre.')
     if o.reprise_de and o.reprise_de not in faites: non(f"« {o.reprise_de} » n'est pas dans les tâches finies.")
-    propre(); p.append({'nom':o.nom,'qui':o.qui,'debut':h,'urgence':o.urgence,'avant':tete(),**({'reprise_de':o.reprise_de} if o.reprise_de else {})}); ecrit(p); print('COMMENCÉE :',o.nom)
+    if any(x is not None and not 0<x<1e9 for x in(o.idee,o.idee_tokens,*(o.devis or[]))) or(o.devis and sorted(o.devis)!=o.devis): non('--idee, --idee-tokens et --devis : des nombres plus grands que zéro, du mieux au pire.')
+    plus={k:v for k,v in(('idee',o.idee),('idee_tokens',o.idee_tokens),('genre',o.genre),('devis',o.devis)) if v is not None}
+    propre(); p.append({'nom':o.nom,'qui':o.qui,'debut':h,'urgence':o.urgence,'avant':tete(),**({'reprise_de':o.reprise_de} if o.reprise_de else {}),**plus,'refus':0}); ecrit(p); print('COMMENCÉE :',o.nom,'' if o.idee else '(sans --idee : elle ne servira pas aux prochains devis)')
 else:
     if not p: non('aucune tâche ouverte.')
     t=p[-1]; propre()
     if o.c=='finit':
         if o.essai.strip() in('true',':') or len(o.vu.strip())<15: non('il faut un vrai essai, et une phrase qui dit ce qui a été vu.')
         r=subprocess.run(o.essai,shell=True,cwd=JEU).returncode
-        if r: non(f"l'essai a raté (code {r}). La tâche reste ouverte.")
-        propre(); t.update(fin=h,essai=o.essai,vu=o.vu,apres=tete())
+        if r:
+            if 'refus' in t: t['refus']+=1; ecrit(p)
+            non(f"l'essai a raté (code {r}). La tâche reste ouverte.")
+        propre(); t.update(fin=time.strftime('%F %H:%M'),essai=o.essai,vu=o.vu,apres=tete())
     else:
         av=t.get('avant')
         if av and subprocess.run(['git','-C',JEU,'diff','--quiet',av,'HEAD']).returncode: non(f"le projet n'est pas revenu comme avant la tâche. D'abord : git -C {JEU} revert --no-edit {av[:9]}..HEAD")

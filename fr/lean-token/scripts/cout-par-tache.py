@@ -28,8 +28,11 @@ def reponses(sources, depuis):
     vues = {}
     for s in sources:
         for f in ([s] if os.path.isfile(s) else glob.glob(os.path.join(s, "**", "*.jsonl"), recursive=True)):
-            if os.path.getmtime(f) < depuis: continue
-            for l in open(f, encoding="utf-8", errors="ignore"):
+            try:
+                if os.path.getmtime(f) < depuis: continue
+                lignes = open(f, encoding="utf-8", errors="ignore")
+            except OSError: continue                     # journal effacé ou déplacé pendant la lecture
+            for l in lignes:
                 if '"usage"' not in l: continue
                 try:
                     d = json.loads(l); m = d["message"]

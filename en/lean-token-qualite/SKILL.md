@@ -53,3 +53,5 @@ Before saying "proven", "good" or "refused", read [rex.md](references/rex.md): e
 - 5 whys, DMAIC and A3: `lean-token`, sheets `references/dmaic.md` and `references/methodes.md`.
 - 8D, FMEA, control plan, audit: [Quality-Engineering-Skills](https://github.com/rbraga01/Quality-Engineering-Skills), MIT licence, guides without calculation.
 - What these programs do not do: [mfgQC](https://github.com/cjbrant/mfgQC), MIT licence. It needs pandas, SciPy and others installed: ask first.
+
+By Dorian Boyer, MIT licence.

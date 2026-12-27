@@ -2,7 +2,8 @@
 
 <p align="center"><b>The lean method, applied to building software with AI.</b><br>
 The whole journey, from the first problem to the final number.<br>
-Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in English and French.</p>
+Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in English and French.<br>
+By <b>Dorian Boyer</b>, continuous improvement engineer.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/banniere-en-sombre.svg">
@@ -179,5 +180,14 @@ The AI that wrote this page also took part in the work. [Our calculations, our m
 | [Read less](en/lean-token/references/lire-moins.md) | Old outputs being reread, and what Lean AI, Caveman and Token Optimizer teach us |
 | [Large projects](en/lean-token/references/gros-projets.md) | Small closed versions, cascading tests |
 
+## What the skill does
+- **At the start**: it looks at the project and the machine, measures, and draws lessons from what is already there. It asks before installing anything.
+- **Before each task**, once a few are behind it: an estimate, with time, cost and usual quality.
+- **During**: one task at a time, and a stop before the machine is saturated.
+- **After**: lessons learned, then a single improvement, measured.
+- **At the end**: the project sheet and the SQDCEP dashboard (safety, quality, delivery, cost, environment, people).
+
+Not proven yet: that estimates get more accurate over time. It takes about twenty recorded tasks.
+
 ## Licence
-[MIT](LICENSE).
+[MIT](LICENSE), © 2026 Dorian Boyer.

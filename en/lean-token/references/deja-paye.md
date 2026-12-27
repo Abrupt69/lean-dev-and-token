@@ -15,5 +15,6 @@ They cost us time or tokens. Read before a large piece of work: two minutes, so 
 | **A new session waiting for a click** | work stopped for as long as the person is away | ten minutes, then carry on in the current session |
 | **Comparing two figures that follow different rules** | a 30% rise that would have passed for a 5% drop; two quotas mixed up | same price list, same account, recount both |
 | **A version that welcomes every idea** | it never ends | small closed versions; ideas go into a queue |
+| **A heavy test started without looking at memory** | the machine frozen for 25 minutes, as its log shows | `poids.py garde`; only say "the machine is free" once everything is finished |
 
 **The common lesson**: almost all of them were already known or written down somewhere. A written rule is not enough. When the same mistake comes back, a program has to block it ([methodes.md](methodes.md)).

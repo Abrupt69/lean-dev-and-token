@@ -15,5 +15,6 @@ Elles nous ont coûté du temps ou des tokens. Lire avant un gros chantier : deu
 | **Une session neuve qui attend un clic** | le travail arrêté tant que la personne n'est pas là | dix minutes, puis continuer dans la session en cours |
 | **Comparer deux chiffres qui n'ont pas la même règle** | une hausse de 30 % qui serait passée pour une baisse de 5 % ; deux quotas mélangés | même barème, même compte, recompter les deux |
 | **Une version qui accueille toutes les idées** | elle ne finit jamais | petites versions fermées ; les idées vont dans une file |
+| **Un essai lourd lancé sans regarder la mémoire** | la machine figée 25 minutes, journal à l'appui | `poids.py garde` ; ne dire « la machine est libre » qu'une fois tout fini |
 
 **La leçon commune** : presque toutes étaient déjà connues ou écrites quelque part. Une règle écrite ne suffit pas. Quand la même erreur revient, il faut un programme qui la bloque ([methodes.md](methodes.md)).

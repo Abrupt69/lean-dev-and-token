@@ -4,7 +4,7 @@
   verifie.py                      tout ; code 0 si tout est bon
   verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache,
                                   ou-partent-les-tokens, ce-qui-reste, vieilles-sorties,
-                                  memoire-perdue, antiseche, poids)
+                                  memoire-perdue, antiseche, poids, devis, une-tache)
 
 À lancer après avoir touché un outil, ou sur une nouvelle machine. Chaque ligne est un défaut déjà vu ou redouté.
 Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très courtes peuvent échouer sur une machine surchargée.
@@ -13,7 +13,7 @@ Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très c
 import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); bons = rates = sautes = 0; T = ENV = ""
-OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue", "antiseche", "poids"); ADMIN = os.geteuid() == 0
+OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue", "antiseche", "poids", "devis", "une-tache"); ADMIN = os.geteuid() == 0
 UNIQUE = os.getpid() % 100000                                 # « sleep 30.12345 » : reconnaître NOS programmes, pas ceux du voisin
 
 
@@ -396,7 +396,75 @@ def essaie_poids():
     q = [fond("poids", "mesure", "d", "--", "sleep", "0.5", **k) for _ in range(6)]; [fin(x) for x in q]; ok("poids : six mesures en même temps, aucune perdue", len(json.loads(lu(m))["d"]) == 6)
     ok("poids : commande introuvable, code 127", o("poids", "mesure", "e", "--", "commande-absente", **k)[0] == 127)
     p = fond("poids", "mesure", "f", "--", *dort(48).split(), **k); attend(lambda: vit(48)); os.kill(p.pid, signal.SIGTERM); v = attend(lambda: p.poll() is not None and not vit(48)); arrete(48); c, s = fin(p); ok("poids : arrêté, la commande aussi", v and c == 130 and "f" not in json.loads(lu(m)), (c, s))
+    # L'arrêt tombe pendant le ménage de Python (__del__) : une exception y serait perdue, et la commande continuerait
+    ecrit("piege.py", f"""import importlib.util as u, os, signal, sys
+s = u.spec_from_file_location('p', {ICI + '/poids.py'!r}); p = u.module_from_spec(s); s.loader.exec_module(p)
+class M:
+    def __del__(self): os.kill(os.getpid(), signal.SIGTERM); sum(range(1000))
+fait = []
+def arbre(n):
+    if not fait: fait.append(1); M()
+    return 1
+p.arbre = arbre; sys.exit(p.mesure('g', {dort(4).split()!r}))
+"""); c, s = fin(subprocess.Popen([sys.executable, f"{T}/piege.py"], cwd=T, env=dict(ENV, **k), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)); ok("poids : arrêté pendant le ménage de Python, l'arrêt n'est pas perdu", c == 130 and not vit(4), (c, s))
+    L = int(re.search(r"MemAvailable:\s+(\d+)", open("/proc/meminfo").read())[1]) // 1024; gros = "import time\nb=[]\nfor i in range(12): b.append(bytearray(b'x' * 10**8)); time.sleep(.1)\ntime.sleep(30)"
+    r = [o("poids", "garde", *x, **k)[0] for x in ((10**8, "--", "true"), (1, "--", "bash", "-c", "exit 7"), (1, "--minutes", ".01", "--", *dort(47).split()), (1, "--", "commande-absente"), ("x", "--", "true"), (1, "--reserve", "--", "true"))]; ok("poids : garde, refus 3, code gardé, trop long 5, introuvable 127, mauvais usage 2", r == [3, 7, 5, 127, 2, 2] and not vit(47), r)
+    if L < 4000: saute("poids : garde, mémoire basse", "moins de 4 Go libres ici")
+    else: c, s = o("poids", "garde", 1, "--reserve", L - 600, "--", sys.executable, "-c", gros, **k); ok("poids : garde, la réserve est entamée, tout est coupé, code 4", c == 4, (c, s))
     ok("poids : mauvais usage, code 2", o("poids", "rien", **k)[0] == 2)
+
+
+def essaie_devis():
+    from datetime import datetime, timedelta
+    def carnet(*l, brut=False):          # une tâche par jour, sauf « brut » : sinon elles se recouvriraient
+        L = [dict({"nom": f"t{i}", "debut": "2026-01-01 10:00", "fin": "2026-01-01 11:00"}, **k) for i, k in enumerate(l)]
+        for i, k in enumerate(L):
+            for x in ("debut", "fin"):
+                if k[x] and not brut: k[x] = k[x].replace("2026-01-01", (datetime(2026, 1, 1) + timedelta(days=i)).strftime("%Y-%m-%d"))
+        ecrit("c.jsonl", "".join(json.dumps(k) + "\n" for k in L))
+    def t(idee, reel, **k): return dict({"idee": idee, "debut": "2026-01-01 10:00", "fin": f"2026-01-01 {10 + reel // 60}:{reel % 60:02d}"}, **k)
+    def j(*a): c, s = o("devis", "c.jsonl", *a, "--json"); return c, json.loads(s) if s.startswith("{") else s
+    carnet(t(60, 92)); c, d = j("--duree", 40); s = o("devis", "c.jsonl", "--duree", 40)[1]; ok("devis : une seule tâche, aucune fausse fourchette", "pas de fourchette" in s and "entre" not in s, s); ok("devis : une heure annoncée, 1 h 32 réelle, 40 min deviennent 61", c == 0 and d["minutes"] == [61.33] * 3 and d["confiance"] == "faible", d)
+    carnet(t(10, 10), t(10, 20), t(10, 90)); d = j("--duree", 10)[1]; ok("devis : le milieu, pas la moyenne ; fourchette entière", d["minutes"] == [10, 20, 90], d)
+    carnet(t(10, 10), t(10, 500, abandon="raté"), t(10, 400, fin=""), {}); d = j("--duree", 10)[1]; ok("devis : abandon, tâche ouverte et tâche sans idée écartés", d["taches"] == 1 and d["minutes"][1] == 10, d)
+    carnet(*[t(10, 10)] * 6, *[t(10, 30, genre="porte")] * 5); a, b = j("--duree", 10, "--genre", "porte")[1], j("--duree", 10, "--genre", "mur")[1]; ok("devis : cinq du même genre suffisent, sinon toutes et c'est dit", (a["minutes"][1], a["genre_suffisant"], b["minutes"][1], b["genre_suffisant"]) == (30, True, 10, False), (a, b))
+    carnet(*[t(10, 10)] * 18, t(10, 1), t(10, 590)); d = j("--duree", 10)[1]; ok("devis : à 20 tâches, les cas extrêmes ne font plus la fourchette", d["minutes"] == [10, 10, 10] and d["confiance"] == "bonne", d)
+    carnet(t(10, 10, idee_tokens=1, tokens=2)); r = [j("--duree", 10, "--tokens", 2, "--takt", x)[0] for x in (3, 4)]; ok("devis : au-dessus du takt, code 1 ; juste au takt, code 0", r == [1, 0], r)
+    d = j("--duree", 10, "--tokens", 2, "--prix", 4); s = j("--duree", 10, "--prix", 4)[0]; ok("devis : 2 M pensés, 4 M probables, à 4 le million font 16 ; un prix sans tokens est refusé", d[1]["argent"][1] == 16 and s == 2, (d, s))
+    carnet(t(10, 60, tokens=2, wh=500), t(10, 30, tokens=1, abandon="raté"), t(10, 30)); d = j("--projet", "--prix", 4, "--kwh", 0.2)[1]; s = o("devis", "c.jsonl", "--projet")[1]
+    ok("devis : fiche du projet, l'abandon coûte aussi", (d["minutes"], d["tokens"], d["argent"], d["wh"], d["electricite"], d["abandons"]) == (120, [3, 2], 12, [500, 1], .1, 1), d); ok("devis : fiche, une donnée absente est dite", "connu pour 2 tâches sur 3" in s and "connu pour 1 tâches sur 3" in s, s)
+    carnet(*[t(10, 20, devis=[5, 10, 15])] * 5, *[t(10, 11, devis=[5, 10, 15])] * 5); d = j("--bilan")[1]; ok("devis : le bilan voit la prévision s'améliorer", (d["dans_la_fourchette"], d["avant"], d["apres"]) == (5, 1, .1), d)
+    carnet(t(10, 10, refus=0), t(10, 10, refus=6), t(10, 10, refus=0), t(10, 10), t(10, 10, abandon="raté"), t(10, 10, refus=0, reprise_de="t2")); d = j("--duree", 10)[1]; ok("devis : qualité, un refus, un abandon et une tâche reprise ne sont pas bons du premier coup", d["premier_coup"] == [1, 4], d)
+    carnet(t(10, 10)); d = j("--duree", 10)[1]; ok("devis : aucun résultat noté, qualité inconnue et pas 100 %", d["premier_coup"] is None, d)
+    carnet({}); r = [j("--duree", 10)[0], j("--bilan")[0], j()[0], j("--duree", 0)[0], o("devis", "absent.jsonl", "--duree", 5)[0]]; ecrit("c.jsonl", "[1]\n"); r.append(j("--duree", 5)[0]); ok("devis : aucun passé, mauvais usage, carnet absent ou cassé : code 2", r == [2] * 6, r)
+
+    B = {"debut": "2026-01-01 10:00", "fin": "2026-01-01 11:00"}; faux = [dict(B, idee="60"), dict(B, idee=True), dict(B, idee=-5), dict(B, tokens="2"), dict(B, tokens=-2), dict(B, devis=["1", "2", "3"]), dict(B, devis=[90, 60, 30]), {"debut": "2026-01-01 12:00", "fin": "2026-01-01 11:00"}, {"debut": None, "fin": "2026-01-01 11:00", "abandon": "x"}, {"nom": ""}]; r = []
+    for x in faux: carnet(t(10, 10), x); c, s = o("devis", "c.jsonl", "--projet"); r.append(c == 2 and "ligne 2" in s and "Traceback" not in s)
+    ok("devis : dix lignes abîmées, chacune refusée avec son numéro", all(r), r)
+    carnet(dict(B, nom="a"), dict(B, nom="a")); c, s = o("devis", "c.jsonl", "--projet"); ok("devis : deux tâches du même nom, refusé", c == 2 and "même nom" in s, s)
+    carnet(*[dict(B, idee=2 * (i + 1) ** 2) for i in range(20)]); d = j("--duree", 30)[1]; ok("devis : vingt tâches trop dispersées, confiance faible", (d["confiance"], d.get("disperse")) == ("faible", True), d)
+    carnet(*[dict(B, devis=[1, 60, 9999])] * 10); c, s = o("devis", "c.jsonl", "--bilan"); ok("devis : une fourchette énorme ne passe pas pour un bon devis", "ATTENTION : 10" in s, s)
+    carnet(dict(B, idee=30, fin="2026-01-01 12:00"), {"debut": "2026-01-01 10:30", "fin": "2026-01-01 11:30", "idee": 60}, brut=True); a, b = j("--projet")[1], j("--duree", 60)[1]; ok("devis : une urgence n'est pas comptée deux fois, ni à la tâche en pause", a["minutes"] == 120 and b["coefficient"] == 1.5, (a, b))
+    carnet(dict(B, tokens=2, prix=8), dict(B, tokens=1)); d = j("--projet", "--prix", 4)[1]; ok("devis : deux modèles, chacun à son prix", d["argent"] == 20, d)
+    q = lambda x: datetime.fromisoformat("2026-01-01 " + x).astimezone().isoformat(); ecrit("tr2/s.jsonl", "".join(json.dumps({"timestamp": q(h), "message": {"id": h, "usage": {"input_tokens": n * 10**6}}}) + "\n" for h, n in (("10:05", 3), ("10:05", 3), ("13:00", 9))))
+    os.symlink("nulle-part", f"{T}/tr2/mort.jsonl"); carnet(dict(B)); lu0 = lu("c.jsonl"); d = j("--projet", "--transcriptions", "tr2")[1]; ok("devis : tokens lus dans les transcriptions, journal disparu ignoré, carnet intact", d["tokens"] == [3, 1] and lu("c.jsonl") == lu0, d)
+
+    os.makedirs(f"{T}/mort"); os.symlink("nulle-part", f"{T}/mort/x.jsonl"); r = [o(x, "mort")[1] for x in ("memoire-perdue", "vieilles-sorties", "ou-partent-les-tokens", "ou-passe-le-temps")]; ok("lecture : un journal disparu n'arrête aucun outil de mesure", not any("Traceback" in x for x in r), r)
+
+
+def essaie_une_tache():
+    outil = os.path.abspath(f"{ICI}/../../../atelier/une-tache.py")
+    if not os.path.exists(outil): return saute("une-tache", "outil de l'atelier, absent de cette copie")
+    if not shutil.which("git"): return saute("une-tache", "git manque")
+    G = os.path.join(T, "ut"); os.makedirs(G); H = f"{G}/.git/une-tache.histoire.jsonl"
+    def git(*x): return subprocess.run(["git", "-C", G, "-c", "user.name=x", "-c", "user.email=x@x", "-c", "commit.gpgsign=false", *x], capture_output=True, text=True, env=ENV).returncode
+    def u(*x): p = subprocess.run([sys.executable, outil, *map(str, x)], cwd=G, capture_output=True, text=True, env=ENV); return p.returncode, p.stdout + p.stderr
+    git("init", "-q"); ecrit("ut/a", "1"); git("add", "-A"); git("commit", "-qm", "a"); u("installe")
+    ecrit("ut/a", "2"); ok("une-tache : enregistrer sans tâche ouverte, refusé", git("commit", "-qam", "b") != 0); git("checkout", "-q", "a")
+    r = [u("commence", "A", "--qui", "x", *k)[0] for k in (["--idee", -1], ["--devis", 30, 20, 10], ["--idee", 5, "--genre", "porte", "--devis", 4, 5, 6], ["--idee", 5])]; ok("une-tache : idée fausse refusée, puis une seule tâche ouverte", r == [1, 1, 0, 1], r)
+    vu = ["--vu", "la porte s'ouvre bien"]; r = [u("finit", "--essai", x, *vu)[0] for x in ("exit 3", "exit 3", "true ")]; ok("une-tache : essai raté ou vide, la tâche reste ouverte", r == [1, 1, 1], r)
+    c, s = u("finit", "--essai", "test -f a", *vu); d = json.loads(lu(H)) if os.path.exists(H) else {}; ok("une-tache : idée, genre, devis et deux refus notés tout seuls", c == 0 and (d.get("idee"), d.get("genre"), d.get("devis"), d.get("refus")) == (5, "porte", [4, 5, 6], 2), (s, d))
+    c, s = o("devis", H, "--projet", "--json"); ok("une-tache : son carnet se lit tel quel par devis.py", c == 0 and json.loads(s)["premier_coup"] == [0, 1], s)
 
 
 if __name__ == "__main__":

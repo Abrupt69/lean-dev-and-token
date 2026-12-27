@@ -31,7 +31,7 @@ def ne(f,A,lim):
 def charge(j=7):
     lim=time.time()-j*86400; U=[];A=[];vus=set()
     for f in glob.glob(os.path.expanduser('~/.claude/projects/**/*.jsonl'),recursive=True):
-        if os.path.getmtime(f)<lim: continue
+        if not os.path.exists(f) or os.path.getmtime(f)<lim: continue
         if os.path.basename(f).startswith('agent-'): ne(f,A,lim)
         for l in open(f,encoding='utf-8',errors='ignore'):
             if '"usage"' not in l: continue

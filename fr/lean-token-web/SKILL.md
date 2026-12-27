@@ -37,3 +37,5 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/devrapide" -p DOSSIER_DU_PROJET essais
 - Un lien que l'outil ne voit pas (appel par un nom fabriqué, réglage lu au démarrage) peut faire oublier un essai. C'est pour ça que la série complète reste obligatoire.
 - Jamais sur une base réelle, jamais avec de vrais mots de passe.
 - Après avoir touché aux scripts : `python3 "${CLAUDE_SKILL_DIR}/scripts/verifier.py"`.
+
+Par Dorian Boyer, licence MIT.

@@ -12,7 +12,7 @@ def opt(n,d):
     return d
 J=opt('--jours',7); GROS=opt('--gros',8000); js='--json' in a; a=[x for x in a if not x.startswith('--')]
 lim=time.time()-J*86400; relu=vieux=gros=entre=0.; appels=rep=err=0; outil=collections.Counter(); vus=set(); refs=0
-for f in sorted({f for s in a for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True) if os.path.getmtime(f)>=lim},key=os.path.getmtime):
+for f in sorted({f for s in a for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True) if os.path.exists(f) and os.path.getmtime(f)>=lim},key=os.path.getmtime):
     porte=portegros=0.; par=collections.Counter(); av=0; ids={}; deja=set(); ici=set()
     for l in open(f,encoding='utf-8',errors='ignore'):
         try: d=json.loads(l); t=datetime.fromisoformat(d['timestamp'].replace('Z','+00:00')).timestamp(); m=d['message']; c=m.get('content')

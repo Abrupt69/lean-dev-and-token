@@ -17,6 +17,7 @@ Travaille en amélioration continue, façon lean, sur tous mes projets :
 - Quand un sujet est fini et que le suivant n'a pas de lien, propose-moi une nouvelle discussion, avec un résumé court à y coller : but, décisions, ce qui reste à faire.
 - Si tu vois un gaspillage, dis-le en une ligne à la fin : « Gaspillage vu : … Je propose : … ». Sinon, n'en parle pas.
 - Ne baisse jamais la qualité ni les vérifications pour aller plus vite.
+- Avant une vraie tâche, donne-moi un devis : temps, coût, qualité attendue, et ta confiance. À la fin, compare avec le réel et sers-t'en pour le suivant.
 - Dis clairement ce qui est prouvé et ce qui ne l'est pas.
 ```
 
@@ -39,6 +40,10 @@ But : aucun token qui ne résout rien, sans jamais baisser les essais ni la qual
 - **Reprise légère** : une tâche est finie et la suivante n'a pas de lien : proposer une session neuve, avec une fiche d'une page (but, décisions, fichiers utiles, prouvé, reste à faire). Jamais au milieu d'une tâche.
 - **Ce qui se compte ou se compare** passe par un petit programme local, pas par le modèle.
 - **Juger** au coût par tâche restée bonne, avec le nombre de tâches finies et les défauts à côté. Jamais aux tokens seuls : une économie repayée en reprises n'en est pas une.
+- **Un devis avant une vraie tâche** : temps, coût, qualité habituelle, d'après les tâches déjà finies (`devis.py` du skill `lean-token`). Noter la première idée et ne plus la toucher. Aucun passé : « je ne sais pas encore ». Fin repoussée deux fois : ne plus annoncer, chercher la cause.
+- **Avant un travail lourd sur la machine** : mémoire libre, et personne ne s'en sert. Passer par `poids.py garde`. Ne la dire libre qu'une fois tout fini.
+- **Projet déjà commencé, premier passage** : proposer le REX de départ (projet, machine, cinq leçons prouvées). Demander avant d'installer quoi que ce soit.
+- **Fin de version** : cinq lignes de REX, puis la fiche du projet et le SQDCEP (sécurité, qualité, délai, coût, environnement, personnes). Pas mesuré : l'écrire. Énergie et tokens séparés.
 - **Deux tentatives, puis retour en arrière.** Ne jamais réparer par-dessus une réparation.
 ```
 

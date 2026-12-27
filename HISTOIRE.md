@@ -146,3 +146,6 @@ Ces lignes se recouvrent en partie : on ne les additionne pas. Raccourcir une se
 - [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161) coupe 38,4 % des tokens venant des outils et voit la facture monter de 6,8 %.
 
 On a lu les résumés des trois études, pas les textes entiers. Ce qu'on ajoute, c'est un cas daté : des causes dans l'organisation, un coût mesuré, et des programmes qui font respecter les règles.
+
+## La suite : quand, et combien ?
+Le 27 décembre 2026, une autre question est revenue : l'heure de fin annoncée reculait sans cesse, 3 h 50, 4 h 20, 4 h 50, puis 5 h 05. Une vraie version annoncée à 1 h en a pris 1 h 32. Nous en avons tiré le **devis** : noter la première idée, la comparer au réel, corriger la suivante. Le takt, la fiche du projet et le tableau SQDCEP le complètent. Un seul cas mesuré à ce jour, donc rien de prouvé. [La méthode](fr/lean-token/references/methodes.md) · [En une page](SYNTHESE.md)

@@ -2,7 +2,8 @@
 
 <p align="center"><b>La méthode lean, appliquée au développement avec une IA.</b><br>
 Toute la démarche, du premier problème au dernier chiffre.<br>
-Des skills gratuits pour <a href="https://code.claude.com/docs">Claude Code</a>, en français et en anglais.</p>
+Des skills gratuits pour <a href="https://code.claude.com/docs">Claude Code</a>, en français et en anglais.<br>
+Par <b>Dorian Boyer</b>, ingénieur amélioration continue.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/banniere-fr-sombre.svg">
@@ -179,5 +180,14 @@ L'IA qui a rédigé cette page a aussi participé au travail. [Nos calculs, nos 
 | [Lire moins](fr/lean-token/references/lire-moins.md) | Les vieilles sorties relues, et ce que nous apprennent Lean AI, Caveman et Token Optimizer |
 | [Gros projets](fr/lean-token/references/gros-projets.md) | Petites versions fermées, essais en cascade |
 
+## Ce que fait le skill
+- **Au départ** : il regarde le projet et la machine, mesure, et tire les leçons de ce qui existe déjà. Il demande avant d'installer quoi que ce soit.
+- **Avant chaque tâche**, dès qu'il en a quelques-unes derrière lui : un devis, avec le temps, le coût et la qualité habituelle.
+- **Pendant** : une tâche à la fois, et un arrêt avant de saturer la machine.
+- **Après** : un retour d'expérience, puis une seule amélioration, mesurée.
+- **À la fin** : la fiche du projet et le tableau SQDCEP (sécurité, qualité, délai, coût, environnement, personnes).
+
+Pas encore prouvé : que les devis deviennent plus justes avec le temps. Il faut une vingtaine de tâches notées.
+
 ## Licence
-[MIT](LICENSE).
+[MIT](LICENSE), © 2026 Dorian Boyer.

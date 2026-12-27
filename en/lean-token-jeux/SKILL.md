@@ -14,3 +14,5 @@ The method is in `lean-token`: measure, change one thing, prove. Here, only what
 - **Finding the defects** of an animation, a contact or a cutscene: [plusieurs-cameras.md](references/plusieurs-cameras.md).
 
 The general scripts mentioned in these sheets (`ou-passe-le-temps.py`, `file-places.py`, `plusieurs.py`…) are in `lean-token/scripts/`. Here: `scripts/godot/`, `scripts/en-direct/` and `atelier-objet.py`, the only one that needs NumPy and Pillow; it runs the `.py` file it is given. `verifie.py` does not check them.
+
+By Dorian Boyer, MIT licence.

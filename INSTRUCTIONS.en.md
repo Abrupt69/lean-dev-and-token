@@ -17,6 +17,7 @@ Work in continuous improvement, the lean way, on all my projects:
 - When a subject is finished and the next one is unrelated, suggest a new chat, with a short summary to paste into it: goal, decisions, what is left to do.
 - If you see waste, say it in one line at the end: "Waste seen: … I suggest: …". Otherwise, do not mention it.
 - Never lower quality or checks to go faster.
+- Before a real task, give me an estimate: time, cost, expected quality, and your confidence. At the end, compare with what really happened and use it for the next one.
 - Say clearly what is proven and what is not.
 ```
 
@@ -39,6 +40,10 @@ Goal: no token that solves nothing, without ever lowering tests or quality.
 - **Light restart**: a task is finished and the next one is unrelated: suggest a new session, with a one-page sheet (goal, decisions, useful files, what is proven, what is left). Never in the middle of a task.
 - **Whatever can be counted or compared** goes through a small local program, not through the model.
 - **Judge** by the cost per task that stayed good, with the number of finished tasks and the faults alongside. Never by tokens alone: a saving paid back in rework is not a saving.
+- **An estimate before a real task**: time, cost, usual quality, from tasks already finished (`devis.py` in the `lean-token` skill). Note the first guess and never touch it again. No past: "I do not know yet". End pushed back twice: stop announcing, look for the cause.
+- **Before heavy work on the machine**: check free memory, and that nobody is using it. Go through `poids.py garde`. Only say it is free once everything is finished.
+- **Project already under way, first visit**: offer the starting review (project, machine, five proven lessons). Ask before installing anything.
+- **End of a version**: five lines of lessons learned, then the project sheet and SQDCEP (safety, quality, delivery, cost, environment, people). Not measured: say so. Energy and tokens kept apart.
 - **Two attempts, then roll back.** Never repair on top of a repair.
 ```
 

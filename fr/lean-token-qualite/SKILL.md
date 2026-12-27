@@ -53,3 +53,5 @@ Avant de dire « prouvé », « bon » ou « refusé », lire [rex.md](reference
 - 5 pourquoi, DMAIC et A3 : `lean-token`, fiches `references/dmaic.md` et `references/methodes.md`.
 - 8D, AMDEC, plan de contrôle, audit : [Quality-Engineering-Skills](https://github.com/rbraga01/Quality-Engineering-Skills), licence MIT, des fiches sans calcul.
 - Ce que ces programmes ne font pas : [mfgQC](https://github.com/cjbrant/mfgQC), licence MIT. Il demande d'installer pandas, SciPy et d'autres : demander d'abord.
+
+Par Dorian Boyer, licence MIT.

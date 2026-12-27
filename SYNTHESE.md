@@ -2,6 +2,8 @@
 
 *[English](SUMMARY.md)* · [Retour à l'accueil](LISEZMOI.md)
 
+Par Dorian Boyer, ingénieur amélioration continue.
+
 Avec une IA, tout le monde cherche à **économiser** des tokens. Mais dépenser moins ne veut pas dire dépenser mieux. Si l'on supprime une relecture ou un contrôle, le compteur baisse, puis il faut parfois refaire le travail. On peut même finir par payer davantage : dans une [étude](https://arxiv.org/abs/2607.12161), réduire de 38 % les tokens des sorties d'outils a fait monter la facture de 6,8 %.
 
 La bonne question n'est donc pas « combien de tokens en moins ? », mais « **combien ont vraiment servi ?** »
@@ -53,6 +55,15 @@ DMAIC est une méthode d'amélioration en cinq étapes. Chacune répond à une q
 Avant cela, nous avions rendu certains essais jusqu'à 15 fois plus rapides. La dépense a pourtant continué de monter : nous avions amélioré une étape sans chercher la cause du problème.
 
 [DMAIC pour les tokens, pas à pas](fr/lean-token/references/dmaic.md)
+
+## Et la question du début : quand, et combien ?
+Le TRS dit si les tokens servent. Il restait à savoir **quand ce sera fini, et combien cela va coûter**.
+- **Le takt** : le budget qui reste, divisé par les tâches à finir. C'est ce qu'on peut dépenser par tâche.
+- **Le devis** : on compare le temps réel au temps annoncé des tâches passées, et l'on corrige la prochaine annonce. Il donne le temps, le coût et la qualité habituelle. Sans tâche passée, il ne dit rien.
+- **La boucle** : après chaque version, on cherche d'où vient l'écart, on améliore une seule chose et on refait le devis.
+- **Le SQDCEP** : à la fin, six lignes pour suivre le projet. Sécurité, qualité, délai, coût, environnement, personnes.
+
+D'autres outils estiment déjà un temps ou un coût. Ici, le devis est relié à toute la démarche. **Il n'est pas encore prouvé** : il faut une vingtaine de tâches notées. [Le détail](fr/lean-token/references/methodes.md)
 
 ## L'outil qu'on en a tiré
 Nous avons réuni cette méthode dans un **skill**, c'est-à-dire un mode d'emploi que l'IA consulte d'elle-même quand elle en a besoin. Il s'appelle **Lean Dev and Token**. Il est gratuit et s'ajoute à Claude Code.
