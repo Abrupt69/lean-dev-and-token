@@ -140,6 +140,18 @@ We ran the same counters on five projects by the same person. **Everywhere, 81 t
 
 [The full guide](en/dev-rapide/references/dmaic.md) gives the commands, the leads and the four questions to ask before launching an AI.
 
+## How much can be saved?
+We replayed the week of work by computation, with [`atelier/gain-possible.py`](atelier/gain-possible.py). **This is an estimate, not a saving we obtained.**
+
+| Lever | Share of cost | What it means |
+|---|---|---|
+| Shorter sessions, 200,000 tokens at most | **8 to 15%** | depending on what a restart costs, 100,000 or 60,000 tokens |
+| The AI's starting baggage | about 10% | rules, tools and connectors, about 55,000 tokens carried at every answer; only part of it can go |
+| The same text file reopened without having changed | next to nothing | we believed the opposite; reads through shell commands are not seen |
+| Not launching a useless agent | **cannot be computed** | agents make up about 72% of the cost, but nothing tells afterwards which ones were useless |
+
+These rows partly overlap: do not add them up. Shortening a session also has a risk, that of forgetting a decision. So our goal, half the cost, will not be reached by tidying up: it will mostly take **launching less useless work**.
+
 ## What we have not proven
 - **The savings.** The method is a few hours old on this page's date, 27 December 2026.
 - **Our main bet:** at equal quality, limiting open tasks saves more than shortening the AI's answers. If the figures say otherwise, we will write it.
@@ -164,6 +176,8 @@ We ran the same counters on five projects by the same person. **Everywhere, 81 t
 We read the abstracts of the three papers, not the full texts. What we add is a dated case: causes in the organisation, a measured cost, and programs that enforce the rules.
 
 ## Install the skill
+The simplest first: [copy the instructions](INSTRUCTIONS.en.md) into Claude, with nothing to install. For the tools and the full method:
+
 Download this repository, open a terminal in its folder, then:
 ```bash
 mkdir -p ~/.claude/skills
@@ -182,6 +196,7 @@ It works without a game: the method and the general scripts depend on no engine.
 ## Read more
 | Page | What is in it |
 |---|---|
+| [Instructions to copy](INSTRUCTIONS.en.md) | The text to paste into Claude and Claude Code |
 | [DMAIC for tokens](en/dev-rapide/references/dmaic.md) | The approach step by step, on any project |
 | [The tools](TOOLS.md) | Every script, our before / after test by test, limits, sources |
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |

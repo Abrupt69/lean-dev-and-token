@@ -58,6 +58,7 @@ Dans [`atelier/`](atelier).
 |---|---|---|
 | `une-tache.py` | Une seule tâche ouverte, imposée par un crochet git. Une tâche ne finit que si son essai réussit | `python3 une-tache.py installe` |
 | `alarme.py` | Lit les transcriptions de Claude Code et prévient : trop d'agents, même tâche relancée, dépense inhabituelle. Code 1 si elle sonne | `python3 alarme.py --histoire` |
+| `gain-possible.py` | Estime, sur la semaine passée, ce que des sessions plus courtes auraient économisé. `REPRISE` : ce que coûte un redémarrage, en tokens | `REPRISE=60000 python3 gain-possible.py ./DOSSIER_DE_TRANSCRIPTIONS` |
 
 `une-tache.py` garde son histoire dans `.git/une-tache.histoire.jsonl`, que `cout-par-tache.py` sait lire. L'alarme reconnaît une tâche relancée à son nom, elle est donc approximative ; ses seuils sont les nôtres, à régler avec `SEUIL_AGENTS`, `SEUIL_REPRISES` et `SEUIL_RYTHME`.
 

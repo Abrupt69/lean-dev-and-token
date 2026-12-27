@@ -58,6 +58,7 @@ In [`atelier/`](atelier). They print in French.
 |---|---|---|
 | `une-tache.py` | One open task at a time, enforced by a git hook. A task ends only if its test passes | `python3 une-tache.py installe` |
 | `alarme.py` | Reads Claude Code transcripts and warns: too many agents, same task relaunched, unusual spending. Exit code 1 if it rings | `python3 alarme.py --histoire` |
+| `gain-possible.py` | Estimates, on the past week, what shorter sessions would have saved. `REPRISE`: what a restart costs, in tokens | `REPRISE=60000 python3 gain-possible.py ./TRANSCRIPT_FOLDER` |
 
 `une-tache.py` keeps its history in `.git/une-tache.histoire.jsonl`, which `cout-par-tache.py` reads. The alarm recognises a relaunched task by its name, so it is approximate; its thresholds are ours, set them with `SEUIL_AGENTS`, `SEUIL_REPRISES` and `SEUIL_RYTHME`.
 

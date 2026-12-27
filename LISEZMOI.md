@@ -140,6 +140,18 @@ On a passé les mêmes compteurs sur cinq projets de la même personne. **Partou
 
 [Le guide complet](fr/dev-rapide/references/dmaic.md) donne les commandes, les pistes et les quatre questions à se poser avant de lancer une IA.
 
+## Combien peut-on gagner ?
+On a rejoué par le calcul la semaine de travail, avec [`atelier/gain-possible.py`](atelier/gain-possible.py). **C'est une estimation, pas un gain obtenu.**
+
+| Levier | Part du coût | Ce que ça veut dire |
+|---|---|---|
+| Des sessions plus courtes, 200 000 tokens au plus | **8 à 15 %** | selon ce que coûte un redémarrage, 100 000 ou 60 000 tokens |
+| Le bagage de départ de l'IA | environ 10 % | règles, outils et connecteurs, environ 55 000 tokens portés à chaque réponse ; une partie seulement peut partir |
+| Un même fichier texte rouvert sans avoir changé | presque rien | on croyait le contraire ; les lectures par commande ne sont pas vues |
+| Ne pas lancer un agent inutile | **pas calculable** | les agents font environ 72 % du coût, mais rien ne dit après coup lesquels étaient inutiles |
+
+Ces lignes se recouvrent en partie : on ne les additionne pas. Raccourcir une session a aussi un risque, celui d'oublier une décision. Notre objectif, moitié moins, ne sera donc pas atteint en rangeant mieux : il faudra surtout **lancer moins de travail inutile**.
+
 ## Ce qu'on n'a pas prouvé
 - **Le gain.** À la date de cette page, le 27 décembre 2026, la méthode a quelques heures.
 - **Notre pari :** à qualité égale, limiter les tâches ouvertes économise plus que raccourcir les réponses de l'IA. Si les chiffres disent le contraire, on l'écrira.
@@ -164,6 +176,8 @@ On a passé les mêmes compteurs sur cinq projets de la même personne. **Partou
 On a lu les résumés des trois études, pas les textes entiers. Ce qu'on ajoute, c'est un cas daté : des causes dans l'organisation, un coût mesuré, et des programmes qui font respecter les règles.
 
 ## Installer le skill
+Le plus simple d'abord : [copier les instructions](INSTRUCTIONS.md) dans Claude, sans rien installer. Pour les outils et la méthode complète :
+
 Téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :
 ```bash
 mkdir -p ~/.claude/skills
@@ -182,6 +196,7 @@ Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent
 ## Pour aller plus loin
 | Page | Ce qu'on y trouve |
 |---|---|
+| [Les instructions à copier](INSTRUCTIONS.md) | Le texte à coller dans Claude et dans Claude Code |
 | [Le DMAIC du token](fr/dev-rapide/references/dmaic.md) | La démarche pas à pas, sur n'importe quel projet |
 | [Les outils](OUTILS.md) | Chaque script, nos avant / après essai par essai, les limites, les sources |
 | [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
