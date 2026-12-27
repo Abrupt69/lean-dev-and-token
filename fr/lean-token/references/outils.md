@@ -16,7 +16,7 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | `ou-partent-les-tokens.py` | `./DOSSIER_DE_TRANSCRIPTIONS... [--jours 7] [--json]` | Lecture seule. Relu ou écrit, agents ou session principale, par jour. Dit où ça part, pas si c'était utile. |
 | `ce-qui-reste.py` | `[DOSSIER_GIT] [--jours 30] [--ext .py,.ts] [--sans MOTIF] [--json]` | Lecture seule. Lignes écrites, encore là ou écrasées depuis. Ne voit pas ce qui est refait avant d'être enregistré. |
 | `vieilles-sorties.py` | `DOSSIERS... [--jours 7] [--gros 8000] [--json]` | Lecture seule. Estimation : 1 jeton = 3,5 caractères, images non comptées. Code 2 : rien à compter. |
-| `memoire-perdue.py` | `DOSSIERS... [--json]` | Lecture seule. Compte le contexte réécrit au lieu d'être relu. Prix supposés : 1,25 contre 0,1. Code 2 : rien à compter. |
+| `memoire-perdue.py` | `DOSSIERS... [--json]` | Lecture seule. Compte le contexte réécrit au lieu d'être relu. Tarif public du modèle, écrit en dur : à revoir si la grille change. Code 2 : rien à compter. |
 | `verifie.py` | sans option, ou un nom d'outil | Contrôle les dix autres. À lancer sur une nouvelle machine ou après avoir touché un script. |
 
 

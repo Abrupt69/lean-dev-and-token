@@ -80,7 +80,7 @@ On les lit **ensemble**, une fois par version. Un coût qui baisse pendant que l
 Une réponse manque : on ne lance pas.
 
 ## Ce qu'on a vu sur cinq projets
-Mesuré le 27/12/2026 sur les transcriptions gardées, même personne, périodes et tailles différentes.
+Mesuré le 27/12/2026 sur les transcriptions gardées, même personne, périodes et tailles différentes. Calculé avec les anciens rapports de prix (mise en cache 1,25, relecture 0,1), pas refait depuis.
 
 | Projet | Jours actifs | Contexte chargé ou relu | Dû aux agents | Lignes écrasées |
 |---|---|---|---|---|

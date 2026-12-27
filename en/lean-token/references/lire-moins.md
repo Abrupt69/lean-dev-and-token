@@ -28,6 +28,6 @@ Pages read on 27/12/2026. Their figures, not ours, not reproduced here.
 One study says the opposite when too much is cut: 38% fewer tool tokens, a bill 6.8% higher (arXiv 2607.12161). **Measure your own, by the cost per task that stayed good.**
 
 ## What we left out, and why
-- **Telegraphic style**: little to gain here, writing is only 13 to 16% of the cost, and it is harder to understand.
+- **Telegraphic style**: little to gain here, writing is only 15 to 19% of the cost, and it is harder to understand.
 - **A program placed between the AI and its provider**: it sees everything go by. Each person decides; a skill should not install it.
 - **Choosing a smaller model by itself**: an interesting lead, their result is still provisional.

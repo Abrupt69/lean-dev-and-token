@@ -3,7 +3,12 @@
   alarme.py            regarde les 3 dernières heures ; code 1 et une ligne par alarme
   alarme.py --histoire rejoue les 7 derniers jours, pour régler les seuils"""
 import json,glob,os,sys,time,re,collections,calendar
-P={'input_tokens':1,'cache_creation_input_tokens':1.25,'cache_read_input_tokens':.1,'output_tokens':5}
+def prix(m):
+    """[lu sans cache, mis en cache, relu, écrit] x tarif public, en « tokens lus » (grille Anthropic, 27/12/2026).
+    Mis en cache : 1,25 pour 5 min, 2 pour 1 h. Relu : 0,025 à 0,1 selon le modèle ; modèle inconnu : 0,1. À revoir si la grille change."""
+    u = m["usage"]; x = str(m.get("model") or ""); w = u.get("cache_creation_input_tokens") or 0; h = min(w, (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0)
+    r = .025 if any(k in x for k in ("fable-5-1", "fable-5-2", "mythos-5-1", "mythos-5-2")) else .05 if any(k in x for k in ("opus-5-5", "opus-5-6", "sonnet-5-5", "sonnet-5-6")) else .1
+    return [u.get("input_tokens") or 0, 1.25 * (w - h) + 2 * h, r * (u.get("cache_read_input_tokens") or 0), 5 * (u.get("output_tokens") or 0)]
 SEUIL_AGENTS=int(os.environ.get('SEUIL_AGENTS',8)); SEUIL_REPRISES=int(os.environ.get('SEUIL_REPRISES',4)); SEUIL_RYTHME=float(os.environ.get('SEUIL_RYTHME',2.5))
 VIDES=set('de du des la le les un une et a au aux en pour par sur dans avec l d relire verifier corriger finir reprendre suite lot v2 v3 juge'.split())
 def norme(t):
@@ -33,9 +38,9 @@ def charge(j=7):
             try: d=json.loads(l); t=calendar.timegm(time.strptime(d['timestamp'][:19],'%Y-%m-%dT%H:%M:%S'))
             except Exception: continue
             if t<lim: continue
-            m=d.get('message') or {}; u=m.get('usage') or {}
+            m=d.get('message') or {}; u=m.get('usage') or {}; m['usage']=u
             if m.get('id') in vus: continue
-            vus.add(m.get('id')); U.append((t,sum((u.get(k) or 0)*p for k,p in P.items()),(u.get('output_tokens') or 0)*5))
+            vus.add(m.get('id')); U.append((t,sum(prix(m)),(u.get('output_tokens') or 0)*5))
     return U,A
 def juge(U,A,fin):
     r=[]; d3=[x for x in U if fin-10800<x[0]<=fin]; tot=sum(x[1] for x in d3)

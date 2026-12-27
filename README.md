@@ -17,7 +17,7 @@ This page tells what we saw, what we measured, and the method that came out of i
 [The story](#the-story) · [The figures](#what-the-figures-said) · [The method](#the-method) · [Install the skill](#install-the-skill)
 
 ## In thirty seconds
-- **About 85% of our cost was context, loaded or reread.** Only 15% was writing.
+- **About 82% of our cost was context, loaded or reread.** Only 18% was writing.
 - **An agent cost 4.3 times more after five days**, while we launched half as many.
 - Making the tests faster worked, and the total still went up.
 - The cause we settled on was not the model. **Nothing stopped us from starting something new before finishing.**
@@ -51,17 +51,19 @@ The second one is already a program. So we wrote it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/agents-en-sombre.svg">
-  <img src="images/agents-en-clair.svg" alt="From 22 to 26 December, agents launched per day fall from 166 to 82, while the average cost of an agent rises from 1.1 to 4.7 million weighted units" width="100%">
+  <img src="images/agents-en-clair.svg" alt="From 22 to 26 December, agents launched per day fall from 166 to 82, while the average cost of an agent rises from 0.9 to 4.1 million weighted units" width="100%">
 </picture>
 
 | One week, two machines | Laptop | Desktop |
 |---|---|---|
-| Context, loaded or reread | 84% | 87% |
-| Writing | 16% | 13% |
-| Share of the cost due to agents | 64% | 80% |
-| Agents launched | 308 | 370 |
+| Context, loaded or reread | 81% | 85% |
+| Writing | 19% | 15% |
+| Share of the cost due to agents | 66% | 80% |
+| Agents launched | 311 | 370 |
 
-A "weighted unit" is one token read without cache. Written to cache counts 1.25, reread from cache 0.1, written by the model 5. These ratios are assumed, not taken from an invoice.
+A "weighted unit" is one token read without cache. The others follow [Anthropic's public price list](https://platform.claude.com/docs/en/about-claude/pricing): written to cache, 1.25 for 5 minutes or 2 for one hour; reread from cache, 0.05 on our models; written by the model, 5. This is not an invoice, and nothing says a subscription counts the same way.
+
+*Corrected on 27 December: the first figures assumed 1.25 and 0.1 everywhere. Rereading therefore costs less than announced, and reloading after a wait costs more.*
 
 We do not know why each agent became more expensive. A bigger project, longer missions, more tests to read: we cannot tell them apart.
 
@@ -136,21 +138,22 @@ The approach depends on neither the game nor the language. It is DMAIC, from lea
 | **Improve** | One task at a time, a lock, cascading tests | in progress |
 | **Control** | Same counters, version after version | to come |
 
-We ran the same counters on five projects by the same person. **Everywhere, 81 to 96% of the cost goes to loading and rereading context.** Overwritten work is a minority: 3 to 22% of code lines, on the four projects where we could count it. Reading is often necessary: we do not know yet which share is useless.
+We ran the same counters on five projects by the same person. **Everywhere, 81 to 96% of the cost goes to loading and rereading context**, with the former price ratios; that calculation has not been redone. Overwritten work is a minority: 3 to 22% of code lines, on the four projects where we could count it. Reading is often necessary: we do not know yet which share is useless.
 
 [The full guide](en/lean-token/references/dmaic.md) gives the commands, the leads and the four questions to ask before launching an AI.
 
 ## How much can be saved?
-*Corrected on December 27: the first version said 8 to 15%, with a restart assumed too light.*
+*Corrected twice on 27 December: we announced 8 to 15%, then 2 to 15%. The restart was assumed too light, and rereading twice too expensive.*
 
 We replayed the week of work by computation, with [`atelier/gain-possible.py`](atelier/gain-possible.py). **This is an estimate, not a saving we obtained.**
 
 | Lever | Share of cost | What it means |
 |---|---|---|
-| Shorter sessions, 200,000 tokens at most | **2 to 15%** | 2% if the session restarts with 125,000 tokens, which is what we observe after a summary; 15% if it restarts with 60,000 |
-| The AI's starting baggage | about 10% | rules, tools and connectors, about 55,000 tokens carried at every answer; only part of it can go |
+| Shorter sessions, 200,000 tokens at most | **0 to 5%** | nothing if the session restarts with 125,000 tokens, which is what we observe after a summary; 5% if it restarts with 60,000 |
+| Never letting an agent wait more than 5 minutes | **up to 28%** | computed ceiling: everything paid again after a wait; stopping and relaunching an agent has a cost too |
+| The AI's starting baggage | about 6% | rules, tools and connectors, about 55,000 tokens carried at every answer; only part of it can go |
 | The same text file reopened without having changed | next to nothing | we believed the opposite; reads through shell commands are not seen |
-| Not launching a useless agent | **cannot be computed** | agents make up about 72% of the cost, but nothing tells afterwards which ones were useless |
+| Not launching a useless agent | **cannot be computed** | agents make up about 73% of the cost, but nothing tells afterwards which ones were useless |
 
 A [November 2026 study](https://arxiv.org/abs/2611.20873) estimates about 60% less energy when starting a fresh session for each task, on a single engineer's sessions. Our figure is far lower: **the saving mostly depends on how light the restart is.**
 
@@ -164,7 +167,7 @@ These rows partly overlap: do not add them up. Shortening a session also has a r
 | To be filled in | Before | Goal | After |
 |---|---|---|---|
 | Agents over seven days | 678 * | under 340 | |
-| Cost over seven days, millions of units | 2,430 * | under 1,215 | |
+| Cost over seven days, millions of units | 2,040 * | under 1,020 | |
 | Real cost per task that stayed good | not measured | falling | |
 | Scrap rate (cost of rework and abandoned tasks) | not measured | 10%, then 5%, then 2% | |
 | Blocking regressions after delivery | not counted | 0 | |
@@ -206,7 +209,7 @@ python3 /path/to/lean-token/atelier/une-tache.py installe
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |
 | [Who does what](en/lean-token/references/qui-fait-quoi.md) | Handing a repeated task to a program |
-| [The cost formula](en/lean-token/references/formule.md) | One session, one wait, the token yield as a single percentage. Our largest measured leak: 22% |
+| [The cost formula](en/lean-token/references/formule.md) | One session, one wait, the token yield as a single percentage. Our largest measured leak: 28% |
 | [The seven cases](en/lean-token/references/cas.md) | Slow tests or startup: signs, actions, pitfalls |
 | [Read less](en/lean-token/references/lire-moins.md) | Old outputs being reread, and what Lean AI, Caveman and Token Optimizer teach us |
 | [Large projects](en/lean-token/references/gros-projets.md) | Small closed versions, cascading tests |

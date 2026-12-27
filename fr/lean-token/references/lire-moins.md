@@ -28,6 +28,6 @@ Pages lues le 27/12/2026. Leurs chiffres, pas les nôtres, non refaits ici.
 Une étude dit l'inverse si l'on coupe trop : 38 % de tokens d'outils en moins, facture 6,8 % plus haute (arXiv 2607.12161). **Mesurer chez soi, au coût par tâche restée bonne.**
 
 ## Ce qu'on n'a pas repris, et pourquoi
-- **Le style télégraphique** : peu de gain ici, l'écriture ne fait que 13 à 16 % du coût, et on comprend moins bien.
+- **Le style télégraphique** : peu de gain ici, l'écriture ne fait que 15 à 19 % du coût, et on comprend moins bien.
 - **Un programme placé entre l'IA et son fournisseur** : il voit tout passer. Chacun décide, ce n'est pas à un skill de l'installer.
 - **Choisir seul un modèle plus petit** : piste intéressante, leur résultat est encore provisoire.

@@ -9,13 +9,13 @@ Les outils se contrôlent eux-mêmes, sans Godot et sans Claude, en une à deux 
 ```bash
 python3 fr/lean-token/scripts/verifie.py
 ```
-Chez nous, le 27/12/2026 : **139 contrôles bons, 0 raté**. On n'y teste pas seulement ce qui marche. On y coupe des commandes en route, on remplit le disque, on compare vingt fois deux commandes identiques pour voir si l'outil invente un gain. Extrait :
+Chez nous, le 27/12/2026 : **142 contrôles bons, 0 raté**. On n'y teste pas seulement ce qui marche. On y coupe des commandes en route, on remplit le disque, on compare vingt fois deux commandes identiques pour voir si l'outil invente un gain. Extrait :
 ```text
 bon  file : l'attente ne compte pas dans --duree
 bon  plusieurs : erreur cachée par un tube, vue
 bon  avant-apres : plus rapide mais faux, refusé
 bon  avant-apres : 20 fois deux commandes identiques, presque aucun faux gain (1 toléré)
-139 bons, 0 ratés
+142 bons, 0 ratés
 ```
 
 ## 2. Le temps gagné

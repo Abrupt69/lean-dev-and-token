@@ -17,7 +17,7 @@ Cette page raconte ce qu'on a vu, ce qu'on a mesuré, et la méthode qui en est 
 [L'histoire](#lhistoire) · [Les chiffres](#ce-que-les-chiffres-ont-dit) · [La méthode](#la-méthode) · [Installer le skill](#installer-le-skill)
 
 ## En trente secondes
-- **Environ 85 % de notre coût, c'était du contexte chargé ou relu.** L'écriture n'en faisait que 15 %.
+- **Environ 82 % de notre coût, c'était du contexte chargé ou relu.** L'écriture n'en faisait que 18 %.
 - **Un agent coûtait 4,3 fois plus cher au bout de cinq jours**, alors qu'on en lançait deux fois moins.
 - Accélérer les essais a marché, et le total a continué de monter.
 - La cause retenue n'était pas le modèle. **Rien ne nous empêchait de commencer autre chose avant d'avoir fini.**
@@ -51,17 +51,19 @@ La deuxième phrase est déjà un programme. On l'a donc écrit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/agents-fr-sombre.svg">
-  <img src="images/agents-fr-clair.svg" alt="Du 22 au 26 décembre, les agents lancés par jour passent de 166 à 82, et le coût moyen d’un agent monte de 1,1 à 4,7 millions d’unités pondérées" width="100%">
+  <img src="images/agents-fr-clair.svg" alt="Du 22 au 26 décembre, les agents lancés par jour passent de 166 à 82, et le coût moyen d’un agent monte de 0,9 à 4,1 millions d’unités pondérées" width="100%">
 </picture>
 
 | Une semaine, deux machines | Portable | Fixe |
 |---|---|---|
-| Contexte, chargé ou relu | 84 % | 87 % |
-| Écriture | 16 % | 13 % |
-| Part du coût due aux agents | 64 % | 80 % |
-| Agents lancés | 308 | 370 |
+| Contexte, chargé ou relu | 81 % | 85 % |
+| Écriture | 19 % | 15 % |
+| Part du coût due aux agents | 66 % | 80 % |
+| Agents lancés | 311 | 370 |
 
-Une « unité pondérée » vaut un token lu sans cache. Un token mis en cache compte 1,25, relu du cache 0,1, écrit par le modèle 5. Ces rapports sont supposés, ils ne viennent pas d'une facture.
+Une « unité pondérée » vaut un token lu sans cache. Les autres suivent la [grille publique d'Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) : mis en cache, 1,25 pour 5 minutes ou 2 pour une heure ; relu du cache, 0,05 sur nos modèles ; écrit par le modèle, 5. Ce n'est pas une facture, et rien ne dit qu'un abonnement compte pareil.
+
+*Corrigé le 27 décembre : les premiers chiffres supposaient 1,25 et 0,1 partout. Relire coûte donc moins qu'annoncé, et recharger après une attente coûte plus.*
 
 On ne sait pas pourquoi chaque agent est devenu plus cher. Un projet plus gros, des missions plus longues, plus d'essais à lire : on ne peut pas les départager.
 
@@ -136,21 +138,22 @@ La démarche ne dépend ni du jeu, ni du langage. C'est le DMAIC du lean six sig
 | **Améliorer** | Une tâche à la fois, un verrou, une cascade d'essais | en cours |
 | **Contrôler** | Mêmes compteurs, version après version | à venir |
 
-On a passé les mêmes compteurs sur cinq projets de la même personne. **Partout, 81 à 96 % du coût part à charger et relire du contexte.** Le travail écrasé, lui, reste minoritaire : 3 à 22 % des lignes de code, sur les quatre projets où on a pu le compter. Lire est souvent nécessaire : on ne sait pas encore quelle part est inutile.
+On a passé les mêmes compteurs sur cinq projets de la même personne. **Partout, 81 à 96 % du coût part à charger et relire du contexte**, avec les anciens rapports de prix ; ce calcul-là n'a pas été refait. Le travail écrasé, lui, reste minoritaire : 3 à 22 % des lignes de code, sur les quatre projets où on a pu le compter. Lire est souvent nécessaire : on ne sait pas encore quelle part est inutile.
 
 [Le guide complet](fr/lean-token/references/dmaic.md) donne les commandes, les pistes et les quatre questions à se poser avant de lancer une IA.
 
 ## Combien peut-on gagner ?
-*Corrigé le 27 décembre : la première version annonçait 8 à 15 %, avec un redémarrage supposé trop léger.*
+*Corrigé deux fois le 27 décembre : on a annoncé 8 à 15 %, puis 2 à 15 %. Le redémarrage était supposé trop léger, et la relecture deux fois trop chère.*
 
 On a rejoué par le calcul la semaine de travail, avec [`atelier/gain-possible.py`](atelier/gain-possible.py). **C'est une estimation, pas un gain obtenu.**
 
 | Levier | Part du coût | Ce que ça veut dire |
 |---|---|---|
-| Des sessions plus courtes, 200 000 tokens au plus | **2 à 15 %** | 2 % si la session repart avec 125 000 tokens, ce qu'on observe après un résumé ; 15 % si elle repart avec 60 000 |
-| Le bagage de départ de l'IA | environ 10 % | règles, outils et connecteurs, environ 55 000 tokens portés à chaque réponse ; une partie seulement peut partir |
+| Des sessions plus courtes, 200 000 tokens au plus | **0 à 5 %** | rien si la session repart avec 125 000 tokens, ce qu'on observe après un résumé ; 5 % si elle repart avec 60 000 |
+| Ne plus laisser un agent attendre plus de 5 minutes | **jusqu'à 28 %** | plafond calculé : tout ce qui a été repayé après une attente ; un agent arrêté puis relancé coûte aussi |
+| Le bagage de départ de l'IA | environ 6 % | règles, outils et connecteurs, environ 55 000 tokens portés à chaque réponse ; une partie seulement peut partir |
 | Un même fichier texte rouvert sans avoir changé | presque rien | on croyait le contraire ; les lectures par commande ne sont pas vues |
-| Ne pas lancer un agent inutile | **pas calculable** | les agents font environ 72 % du coût, mais rien ne dit après coup lesquels étaient inutiles |
+| Ne pas lancer un agent inutile | **pas calculable** | les agents font environ 73 % du coût, mais rien ne dit après coup lesquels étaient inutiles |
 
 Une [étude de novembre 2026](https://arxiv.org/abs/2611.20873) estime environ 60 % d'énergie en moins en repartant d'une session neuve à chaque tâche, sur les sessions d'un seul ingénieur. Notre calcul est bien plus bas : **le gain dépend surtout de la légèreté du redémarrage.**
 
@@ -164,7 +167,7 @@ Ces lignes se recouvrent en partie : on ne les additionne pas. Raccourcir une se
 | À remplir | Avant | But | Après |
 |---|---|---|---|
 | Agents en sept jours | 678 * | moins de 340 | |
-| Coût en sept jours, millions d'unités | 2 430 * | moins de 1 215 | |
+| Coût en sept jours, millions d'unités | 2 040 * | moins de 1 020 | |
 | Coût réel par tâche restée bonne | pas mesuré | en baisse | |
 | Taux de rebut (coût des reprises et des abandons) | pas mesuré | 10 %, puis 5 %, puis 2 % | |
 | Régressions bloquantes après livraison | pas comptées | 0 | |
@@ -206,7 +209,7 @@ python3 /chemin/vers/lean-token/atelier/une-tache.py installe
 | [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
 | [Les preuves](PREUVES.md) | Ce qu'on a contrôlé et comment |
 | [Qui fait quoi](fr/lean-token/references/qui-fait-quoi.md) | Confier une tâche répétée à un programme |
-| [La formule du coût](fr/lean-token/references/formule.md) | Une session, une attente, le rendement du token en un pourcentage. Notre plus grosse fuite mesurée : 22 % |
+| [La formule du coût](fr/lean-token/references/formule.md) | Une session, une attente, le rendement du token en un pourcentage. Notre plus grosse fuite mesurée : 28 % |
 | [Les sept cas](fr/lean-token/references/cas.md) | Essais ou démarrage trop longs : signes, gestes, pièges |
 | [Lire moins](fr/lean-token/references/lire-moins.md) | Les vieilles sorties relues, et ce que nous apprennent Lean AI, Caveman et Token Optimizer |
 | [Gros projets](fr/lean-token/references/gros-projets.md) | Petites versions fermées, essais en cascade |

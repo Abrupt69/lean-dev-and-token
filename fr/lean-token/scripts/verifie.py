@@ -315,6 +315,9 @@ def essaie_ou_partent_les_tokens():
     rep("s.jsonl", "a", 5, 0); rep("s.jsonl", "a", 5, 1); rep("s.jsonl", "vieux", 90, 0, 30); rep("agent-1.jsonl", "b", 25, 1); rep("agent-1.jsonl", "c", 5, 0, 1); L["s.jsonl"] += ["\"usage\" cassée", '{"message": "x", "usage": 1}']
     for f, l in L.items(): ecrit(f"opt/{f}", "\n".join(l) + "\n")
     c, s = o("ou-partent-les-tokens", "opt", "--json"); d = json.loads(s) if c == 0 else {}; ok("tokens : total, relu, part et prix de l'agent ; réponse coupée en deux comptée une fois, vieille ignorée", [d.get(k) for k in ("total", "part_relue", "part_agents", "agents", "cout_moyen_agent")] == [45, .778, .778, 1, 35], s)
+    ecrit("pr/s.jsonl", "".join(json.dumps({"timestamp": midi.isoformat(), "message": {"id": n, "model": m, "usage": u}}) + "\n" for n, m, u in (("a", "claude-opus-5-6", {"cache_read_input_tokens": 10**8}), ("b", "claude-fable-5-2", {"cache_read_input_tokens": 10**8}), ("c", "claude-opus-5", {"cache_read_input_tokens": 10**8}))))
+    ecrit("ph/s.jsonl", json.dumps({"timestamp": midi.isoformat(), "message": {"id": "a", "model": "claude-opus-5-6", "usage": {"cache_creation_input_tokens": 3 * 10**6, "cache_creation": {"ephemeral_1h_input_tokens": 10**6, "ephemeral_5m_input_tokens": 2 * 10**6}}}}) + "\n")
+    ok("tokens : la relecture suit le tarif du modèle", json.loads(o("ou-partent-les-tokens", "pr", "--json")[1])["total"] == 17.5); ok("tokens : garder une heure coûte 2, cinq minutes 1,25", json.loads(o("ou-partent-les-tokens", "ph", "--json")[1])["total"] == 4.5)
     ok("tokens : chaque jour à part", [x["total"] for x in d.get("jours", {}).values()] == [5, 40], s)
     ecrit("vide/x.jsonl", "{}\n"); r = [o("ou-partent-les-tokens", x)[0] for x in ("vide", "absent")]; ok("tokens : rien à compter ou dossier absent : code 2", r == [2, 2], r)
 
@@ -349,11 +352,12 @@ def essaie_vieilles_sorties():
 def essaie_memoire_perdue():
     from datetime import datetime, timedelta
     h = datetime.now().astimezone() - timedelta(hours=5); L = []
-    def rep(n, sec, ecrit_, relu): L.append(json.dumps({"timestamp": (h + timedelta(seconds=sec)).isoformat(), "message": {"id": n, "usage": {"cache_creation_input_tokens": ecrit_, "cache_read_input_tokens": relu}}}))
+    def rep(n, sec, ecrit_, relu, mod=""): L.append(json.dumps({"timestamp": (h + timedelta(seconds=sec)).isoformat(), "message": {"id": n, "model": mod, "usage": {"cache_creation_input_tokens": ecrit_, "cache_read_input_tokens": relu}}}))
     rep("a", 0, 100000, 0); rep("b", 30, 0, 100000); rep("c", 630, 100000, 0); rep("d", 660, 0, 100000); ecrit("mp/agent-1.jsonl", "\n".join(L) + "\n")
     c, s = o("memoire-perdue", "mp", "--json"); d = json.loads(s).get("agents", {}) if c == 0 else {}
     ok("mémoire : contexte repayé après 10 min d'attente, vu une fois", [d.get("sans_cache"), d.get("apres_une_attente", {}).get("5 à 60 min")] == [1, 1], s)
     ok("mémoire : surcoût de 1,15 fois le contexte", d.get("part") == round(115000 / 270000, 3), s)
+    L.clear(); rep("e", 0, 100000, 0, "claude-opus-5-6"); rep("f", 600, 100000, 0, "claude-opus-5-6"); ecrit("mo/agent-2.jsonl", "\n".join(L) + "\n"); s = o("memoire-perdue", "mo", "--json")[1]; ok("mémoire : surcoût de 1,20 fois le contexte sur Opus 5.6", json.loads(s)["agents"]["part"] == .48, s)
     ok("mémoire : rien à compter : code 2", o("memoire-perdue", "absent")[0] == 2)
 
 

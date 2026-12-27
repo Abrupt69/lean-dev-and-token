@@ -79,7 +79,7 @@ Real cost = (first attempt + rework + checks) ÷ tasks that stayed good. `script
 - Our own hypothesis, **not proven**: limiting open tasks saves more than shortening answers.
 
 ## Our case, 27 December 2026
-- **Measured**, one week, two machines: 84 to 87% of the cost was context loaded or reread, 64 to 80% came from agents, about 680 agents. Cost weighted by assumed price ratios.
+- **Measured**, one week, two machines: 81 to 85% of the cost was context loaded or reread, 66 to 80% came from agents, about 680 agents. Cost weighted by the public price list.
 - **Handed to the machine**: a "one task at a time" lock, a spending alarm, a map of the links in the code (482 files in 2 s), a counter for an animation defect (7 faults before, 0 after, on 10 bodies), the request queue.
 - **In progress**: the full chain of tests before and after.
 - **Not proven yet**: the drop in tokens. To be filled in after the next version, with the same script.

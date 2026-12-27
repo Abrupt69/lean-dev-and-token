@@ -80,7 +80,7 @@ Coût réel = (premier essai + reprises + contrôles) ÷ tâches restées bonnes
 - Hypothèse à nous, **pas prouvée** : limiter les tâches ouvertes économise plus que raccourcir les réponses.
 
 ## Notre cas, 27/12/2026
-- **Mesuré**, 7 jours, deux machines : 84 à 87 % du coût en contexte rechargé ou relu, 64 à 80 % par des agents, environ 680 agents. Coût pondéré par des rapports de prix supposés.
+- **Mesuré**, 7 jours, deux machines : 81 à 85 % du coût en contexte rechargé ou relu, 66 à 80 % par des agents, environ 680 agents. Coût pondéré par le tarif public.
 - **Passé à la machine** : verrou « une tâche à la fois », alarme de consommation, carte des liaisons du code (482 fichiers en 2 s), compteur d'un défaut d'animation (7 fautes avant, 0 après, sur 10 corps), file des demandes.
 - **En cours** : enchaînement complet des essais avant et après.
 - **Pas encore prouvé** : la baisse des tokens. À remplir après la prochaine version, avec le même script.

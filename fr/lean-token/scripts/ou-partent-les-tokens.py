@@ -4,13 +4,18 @@
   ou-partent-les-tokens.py DOSSIER_DE_TRANSCRIPTIONS... [--jours 7] [--json]
 
 Donne : relu ou écrit, agents ou session principale, et l'évolution par jour. D'habitude, un projet = un dossier sous ~/.claude/projects/.
-Coût en millions d'unités pondérées : lu sans cache 1, mis en cache 1,25, relu du cache 0,1, écrit 5 (rapports supposés, pas une facture).
+Coût en millions d'unités pondérées : lu sans cache 1, mis en cache 1,25 ou 2, relu 0,025 à 0,1 selon le modèle, écrit 5 (tarif public, pas une facture).
 Un agent est compté le jour de sa naissance, sa dépense le jour où elle a lieu : un agent né le soir fausse un peu les deux jours.
 Il dit où ça part, pas si c'était utile. Lecture seule. Code 0, ou 2 s'il n'y a rien à compter."""
 import argparse, collections, glob, json, os, sys, time
 from datetime import datetime
 
-POIDS = {"input_tokens": 1, "cache_creation_input_tokens": 1.25, "cache_read_input_tokens": .1, "output_tokens": 5}
+def prix(m):
+    """[lu sans cache, mis en cache, relu, écrit] x tarif public, en « tokens lus » (grille Anthropic, 27/12/2026).
+    Mis en cache : 1,25 pour 5 min, 2 pour 1 h. Relu : 0,025 à 0,1 selon le modèle ; modèle inconnu : 0,1. À revoir si la grille change."""
+    u = m["usage"]; x = str(m.get("model") or ""); w = u.get("cache_creation_input_tokens") or 0; h = min(w, (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0)
+    r = .025 if any(k in x for k in ("fable-5-1", "fable-5-2", "mythos-5-1", "mythos-5-2")) else .05 if any(k in x for k in ("opus-5-5", "opus-5-6", "sonnet-5-5", "sonnet-5-6")) else .1
+    return [u.get("input_tokens") or 0, 1.25 * (w - h) + 2 * h, r * (u.get("cache_read_input_tokens") or 0), 5 * (u.get("output_tokens") or 0)]
 
 
 def main():
@@ -32,7 +37,7 @@ def main():
                     if agent and t >= lim: nes[datetime.fromtimestamp(t).strftime("%Y-%m-%d")] += 1
                 m = d.get("message"); u = m.get("usage") if isinstance(m, dict) else None
                 if not isinstance(u, dict) or t < lim: continue
-                c = [(u.get(k) or 0) * p / 1e6 for k, p in POIDS.items()]; n = m.get("id") or d.get("uuid") or (f, t)
+                c = [v / 1e6 for v in prix(m)]; n = m.get("id") or d.get("uuid") or (f, t)
                 # une réponse est écrite sur plusieurs lignes au même numéro : on garde le plus grand compte
                 vues[n] = (vues[n][0], vues[n][1], [max(x, y) for x, y in zip(vues[n][2], c)]) if n in vues else (t, agent, c)
     J = collections.defaultdict(lambda: [0., 0., 0.])                       # total, écrit, agents

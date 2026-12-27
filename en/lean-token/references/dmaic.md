@@ -80,7 +80,7 @@ Read them **together**, once per version. A cost that drops while faults rise is
 One answer missing: do not launch.
 
 ## What we saw on five projects
-Measured on 27 December 2026 on the transcripts still kept. Same person, different periods and sizes.
+Measured on 27 December 2026 on the transcripts still kept. Same person, different periods and sizes. Computed with the former price ratios (cache write 1.25, reread 0.1), not redone since.
 
 | Project | Active days | Context loaded or reread | Due to agents | Lines overwritten |
 |---|---|---|---|---|

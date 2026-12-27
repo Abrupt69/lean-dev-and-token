@@ -5,7 +5,7 @@
 
 TACHES.jsonl : une tâche par ligne, {"nom", "debut": "2026-12-27 03:45", "fin": "...", "abandon": "raison" si jetée,
 "reprise_de": "nom A" si elle répare la tâche A}. --reprise dit la même chose sans toucher au fichier.
-Coût en millions d'unités pondérées : lu sans cache 1, mis en cache 1,25, relu du cache 0,1, écrit 5 (rapports supposés).
+Coût en millions d'unités pondérées : lu sans cache 1, mis en cache 1,25 ou 2, relu 0,025 à 0,1 selon le modèle, écrit 5 (tarif public).
 Coût réel = tout le coût des tâches (essais, reprises et abandons compris) ÷ tâches finies sans reprise ensuite.
 Taux de rebut = coût des tâches abandonnées et des reprises ÷ coût de toutes les tâches.
 Bon du premier coup = tâches ni abandonnées, ni reprises ensuite ÷ tâches demandées (une reprise n'est pas une demande).
@@ -15,7 +15,12 @@ Lecture seule. Code 0, ou 2 si les données ne permettent pas de répondre."""
 import argparse, glob, json, os, sys
 from datetime import datetime, timedelta
 
-POIDS = {"input_tokens": 1, "cache_creation_input_tokens": 1.25, "cache_read_input_tokens": .1, "output_tokens": 5}
+def prix(m):
+    """[lu sans cache, mis en cache, relu, écrit] x tarif public, en « tokens lus » (grille Anthropic, 27/12/2026).
+    Mis en cache : 1,25 pour 5 min, 2 pour 1 h. Relu : 0,025 à 0,1 selon le modèle ; modèle inconnu : 0,1. À revoir si la grille change."""
+    u = m["usage"]; x = str(m.get("model") or ""); w = u.get("cache_creation_input_tokens") or 0; h = min(w, (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0)
+    r = .025 if any(k in x for k in ("fable-5-1", "fable-5-2", "mythos-5-1", "mythos-5-2")) else .05 if any(k in x for k in ("opus-5-5", "opus-5-6", "sonnet-5-5", "sonnet-5-6")) else .1
+    return [u.get("input_tokens") or 0, 1.25 * (w - h) + 2 * h, r * (u.get("cache_read_input_tokens") or 0), 5 * (u.get("output_tokens") or 0)]
 
 
 def reponses(sources, depuis):
@@ -27,13 +32,13 @@ def reponses(sources, depuis):
             for l in open(f, errors="ignore"):
                 if '"usage"' not in l: continue
                 try:
-                    d = json.loads(l); m = d["message"]; u = m["usage"]
+                    d = json.loads(l); m = d["message"]
                     t = datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00")).timestamp()
-                    n = m.get("id") or d.get("uuid") or (f, t); c = {k: u.get(k) or 0 for k in POIDS}
+                    n = m.get("id") or d.get("uuid") or (f, t); c = prix(m)
                 except (ValueError, KeyError, TypeError, AttributeError): continue
-                if n in vues: t0, a = vues[n]; vues[n] = (min(t, t0), {k: max(a[k], c[k]) for k in POIDS})
+                if n in vues: t0, a = vues[n]; vues[n] = (min(t, t0), [max(x, y) for x, y in zip(a, c)])
                 else: vues[n] = (t, c)
-    return [(t, sum(c[k] * p for k, p in POIDS.items()) / 1e6, c["output_tokens"] * 5 / 1e6) for t, c in vues.values()]
+    return [(t, sum(c) / 1e6, c[3] / 1e6) for t, c in vues.values()]
 
 
 def main():

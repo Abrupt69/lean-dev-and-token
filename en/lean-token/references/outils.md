@@ -18,7 +18,7 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 | `ou-partent-les-tokens.py` | `./TRANSCRIPT_FOLDER... [--jours 7] [--json]` | Read-only. Reread or written, agents or main session, per day. Says where it goes, not whether it was useful. |
 | `ce-qui-reste.py` | `[GIT_FOLDER] [--jours 30] [--ext .py,.ts] [--sans PATTERN] [--json]` | Read-only. Lines written, still there or overwritten since. Does not see what is redone before a commit. |
 | `vieilles-sorties.py` | `FOLDERS... [--jours 7] [--gros 8000] [--json]` | Read only. Estimate: 1 token = 3.5 characters, images not counted. Code 2: nothing to count. |
-| `memoire-perdue.py` | `FOLDERS... [--json]` | Read only. Counts the context written again instead of reread. Assumed prices: 1.25 against 0.1. Code 2: nothing to count. |
+| `memoire-perdue.py` | `FOLDERS... [--json]` | Read only. Counts the context written again instead of reread. The model's public price, hard-coded: check again if the list changes. Code 2: nothing to count. |
 | `verifie.py` | no option, or the name of a tool | Checks the other ten. Run it on a new machine or after touching a script. |
 
 
