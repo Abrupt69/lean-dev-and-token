@@ -15,9 +15,10 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | `cout-par-tache.py` | `TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS... [--reprise "B=A"] [--json]` | Lecture seule. Une ligne par tâche : `nom`, `debut`, `fin`, et `abandon` ou `reprise_de`. Donne aussi le taux de rebut et la part de tâches bonnes du premier coup. Compte aussi un travail étranger fait à la même heure : donner le dossier du projet seulement. Code 2 : pas de réponse possible. |
 | `ou-partent-les-tokens.py` | `./DOSSIER_DE_TRANSCRIPTIONS... [--jours 7] [--json]` | Lecture seule. Relu ou écrit, agents ou session principale, par jour. Dit où ça part, pas si c'était utile. |
 | `ce-qui-reste.py` | `[DOSSIER_GIT] [--jours 30] [--ext .py,.ts] [--sans MOTIF] [--json]` | Lecture seule. Lignes écrites, encore là ou écrasées depuis. Ne voit pas ce qui est refait avant d'être enregistré. |
-| `verifie.py` | sans option, ou un nom d'outil | Contrôle les huit autres, pas `scripts/godot/` ni l'atelier. À lancer sur une nouvelle machine ou après avoir touché un script. |
+| `vieilles-sorties.py` | `DOSSIERS... [--jours 7] [--gros 8000] [--json]` | Lecture seule. Estimation : 1 jeton = 3,5 caractères, images non comptées. Code 2 : rien à compter. |
+| `memoire-perdue.py` | `DOSSIERS... [--json]` | Lecture seule. Compte le contexte réécrit au lieu d'être relu. Prix supposés : 1,25 contre 0,1. Code 2 : rien à compter. |
+| `verifie.py` | sans option, ou un nom d'outil | Contrôle les dix autres. À lancer sur une nouvelle machine ou après avoir touché un script. |
 
-À part, `atelier-objet.py` montre un objet en cubes sous quatre angles, sans ouvrir de moteur. C'est le seul qui demande NumPy et Pillow ; il exécute le fichier `.py` qu'on lui donne. Voir la fiche « modeliser ».
 
 ## Gains réels, sur un jeu Godot qui charge une ville
 Médianes, mêmes résultats d'essai des deux côtés. Mesurés par l'auteur de chaque partie, avant de tout réunir ; la dernière ligne, sur la version réunie. Le gain réel sera relevé à la fin du développement. Un autre projet gagnera plus ou moins : mesurer, ne pas promettre ces chiffres.

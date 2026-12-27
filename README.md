@@ -195,7 +195,7 @@ To try the lock on its own, from inside a git repository:
 python3 /path/to/lean-token/atelier/une-tache.py installe
 ```
 
-It works without a game: the method and the general scripts depend on no engine. Python 3.8 or later. Tried on Linux only.
+**Good for any project run with an AI**, even without code. For a game, a separate supplement: `cp -r en/lean-token-jeux ~/.claude/skills/`. Python 3.8 or later. Tried on Linux only.
 
 ## Read more
 | Page | What is in it |
@@ -206,6 +206,9 @@ It works without a game: the method and the general scripts depend on no engine.
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |
 | [Who does what](en/lean-token/references/qui-fait-quoi.md) | Handing a repeated task to a program |
+| [The cost formula](en/lean-token/references/formule.md) | One session, one wait, the token yield as a single percentage. Our largest measured leak: 22% |
+| [The seven cases](en/lean-token/references/cas.md) | Slow tests or startup: signs, actions, pitfalls |
+| [Read less](en/lean-token/references/lire-moins.md) | Old outputs being reread, and what Lean AI, Caveman and Token Optimizer teach us |
 | [Large projects](en/lean-token/references/gros-projets.md) | Small closed versions, cascading tests |
 
 ## Licence

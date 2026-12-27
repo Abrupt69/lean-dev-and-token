@@ -3,7 +3,8 @@
 
   verifie.py                      tout ; code 0 si tout est bon
   verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache,
-                                  ou-partent-les-tokens, ce-qui-reste)
+                                  ou-partent-les-tokens, ce-qui-reste, vieilles-sorties,
+                                  memoire-perdue)
 
 À lancer après avoir touché un outil, ou sur une nouvelle machine. Chaque ligne est un défaut déjà vu ou redouté.
 Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très courtes peuvent échouer sur une machine surchargée.
@@ -12,7 +13,7 @@ Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très c
 import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); bons = rates = sautes = 0; T = ENV = ""
-OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste"); ADMIN = os.geteuid() == 0
+OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue"); ADMIN = os.geteuid() == 0
 UNIQUE = os.getpid() % 100000                                 # « sleep 30.12345 » : reconnaître NOS programmes, pas ceux du voisin
 
 
@@ -330,6 +331,30 @@ def essaie_ce_qui_reste():
     ok("reste : 14 lignes écrites, 10 encore là ; arrivée en bloc et texte laissés de côté", [d.get("ecrites"), d.get("restees")] == [14, 10], s)
     g("mv", "a.py", "b.py"); g("commit", "-qm", "renomme"); s = o("ce-qui-reste", "gr", "--json")[1]; ok("reste : un fichier renommé n'est pas du rebut", json.loads(s)["restees"] == 10, s)
     ok("reste : pas un dépôt git : code 2", o("ce-qui-reste", "/")[0] == 2)
+
+
+def essaie_vieilles_sorties():
+    from datetime import datetime, timedelta
+    h = datetime.now().astimezone() - timedelta(hours=1); L = []
+    def l(m): L.append(json.dumps({"timestamp": (h + timedelta(seconds=len(L))).isoformat(), "message": m}))
+    def rep(n, lu, i=None): l({"id": n, "usage": {"cache_read_input_tokens": lu}, "content": [{"type": "tool_use", "id": i, "name": "Bash", "input": {"command": "ls"}}] if i else []})
+    def sort(i, rate=False): l({"content": [{"type": "tool_result", "tool_use_id": i, "content": "z" * 35000, "is_error": rate}]})
+    rep("a", 100000, "u1"); sort("u1"); rep("b", 100000, "u2"); sort("u2", True); rep("c", 100000); rep("d", 40000); ecrit("vs/s.jsonl", "\n".join(L) + "\n")
+    c, s = o("vieilles-sorties", "vs", "--json"); d = json.loads(s) if c == 0 else {}
+    ok("sorties : relues à chaque réponse, oubliées après un résumé", [d.get("part_vieilles_sorties"), d.get("relu_par_jeton_entre")] == [.088, 1.5], s)
+    ok("sorties : appel répété et appel en erreur comptés", [d.get("appels"), d.get("repetes"), d.get("en_erreur")] == [2, .5, .5], s)
+    ok("sorties : rien à compter : code 2", o("vieilles-sorties", "absent")[0] == 2)
+
+
+def essaie_memoire_perdue():
+    from datetime import datetime, timedelta
+    h = datetime.now().astimezone() - timedelta(hours=5); L = []
+    def rep(n, sec, ecrit_, relu): L.append(json.dumps({"timestamp": (h + timedelta(seconds=sec)).isoformat(), "message": {"id": n, "usage": {"cache_creation_input_tokens": ecrit_, "cache_read_input_tokens": relu}}}))
+    rep("a", 0, 100000, 0); rep("b", 30, 0, 100000); rep("c", 630, 100000, 0); rep("d", 660, 0, 100000); ecrit("mp/agent-1.jsonl", "\n".join(L) + "\n")
+    c, s = o("memoire-perdue", "mp", "--json"); d = json.loads(s).get("agents", {}) if c == 0 else {}
+    ok("mémoire : contexte repayé après 10 min d'attente, vu une fois", [d.get("sans_cache"), d.get("apres_une_attente", {}).get("5 à 60 min")] == [1, 1], s)
+    ok("mémoire : surcoût de 1,15 fois le contexte", d.get("part") == round(115000 / 270000, 3), s)
+    ok("mémoire : rien à compter : code 2", o("memoire-perdue", "absent")[0] == 2)
 
 
 if __name__ == "__main__":

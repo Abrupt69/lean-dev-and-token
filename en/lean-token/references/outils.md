@@ -17,9 +17,10 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 | `cout-par-tache.py` | `TACHES.jsonl TRANSCRIPT_FOLDER... [--reprise "B=A"] [--json]` | Read-only. One line per task: `nom` (name), `debut` (start), `fin` (end), and `abandon` or `reprise_de` (repairs which task). Also gives the scrap rate and the share of tasks right first time. Unrelated work done at the same time is counted too: give the project's folder only. Code 2: no answer possible. |
 | `ou-partent-les-tokens.py` | `./TRANSCRIPT_FOLDER... [--jours 7] [--json]` | Read-only. Reread or written, agents or main session, per day. Says where it goes, not whether it was useful. |
 | `ce-qui-reste.py` | `[GIT_FOLDER] [--jours 30] [--ext .py,.ts] [--sans PATTERN] [--json]` | Read-only. Lines written, still there or overwritten since. Does not see what is redone before a commit. |
-| `verifie.py` | no option, or the name of a tool | Checks the other eight, not `scripts/godot/` nor the workshop (`atelier-objet.py`). Run it on a new machine or after touching a script. |
+| `vieilles-sorties.py` | `FOLDERS... [--jours 7] [--gros 8000] [--json]` | Read only. Estimate: 1 token = 3.5 characters, images not counted. Code 2: nothing to count. |
+| `memoire-perdue.py` | `FOLDERS... [--json]` | Read only. Counts the context written again instead of reread. Assumed prices: 1.25 against 0.1. Code 2: nothing to count. |
+| `verifie.py` | no option, or the name of a tool | Checks the other ten. Run it on a new machine or after touching a script. |
 
-Separately, `atelier-objet.py` shows an object made of cubes from four angles, without opening an engine. It is the only one that needs NumPy and Pillow; it executes the `.py` file you give it. See the "modeliser" sheet.
 
 ## Real gains, on a Godot game that loads a city
 Medians, same test results on both sides. Measured by the author of each part, before everything was merged; the last row, on the merged version. The real gain will be measured at the end of development. Another project will gain more or less: measure, do not promise these figures.

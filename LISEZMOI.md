@@ -195,7 +195,7 @@ Pour essayer le verrou seul, depuis un dépôt git :
 python3 /chemin/vers/lean-token/atelier/une-tache.py installe
 ```
 
-Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent d'aucun moteur. Python 3.8 ou plus. Essayé sous Linux seulement.
+**Valable pour tout projet mené avec une IA**, même sans code. Pour un jeu, un supplément à part : `cp -r fr/lean-token-jeux ~/.claude/skills/`. Python 3.8 ou plus. Essayé sous Linux seulement.
 
 ## Pour aller plus loin
 | Page | Ce qu'on y trouve |
@@ -206,6 +206,9 @@ Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent
 | [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
 | [Les preuves](PREUVES.md) | Ce qu'on a contrôlé et comment |
 | [Qui fait quoi](fr/lean-token/references/qui-fait-quoi.md) | Confier une tâche répétée à un programme |
+| [La formule du coût](fr/lean-token/references/formule.md) | Une session, une attente, le rendement du token en un pourcentage. Notre plus grosse fuite mesurée : 22 % |
+| [Les sept cas](fr/lean-token/references/cas.md) | Essais ou démarrage trop longs : signes, gestes, pièges |
+| [Lire moins](fr/lean-token/references/lire-moins.md) | Les vieilles sorties relues, et ce que nous apprennent Lean AI, Caveman et Token Optimizer |
 | [Gros projets](fr/lean-token/references/gros-projets.md) | Petites versions fermées, essais en cascade |
 
 ## Licence

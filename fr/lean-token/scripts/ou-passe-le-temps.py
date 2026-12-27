@@ -204,7 +204,7 @@ def main():
         print("\ndort ou attend (longue, moins d'un quart du temps à calculer) :")
         for d, x, c in sorted(dorment, reverse=True)[:o.longues]: print(f"  {duree(d):>9}  dont {duree(x)} de calcul  {' '.join(c.split())[:100]}")
         pistes.append(f"dort ou attend, {len(dorment)} commande(s), {duree(sum(x[0] for x in dorment))} : trouver quoi avant d'optimiser un calcul (sommeil caché, délai fixe, réseau, verrou, autre programme). "
-                      "Godot sans fenêtre : references/godot-essais.md, point 3 (sommeil caché). Pas vu, donc fausse alerte possible : le calcul d'un programme détaché, d'un serveur, d'un conteneur ou d'une autre machine ; une machine surchargée")
+                      "Godot sans fenêtre : supplément lean-token-jeux, fiche godot-essais.md, point 3 (sommeil caché). Pas vu, donc fausse alerte possible : le calcul d'un programme détaché, d'un serveur, d'un conteneur ou d'une autre machine ; une machine surchargée")
     if flous: print(f"\npas jugées : {flous} commande(s) longue(s) avec peu de calcul, passées par la file (mettre --note après elle) ou coupées")
     if part(ESSAI) > .2:
         ess = sorted(d for d, k, _, _ in cmds if k == ESSAI)

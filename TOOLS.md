@@ -9,8 +9,9 @@
 - **Stop** when there is nothing left to gain, and say so.
 
 ## Who it is for
-- Game developers, mostly on Godot 4.7: four sheets (startup, graphics, crowds and physics, tests) and one sheet on modelling from rough shapes to details.
-- Other projects: the method and the general scripts depend on no engine. We have only tried them on a game and on small projects made for the purpose.
+- **Any project run with an AI**: software, website, data, documents, research. That is `lean-token`. It was born on a video game and no longer depends on it.
+- **Games and 3D**, mostly Godot 4.7: a separate supplement, `lean-token-jeux`.
+- Limit: we have only tried it on a game and on small projects made for the purpose. Feedback from another trade is welcome.
 
 ## Install
 Download this repository, open a terminal in its folder, then:
@@ -20,6 +21,8 @@ cp -r en/lean-token ~/.claude/skills/
 python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
 The third line checks the tools on your machine, in about a minute. The French version is in `fr/lean-token`: pick one or the other, they share the same name. The scripts print their messages in French in both.
+
+For a game, add the supplement: `cp -r en/lean-token-jeux ~/.claude/skills/`.
 
 Then, in Claude Code: `/lean-token`, or simply "the tests take too long".
 
@@ -34,12 +37,14 @@ They also work without Claude, from `en/lean-token/scripts/`. Python 3.8 or late
 | `plusieurs.py` | Several tests at once, with a correct exit code | `python3 plusieurs.py -j 3 --attendu DONE -- "python3 tests/a.py" "python3 tests/b.py"` |
 | `avant-apres.py` | Says whether the speedup is real and the result unchanged | `python3 avant-apres.py --avant "python3 old.py" --apres "python3 new.py" --sortie-identique` |
 | `ou-partent-les-tokens.py` | Reread or written, agents or main session, day by day | `python3 ou-partent-les-tokens.py ./TRANSCRIPT_FOLDER` |
+| `memoire-perdue.py` | What waiting costs: context paid again once the cache has expired | `python3 memoire-perdue.py ./TRANSCRIPT_FOLDER` |
+| `vieilles-sorties.py` | How much of what is reread comes from old command outputs, plus repeated and failed calls | `python3 vieilles-sorties.py ./TRANSCRIPT_FOLDER` |
 | `ce-qui-reste.py` | Which written lines are still there, and which were overwritten | `python3 ce-qui-reste.py GIT_FOLDER` |
 | `cout-par-tache.py` | What a finished task really costs, rework included | `python3 cout-par-tache.py TASKS.jsonl TRANSCRIPT_FOLDER` |
 | `verifie.py` | Checks the general tools | `python3 verifie.py` |
 | `atelier-objet.py` | Draws a cube-based object from four angles, without a game engine. Needs NumPy and Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |
 
-For Godot, in `scripts/godot/`. Tried with 4.7.2, headless.
+`atelier-objet.py` and the Godot tools are in the supplement, `en/lean-token-jeux/scripts/`. Tried with 4.7.2, headless.
 
 | Tool | What it does | Example |
 |---|---|---|
@@ -87,7 +92,7 @@ This is not a controlled experiment: the work was not the same before and after.
 | Tune a movement on a small piece of the real scenery | one picture, one case | 90 cases and 5 settings in 50 s | measured, no figure for "before" |
 | One scene filmed by six cameras at once | six renders | one 3-minute render | gain not measured |
 
-And a box inside the game: the player types what is wrong, the agent receives the sentence with a picture of the view, fixes it, and the game changes before their eyes. All in [en-direct.md](en/lean-token/references/en-direct.md).
+And a box inside the game: the player types what is wrong, the agent receives the sentence with a picture of the view, fixes it, and the game changes before their eyes. All in [en-direct.md](en/lean-token-jeux/references/en-direct.md).
 
 ## Our before / after, test by test
 Measured by us on 24 December 2026, on a Godot 4.7.2 game that loads a whole city. Laptop: 6 cores, mid-range mobile graphics card. Desktop: 4 cores, fast desktop graphics card. Median of three runs unless stated. Each figure was measured by its author on their own part, before everything was merged. The full report will come at the end of the game's development.

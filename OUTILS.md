@@ -9,8 +9,9 @@
 - **S'arrêter** quand il n'y a plus rien à gagner, et le dire.
 
 ## Pour qui
-- Les développeurs de jeux, surtout avec Godot 4.7 : quatre fiches (ouverture, graphismes, foule et physique, essais) et une fiche pour modéliser du grossier vers le détail.
-- Les autres projets : la méthode et les scripts généraux ne dépendent d'aucun moteur. Nous ne les avons éprouvés que sur du jeu et sur de petits projets fabriqués exprès.
+- **Tout projet mené avec une IA** : logiciel, site, données, documents, recherche. C'est `lean-token`. Il est né sur un jeu vidéo, il n'en dépend plus.
+- **Les jeux et la 3D**, surtout Godot 4.7 : un supplément à part, `lean-token-jeux`.
+- Limite : nous ne l'avons éprouvé que sur un jeu et sur de petits projets fabriqués exprès. Un retour sur un autre métier nous intéresse.
 
 ## Installer
 Télécharger ce dépôt, ouvrir un terminal dans son dossier, puis :
@@ -20,6 +21,8 @@ cp -r fr/lean-token ~/.claude/skills/
 python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
 La troisième ligne contrôle les outils sur votre machine, en une minute environ. La version anglaise est dans `en/lean-token` : prendre l'une ou l'autre, elles portent le même nom. Les scripts affichent leurs messages en français dans les deux.
+
+Pour un jeu, ajouter le supplément : `cp -r fr/lean-token-jeux ~/.claude/skills/`.
 
 Ensuite, dans Claude Code : `/lean-token`, ou simplement « les essais sont trop longs ».
 
@@ -34,12 +37,14 @@ Ils marchent aussi sans Claude, depuis `fr/lean-token/scripts/`. Python 3.8 ou p
 | `plusieurs.py` | Plusieurs essais à la fois, un code d'erreur juste | `python3 plusieurs.py -j 3 --attendu FINI -- "python3 essais/a.py" "python3 essais/b.py"` |
 | `avant-apres.py` | Dit si l'accélération est réelle et si le résultat est resté le même | `python3 avant-apres.py --avant "python3 ancien.py" --apres "python3 nouveau.py" --sortie-identique` |
 | `ou-partent-les-tokens.py` | Relu ou écrit, agents ou session principale, jour par jour | `python3 ou-partent-les-tokens.py ./DOSSIER_DE_TRANSCRIPTIONS` |
+| `memoire-perdue.py` | Ce que coûtent les attentes : le contexte repayé quand le cache a expiré | `python3 memoire-perdue.py ./DOSSIER_DE_TRANSCRIPTIONS` |
+| `vieilles-sorties.py` | La part de ce qui est relu qui vient de vieilles sorties de commandes, les appels répétés et en erreur | `python3 vieilles-sorties.py ./DOSSIER_DE_TRANSCRIPTIONS` |
 | `ce-qui-reste.py` | Les lignes écrites qui sont encore là, et celles qu'on a écrasées | `python3 ce-qui-reste.py DOSSIER_GIT` |
 | `cout-par-tache.py` | Ce que coûte vraiment une tâche finie, reprises comprises | `python3 cout-par-tache.py TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS` |
-| `verifie.py` | Contrôle les cinq outils ci-dessus | `python3 verifie.py` |
+| `verifie.py` | Contrôle les outils ci-dessus | `python3 verifie.py` |
 | `atelier-objet.py` | Dessine un objet en cubes sous quatre angles, sans moteur de jeu. Demande NumPy et Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |
 
-Pour Godot, dans `scripts/godot/`. Essayés avec la 4.7.2, sans image.
+`atelier-objet.py` et les outils Godot sont dans le supplément, `fr/lean-token-jeux/scripts/`. Essayés avec la 4.7.2, sans image.
 
 | Outil | À quoi il sert | Exemple |
 |---|---|---|
@@ -87,7 +92,7 @@ Ce n'est pas une expérience contrôlée : le travail n'était pas le même avan
 | Régler un geste sur un petit morceau du vrai décor | une photo, un cas | 90 cas et 5 réglages en 50 s | mesuré, pas de « avant » chiffré |
 | Une scène filmée par six caméras à la fois | six rendus | un rendu de 3 min | gain non mesuré |
 
-Et une boîte dans le jeu : le joueur écrit ce qui ne va pas, l'agent reçoit la phrase avec la photo de ce qu'il regarde, corrige, et le jeu change sous ses yeux. Tout est dans [en-direct.md](fr/lean-token/references/en-direct.md).
+Et une boîte dans le jeu : le joueur écrit ce qui ne va pas, l'agent reçoit la phrase avec la photo de ce qu'il regarde, corrige, et le jeu change sous ses yeux. Tout est dans [en-direct.md](fr/lean-token-jeux/references/en-direct.md).
 
 ## Notre avant / après, essai par essai
 Mesuré par nous, le 24/12/2026, sur un jeu Godot 4.7.2 qui charge toute une ville. Portable : 6 cœurs, carte graphique mobile de milieu de gamme. Fixe : 4 cœurs, carte de bureau rapide. Médiane de trois passages, sauf mention. Chaque chiffre a été mesuré par son auteur sur sa partie, avant de tout réunir. Le bilan complet viendra à la fin du développement du jeu.
