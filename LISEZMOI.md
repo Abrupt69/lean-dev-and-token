@@ -186,7 +186,7 @@ On a lu les résumés des trois études, pas les textes entiers. Ce qu'on ajoute
 
 ## Installer le skill
 
-Le skill s'appelle `lean-token`, avec `lean-token-jeux` pour les jeux.
+Le skill s'appelle `lean-token`, avec `lean-token-jeux` pour les jeux et `lean-token-web` pour le web (en essai).
 Le plus simple d'abord : [copier les instructions](INSTRUCTIONS.md) dans Claude, sans rien installer. Pour les outils et la méthode complète :
 
 Téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :

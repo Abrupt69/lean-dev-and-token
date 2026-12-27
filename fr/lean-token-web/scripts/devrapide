@@ -1,0 +1,651 @@
+#!/usr/bin/env python3
+"""devrapide : aller plus vite pendant qu'on développe, sans rien lâcher sur les essais.
+
+  devrapide [-p DOSSIER_DU_PROJET] COMMANDE
+
+  mesure [--passages 3]   où part le temps : compilation, démarrage, base, écrans, essais un par un, les dix plus lents
+  essais                  relance seulement les essais reliés à ce qui a changé ; au moindre doute, TOUT
+  essais --tout           toute la série. À faire avant chaque livraison, toujours.
+  essais --liste          dit ce qui serait lancé, et pourquoi, sans rien lancer
+  essais --depuis REF     compare à cette version git au lieu du dernier passage tout bon
+  cote-a-cote [-j N]      toute la série, en lançant ensemble ce qui ne se gêne pas, selon les cœurs et la mémoire libres
+  veille                  garde serveur, écrans et base ouverts, et relance les bons essais à chaque fichier enregistré
+  base [prepare|remet|arrete|etat]      la petite base d'essai jetable
+  bilan [--par-semaine N] tableau avant / après, même décevant, et heures gagnées par semaine
+
+« Ce qui a changé » se compte depuis le dernier passage où tout était bon, pas depuis git : une faute déjà
+enregistrée dans git ne passe donc pas inaperçue.
+Rien n'est écrit dans le projet, sauf ce que la compilation y met d'habitude (bin, obj, .angular).
+Réglages et mémoire : ~/.local/state/devrapide (ou $DEVRAPIDE_ETAT). Les outils communs viennent du skill lean-token, installé à côté (ou $LEAN_TOKEN). Le fichier reglages.json se corrige à la main.
+Code rendu : 0 tout est bon ; 1 un essai ou la compilation a raté ; 2 mal appelé ; 3 impossible de lancer (outil absent).
+Python 3.9 ou plus, Linux, sans dépendance.
+"""
+import argparse, functools, glob, hashlib, importlib.util, json, os, re, shlex, shutil, signal, statistics, subprocess, sys, time, unicodedata
+import xml.etree.ElementTree as ET
+
+ICI = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, ICI); sys.dont_write_bytecode = True
+import bases, liens
+
+SCRIPTS = os.path.join(os.environ.get("LEAN_TOKEN") or os.path.join(ICI, "..", "..", "lean-token"), "scripts")
+if not os.path.exists(f"{SCRIPTS}/deja-bon.py"): print("devrapide : il faut le skill lean-token à côté de lean-token-web (ou régler LEAN_TOKEN)", file=sys.stderr); sys.exit(3)
+spec = importlib.util.spec_from_file_location("deja_bon", f"{SCRIPTS}/deja-bon.py"); deja_bon = importlib.util.module_from_spec(spec); spec.loader.exec_module(deja_bon)
+dire = lambda *a: print(*a, flush=True)
+secondes = lambda s: f"{s*1000:.0f} ms" if s < 1 else f"{s:.1f} s"
+
+
+class Outil:
+    """Un projet, ses réglages et sa mémoire."""
+
+    def __init__(self, projet):
+        self.projet = os.path.realpath(projet)
+        marque = hashlib.sha256(self.projet.encode()).hexdigest()[:8]
+        nom = unicodedata.normalize("NFKD", os.path.basename(self.projet).lower()).encode("ascii", "ignore").decode()      # « Été » devient « ete »
+        self.id = (re.sub(r"[^a-z0-9]+", "-", nom).strip("-")[:30] or "projet") + "-" + marque
+        self.etat = os.path.join(os.environ.get("DEVRAPIDE_ETAT") or os.path.expanduser("~/.local/state/devrapide"), self.id)
+        if (self.projet + "/").startswith(os.path.realpath(os.path.dirname(self.etat)) + "/") or (self.etat + "/").startswith(self.projet + "/"):
+            sys.exit("devrapide : le dossier d'état ne doit pas être dans le projet (régler DEVRAPIDE_ETAT)")
+        os.makedirs(self.etat, mode=0o700, exist_ok=True)
+        self.fichiers = self.liste()
+        self.csproj = sorted(c for c in self.fichiers if c.endswith(".csproj"))
+        self.solution = next(iter(sorted((c for c in self.fichiers if c.endswith((".slnx", ".sln"))), key=lambda c: (c.count("/"), c))), None)
+        self.ecrans = next((os.path.dirname(c) for c in sorted(self.fichiers) if os.path.basename(c) == "angular.json"), None)
+        self.lanceur = "tests/lancer.php" if "tests/lancer.php" in self.fichiers else None
+        if not (self.csproj or self.ecrans is not None or self.lanceur): sys.exit(f"devrapide : ni .csproj, ni angular.json, ni tests/lancer.php dans {self.projet}")
+        self.reglages = self.lit_reglages(); self.base = bases.ouvrir(self.projet, self.etat, self.reglages)
+        self.env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1", NG_CLI_ANALYTICS="false", CI="1", MSBUILDDISABLENODEREUSE="1")
+
+    def chemin(self, *a): return os.path.join(self.projet, *a)
+
+    # --- fichiers du projet
+    def git(self, *a): return subprocess.run(["git", "-C", self.projet, *a], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+
+    def liste(self):
+        """Tous les fichiers suivis, nouveaux compris. Sans git : tout le dossier, et self.sans_git dit pourquoi on se méfie."""
+        self.sans_git = None; self.ignores = set()
+        try: r = self.git("rev-parse", "--show-toplevel")
+        except FileNotFoundError: r = None
+        if not r or r.returncode: self.sans_git = "git absent de ce projet"
+        elif os.path.realpath(os.fsdecode(r.stdout).strip()) != self.projet: self.sans_git = "ce dossier n'est pas la racine du dépôt git"
+        if self.sans_git:
+            passe = {"node_modules", "bin", "obj", "dist", ".angular", ".git", "vendor"}; tous = set()
+            for d, ds, fs in os.walk(self.projet):
+                ds[:] = [x for x in ds if x not in passe]; tous |= {os.path.relpath(os.path.join(d, f), self.projet) for f in fs}
+            return tous
+        fabriques = {"node_modules", "bin", "obj", "dist", "out", "build", "artifacts", "publish", "vendor", "coverage", "TestResults", "cache", "tmp", "temp", "var", "log", "logs",
+                     "uploads", "storage", "wwwroot", "__pycache__"}
+        def noms(*a): return {os.fsdecode(x) for x in self.git("ls-files", "-z", *a).stdout.split(b"\0") if x}
+        # Fichiers que git ignore un par un (config.php, appsettings.Local.json) : suivis eux aussi, sans jamais copier leur contenu.
+        ignores = noms("-oi", "--exclude-standard", "--directory")
+        # Un dossier entier ignoré (« reglages/ ») peut compter aussi, sauf ceux que les outils fabriquent ou qui commencent par un point.
+        for d in [x for x in ignores if x.endswith("/") and not {p for p in x.split("/") if p in fabriques or p.startswith(".")}]:
+            ignores |= {os.path.relpath(os.path.join(r, f), self.projet) for r, ds, fs in os.walk(self.chemin(d)) for f in fs if not fabriques & set(os.path.relpath(r, self.projet).split("/")) and re.search(r"\.(json|env|ini|ya?ml|xml|php|cs|ts|sql|config)$", f)}
+        self.ignores = {c for c in ignores if not c.endswith(("/", ".log", ".user", ".suo", ".swp"))}
+        return {c for c in noms("-co", "--exclude-standard") if os.path.lexists(self.chemin(c))} | self.ignores
+
+    @functools.cached_property
+    def liens(self):
+        """Qui dépend de qui, pour le projet tel qu'il est maintenant."""
+        return liens.Projet(self.textes)
+
+    @functools.cached_property
+    def textes(self):
+        """Lu une seule fois, au départ : un fichier changé pendant les essais sera revu au passage suivant. Contenu des fichiers utiles à la recherche des liens. Les fichiers de réglages ne sont pas lus (mots de passe)."""
+        t = {}
+        for c in self.fichiers:
+            t[c] = None
+            if c not in self.ignores and not liens.CONFIG.search(c) and os.path.splitext(c)[1] in {*liens.CODE, *liens.ANNEXES, *liens.OPAQUES, ".csproj", ".props", ".targets"} \
+                    or os.path.basename(c) in ("package.json", "angular.json") or re.match(r"(vitest|jest)[^/]*\.config\.", os.path.basename(c)):
+                try:
+                    with open(self.chemin(c), encoding="utf-8", errors="replace") as f: t[c] = f.read()
+                except OSError: pass
+        return t
+
+    def lit_reglages(self):
+        f = os.path.join(self.etat, "reglages.json")
+        try:
+            with open(f, encoding="utf-8") as d: return json.load(d)
+        except OSError: pass
+        except ValueError as e: sys.exit(f"{f} illisible : {e}")
+        port = 52000 + int(self.id[-8:], 16) % 400 * 20
+        r = {"projet": self.projet, "base": bases.deviner(self.textes, port), "port_serveur": port + 1, "port_ecrans": port + 2,
+             "php": "php", "restaurer": [], "se_genent": [], "essais_par_semaine": None}
+        with open(f, "w", encoding="utf-8") as d: json.dump(r, d, indent=2, ensure_ascii=False)
+        dire(f"premiers réglages devinés, à relire : {f}"); return r
+
+    # --- mémoire du dernier passage tout bon
+    def photo(self):
+        """Une empreinte de tout ce dont dépendent les essais."""
+        e = {c: deja_bon.empreinte(self.chemin(c), True) for c in self.fichiers}
+        # les paquets vraiment installés, et les réglages de l'outil (autre image de base, autre php)
+        installes = {c: deja_bon.empreinte(self.chemin(c), True) for c in (os.path.join(self.ecrans or "", "node_modules/.package-lock.json"), "vendor/composer/installed.json")}
+        outils = {}
+        for o in (["dotnet"] if self.csproj else []) + (["node"] if self.ecrans is not None else []) + ([self.reglages["php"]] if self.lanceur else []):
+            p = shutil.which(o); outils[o] = p and f"{os.path.realpath(p)}:{os.stat(p).st_mtime_ns}"
+        mots = set().union(*(liens.MOT.findall(t) for t in self.textes.values() if t)); a_nous = set((self.reglages.get("base") or {}).get("variables", {}))
+        banals = {"PATH", "HOME", "USER", "PWD", "OLDPWD", "SHELL", "TERM", "LANG", "HOSTNAME", "DISPLAY", "CI", "_"}
+        variables = {v: hashlib.sha256(os.environ[v].encode()).hexdigest()[:16] for v in sorted({v for v in os.environ if v in mots or "__" in v or re.match(r"(ASPNETCORE|DOTNET|PHP|NODE)_", v)} - a_nous - banals)}
+        reglages = hashlib.sha256(json.dumps([self.reglages[k] for k in ("base", "php", "restaurer")]).encode()).hexdigest()
+        return {"fichiers": e, "outils": {**outils, "paquets": installes, "réglages de devrapide": reglages}, "variables": variables}
+
+    def garde_repere(self, photo):
+        photo["textes"] = {c: t for c, t in self.textes.items() if t is not None and os.path.splitext(c)[1] in {*liens.CODE, *liens.ANNEXES}}
+        with open(f"{self.etat}/repere.tmp", "w", encoding="utf-8") as f: json.dump(photo, f)
+        os.replace(f"{self.etat}/repere.tmp", f"{self.etat}/repere.json")
+
+    def note(self, sorte, duree, choisis, total, bon, detail=""):
+        with open(f"{self.etat}/journal.tsv", "a", encoding="utf-8") as f:
+            f.write("\t".join([time.strftime("%Y-%m-%d %H:%M:%S"), sorte, f"{duree:.2f}", str(choisis), str(total), "bon" if bon else "raté", detail.replace("\t", " ")]) + "\n")
+
+
+# ==================================================================== choisir
+def choix(o, depuis=None, tout=False):
+    """Rend (raison de tout lancer ou None, fichiers changés, fichiers d'essais choisis, photo)."""
+    textes = o.textes; photo = o.photo(); tous = choix_total(o)
+    if tout: return "demandé", set(), tous, photo
+    if o.sans_git: return o.sans_git, set(), tous, photo
+    if depuis:
+        if o.git("rev-parse", "--verify", depuis + "^{commit}").returncode: sys.exit(f"devrapide : version git inconnue : {depuis}")
+        lus = [x for x in os.fsdecode(o.git("diff", "--name-status", "--no-renames", "-z", depuis).stdout).split("\0") if x]
+        sup = {c for s, c in zip(lus[::2], lus[1::2]) if s == "D"}; nouveaux = {c for s, c in zip(lus[::2], lus[1::2]) if s == "A"}
+        nouveaux |= {os.fsdecode(x) for x in o.git("ls-files", "-oz", "--exclude-standard").stdout.split(b"\0") if x}
+        changes = {c for s, c in zip(lus[::2], lus[1::2]) if s not in "DA"}
+        if o.ignores: dire(f"attention : --depuis ne voit pas les fichiers que git ignore ({court(o.ignores)})")
+        avant = {c: o.git("show", f"{depuis}:{c}").stdout.decode("utf-8", "replace") for c in changes if os.path.splitext(c)[1] in liens.CODE}
+    else:
+        try:
+            with open(f"{o.etat}/repere.json", encoding="utf-8") as f: r = json.load(f)
+            vieux = r["fichiers"]
+        except (OSError, ValueError, KeyError): return "aucun passage tout bon en mémoire", set(), tous, photo
+        if r["outils"] != photo["outils"]: return "un outil, un paquet installé ou un réglage de devrapide a changé", set(), tous, photo
+        if r["variables"] != photo["variables"]: return "une variable d'environnement lue par le code a changé", set(), tous, photo
+        sup = vieux.keys() - photo["fichiers"].keys(); nouveaux = photo["fichiers"].keys() - vieux.keys()
+        changes = {c for c in photo["fichiers"].keys() & vieux.keys() if photo["fichiers"][c] != vieux[c]}
+        avant = {c: r["textes"].get(c) for c in changes}
+    raison, _, essais = liens.choisir(textes, changes, avant, nouveaux, sup, (o.reglages.get("base") or {}).get("sql", ()))
+    return raison, changes | nouveaux | sup, tous if raison else essais, photo
+
+
+# ==================================================================== lancer
+def groupes(o, essais, complet, ensemble):
+    """Transforme des fichiers d'essais en commandes. Rend deux listes : ce qu'on compile, puis ce qu'on essaie."""
+    r = o.reglages; res = f"{o.etat}/resultats"; shutil.rmtree(res, ignore_errors=True); os.makedirs(res)
+    compile_, lance = [], []
+    p = o.liens; f = p.fichiers
+    if o.csproj and (complet or any(x.endswith(".cs") for x in {*essais, *o.touches})):
+        lance_cs = {}
+        for c in essais:
+            if c.endswith(".cs"): lance_cs.setdefault(f[c].projet, set()).add(c)
+        compile_.append(dict(nom="compile-serveur", cmd=compilation(o)))
+        for proj, choisis in sorted(lance_cs.items()):
+            nom = os.path.basename(proj)[:-7]
+            if [os.path.basename(c) for c in p.csproj].count(nom + ".csproj") > 1: nom = proj[:-7]              # deux projets du même nom : le chemin entier
+            nom = re.sub(r"[^\w.-]", "_", nom); tous = {c for c, x in f.items() if x.projet == proj and x.essai}
+            classes = sorted({n for c in choisis for n, _ in liens.TYPE_CS.findall(f[c].texte)})
+            # un fichier d'aide touché, ou presque tout le projet : autant lancer le projet entier
+            entier = complet or bool(choisis - tous) or len(choisis) >= .8 * len(tous) or len(classes) > 60 or any("namespace" not in f[c].texte for c in choisis)
+            dll = trouve_dll(o, proj); besoin = any(re.search(r"Npgsql|MySql|SqlClient", p.csproj[v]) for v in p.voit[proj])
+            cmd = ["dotnet", "test", dll, "--logger", f"trx;LogFileName={nom}.trx", "--results-directory", res]
+            lance.append(dict(nom=nom, projet=proj, cmd=cmd + ([] if entier else ["--filter", "|".join(f"FullyQualifiedName~.{c}" for c in classes)]), cmd_entier=cmd,
+                              base=besoin, trx=f"{res}/{nom}.trx", entier=entier, attendus=set() if entier else {classe_essai(f[c].texte) for c in choisis} - {None}))
+    ts = {c for c in essais if c.endswith(".ts")}
+    if ts or o.ecrans is not None and any(c.startswith(o.ecrans + "/" * bool(o.ecrans)) and not c.endswith((".cs", ".php")) for c in o.touches):
+        d = o.chemin(o.ecrans); ng = os.path.join(d, "node_modules/.bin/ng")
+        compile_.append(dict(nom="compile-ecrans", cmd=[ng, "build", "--progress=false", f"--output-path={o.etat}/dist"], dossier=d))
+        if ts:
+            with open(o.chemin(o.ecrans, "angular.json"), encoding="utf-8") as j: source = next(iter(json.load(j)["projects"].values())).get("sourceRoot", "src")
+            tous = {c for c, x in f.items() if x.genre == "ts" and x.essai}
+            cmd = [ng, "test", "--watch=false", "--progress=false", "--reporters=json", f"--output-file={res}/ecrans.json"]
+            choix_ts = [] if complet or ts == tous else ["--include=" + os.path.relpath(o.chemin(c), os.path.join(d, source)) for c in sorted(ts)]
+            compile_.append(dict(nom="essais-ecrans", cmd=cmd + choix_ts, cmd_entier=cmd, dossier=d, json=f"{res}/ecrans.json", attendus={os.path.basename(c) for c in ts}, entier=not choix_ts))
+    php = {os.path.basename(c)[:-4] for c in essais if c.endswith(".php")}
+    if php:
+        sait_choisir = re.search(r"\$argv|\$_SERVER\[.argv", f[o.lanceur].texte)
+        sujets = sorted(php) if sait_choisir and (ensemble or not complet) else []
+        for s in ([[x] for x in sujets] if ensemble and sujets else [sujets]):
+            lance.append(dict(nom="php-" + s[0] if len(s) == 1 else "php", cmd=[r["php"], o.lanceur, *s], base=True, php=True, entier=not s, sujets=len(s) or len(php)))
+    return compile_, lance
+
+
+def cibles(o):
+    """Ce qu'il faut compiler : la solution, et tout projet qu'elle oublie. Sans cela, ses essais tourneraient sur un vieux programme."""
+    texte = open(o.chemin(o.solution), encoding="utf-8-sig").read().replace("\\", "/") if o.solution else ""; voit = o.liens.voit
+    seuls = [c for c in o.csproj if os.path.relpath(c, os.path.dirname(o.solution or "")) not in texte]
+    return [o.solution] * bool(o.solution) + [c for c in seuls if not any(c in voit[d] and d != c for d in seuls)]
+
+
+def derniere_compilation(o):
+    """Le contenu des fichiers à la dernière compilation réussie par l'outil."""
+    try:
+        with open(f"{o.etat}/compile.json", encoding="utf-8") as d: return json.load(d)
+    except (OSError, ValueError): return {}
+
+
+def dates_paquets(o): return {c: os.stat(a).st_mtime_ns if os.path.exists(a := o.chemin(os.path.dirname(c), "obj/project.assets.json")) else 0 for c in o.csproj}
+
+
+def paquets_prets(o):
+    """Vrai si « dotnet restore » n'a rien à faire. Il ne redate pas son fichier quand rien ne change : un .csproj touché puis
+    remis le ferait donc relancer à chaque fois. On compare alors avec la dernière compilation réussie."""
+    reglages = [c for c in o.fichiers if c.lower().endswith((".csproj", ".props", ".targets", "global.json", "nuget.config")) and os.path.exists(o.chemin(c))]
+    dates = dates_paquets(o); avant = derniere_compilation(o)
+    if not all(dates.values()): return False
+    return min(dates.values()) >= max(os.stat(o.chemin(c)).st_mtime_ns for c in reglages) or \
+        avant.get("dates des paquets") == dates and {c for c in avant if c in reglages} == set(reglages) and all(avant[c] == deja_bon.empreinte(o.chemin(c), True) for c in reglages)
+
+
+def compilation(o, tout=False):
+    """Tous les projets, toujours : une faute de compilation dans un projet sans essais doit se voir aussi."""
+    ordres = []; pret = paquets_prets(o)
+    options = ["--no-restore", "-v:q", "-nr:false", f"-m:{min(4, len(os.sched_getaffinity(0)))}", f"-p:SharedCompilationId=devrapide-{o.id}"] + ["--no-incremental"] * (tout or retour_en_arriere(o))      # un compilateur à nous
+    for c in cibles(o):
+        if not pret: ordres.append(["dotnet", "restore", c, "-nr:false", *map(os.path.expanduser, o.reglages["restaurer"])])
+        ordres.append(["dotnet", "build", c, *options])
+    return ordres[0] if len(ordres) == 1 else ["sh", "-c", " && ".join(map(shlex.join, ordres))]
+
+
+def retour_en_arriere(o):
+    """dotnet ne recompile que les fichiers plus récents que le programme. Un fichier remis avec son ancienne date
+    (copie, sauvegarde) passerait donc inaperçu, et l'essai tournerait sur le vieux code : dans ce cas, tout recompiler."""
+    f = f"{o.etat}/compile.json"; code = {c: deja_bon.empreinte(o.chemin(c), True) for c in o.fichiers if os.path.exists(o.chemin(c)) and not c.endswith((".ts", ".css", ".scss", ".html"))}
+    avant = derniere_compilation(o)
+    dlls = [os.path.getmtime(d) for c in o.csproj if os.path.exists(d := trouve_dll(o, c))]
+    with open(f + ".tmp", "w", encoding="utf-8") as d: json.dump(code, d)           # retenu seulement si la compilation va au bout
+    return bool(dlls) and any(avant.get(c) != h and os.path.getmtime(o.chemin(c)) <= max(dlls) for c, h in code.items())
+
+
+def compile_finie(o):
+    f = f"{o.etat}/compile.json"
+    if not os.path.exists(f + ".tmp"): return
+    with open(f + ".tmp", encoding="utf-8") as d: vu = json.load(d)
+    vu["dates des paquets"] = dates_paquets(o)
+    with open(f + ".tmp", "w", encoding="utf-8") as d: json.dump(vu, d)
+    os.replace(f + ".tmp", f)
+
+
+def perime(o, proj):
+    """Dernière garde : rend un fichier .cs plus récent que le programme qu'on s'apprête à essayer, ou None.
+    Cela arrive si la compilation écrit ailleurs qu'ici (bin/Release, dossier « artifacts »)."""
+    dossier = os.path.dirname(trouve_dll(o, proj)); p = o.liens
+    for v in p.voit[proj]:
+        dll = os.path.join(dossier, os.path.basename(trouve_dll(o, v)))
+        if not os.path.exists(dll) or "Compile Remove" in p.csproj.get(v, ""): continue
+        for c, x in p.fichiers.items():
+            if x.projet == v and os.path.exists(o.chemin(c)) and os.path.getmtime(dll) < os.path.getmtime(o.chemin(c)) <= time.time(): return c
+
+
+def trouve_dll(o, proj):
+    with open(o.chemin(proj), encoding="utf-8") as f: m = re.search(r"<AssemblyName>([^<$]+)<", f.read())
+    nom = m.group(1) if m else os.path.basename(proj)[:-7]; d = o.chemin(os.path.dirname(proj), "bin/Debug")
+    trouves = sorted(glob.glob(f"{glob.escape(d)}/*/{nom}.dll"), key=os.path.getmtime)
+    return trouves[-1] if trouves else f"{d}/net10.0/{nom}.dll"
+
+
+def classe_essai(texte):
+    """Le nom de la classe qui porte le premier essai du fichier : elle DOIT apparaître dans les résultats."""
+    m = liens.ESSAI_CS.search(texte); noms = [x.group(1) for x in liens.TYPE_CS.finditer(texte[:m.start()] if m else "") if x.group().startswith("class")]
+    return noms[-1] if noms else None
+
+
+def places():
+    """Combien de travaux à la fois, et de cœurs pour chacun, d'après ce qui est libre maintenant."""
+    a_nous = os.sched_getaffinity(0)
+    def repos():                                                # temps de repos de chaque cœur, compté par Linux en centièmes
+        with open("/proc/stat") as f: return {int(l.split()[0][3:]): sum(map(int, l.split()[4:6])) for l in f if re.match(r"cpu\d", l)}
+    a = repos(); t = time.monotonic(); time.sleep(1); b = repos(); d = (time.monotonic() - t) * os.sysconf("SC_CLK_TCK")
+    libres = sum(min(1, (b[c] - a[c]) / d) for c in a_nous if c in a and c in b)
+    memoire = ((charge_plusieurs().libre_mo() or 4000) - 1500) // 700
+    return max(1, min(round(libres), memoire, 6)), len(a_nous), libres
+
+
+def charge_plusieurs():
+    s = importlib.util.spec_from_file_location("plusieurs", f"{SCRIPTS}/plusieurs.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+
+
+def fait(o, liste, j):
+    """Lance une liste de groupes avec plusieurs.py. Rend les noms de ceux qui n'ont pas réussi (vide = tout est bon)."""
+    if not liste: return set()
+    if any("json" in g for g in liste): vide_cache_vitest(o)
+    with open(f"{o.etat}/liste.txt", "w", encoding="utf-8") as f:
+        os.chmod(f.name, 0o600)
+        for g in liste:
+            env = o.base.variables(nom_base(g)) if g.get("base") and o.base else {}
+            f.write(f"{g['nom']} :: cd {shlex.quote(g.get('dossier') or o.projet)} && env {shlex.join(f'{k}={v}' for k, v in env.items())} {shlex.join(g['cmd'])}\n")
+    # -j 1 : l'un après l'autre. La mémoire libre est surveillée par plusieurs.py entre deux départs.
+    p = subprocess.Popen([sys.executable, f"{SCRIPTS}/plusieurs.py", "-j", str(j), "--libre", "1200", "--journaux", f"{o.etat}/journaux", f"{o.etat}/liste.txt"],
+                         env=o.env, stdout=subprocess.PIPE, text=True)
+    reussis = set()
+    try:
+        for l in p.stdout:
+            if not re.match(r"\d+ bon\(s\) sur \d+, 0 raté|\s+a laissé un programme en marche", l): print("  " + l, end="", flush=True)
+            if m := re.match(r"bon\s+(\S+)", l): reussis.add(m.group(1))
+    except KeyboardInterrupt: p.communicate(); raise            # lui laisse le temps de tout arrêter
+    p.wait(); return {g["nom"] for g in liste} - reussis
+
+
+def vide_cache_vitest(o):
+    """vitest 5 garde les essais déjà traduits, et ne regarde que le fichier d'essai pour savoir s'il a changé. Avec Angular 22,
+    un écran cassé dont l'essai n'a pas bougé reste donc « bon » (constaté ici : ng 22.2.2, vitest 5.0.4). On vide ce cache."""
+    for d in {o.chemin(o.ecrans), o.projet}: shutil.rmtree(os.path.join(d, "node_modules/.vitest-cache"), ignore_errors=True)
+
+
+def nom_base(g):
+    """Court et sans accent ; la marque évite que deux longs noms coupés par PostgreSQL (63 signes) désignent la même base."""
+    return "essai_" + re.sub(r"[^a-z0-9]", "_", g["nom"].lower())[:30] + "_" + hashlib.sha256(g["nom"].encode()).hexdigest()[:6]
+
+
+def lire_resultats(g):
+    """Rend la liste (nom, secondes, bon) des essais d'un groupe, ou None si le fichier de résultats manque. bon = None : essai sauté."""
+    try:
+        if "trx" in g:
+            ns = {"t": "http://microsoft.com/schemas/VisualStudio/TeamTest/2010"}; x = ET.parse(g["trx"]).getroot(); l = []
+            for u in x.iterfind(".//t:UnitTestResult", ns):
+                h, m, s = (u.get("duration") or "0:0:0").split(":"); l.append((u.get("testName"), int(h) * 3600 + int(m) * 60 + float(s), {"Passed": True, "NotExecuted": None}.get(u.get("outcome"), False)))
+            return l
+        if "json" in g:
+            with open(g["json"], encoding="utf-8") as f: d = json.load(f)
+            return [(os.path.basename(t["name"]) + " : " + a["fullName"], (a.get("duration") or 0) / 1000, {"passed": True, "failed": False}.get(a["status"])) for t in d["testResults"] for a in t["assertionResults"]] + \
+                   [(os.path.basename(t["name"]) + " : ne se charge pas", 0, False) for t in d["testResults"] if t["status"] == "failed" and not t["assertionResults"]]
+    except (OSError, ValueError, KeyError, ET.ParseError): return None
+
+
+def manque(g, l):
+    """Un essai choisi mais absent des résultats : le filtre s'est trompé."""
+    return not l or any(not any(a in n for n, _, _ in l) for a in g["attendus"])
+
+
+def lancer(o, essais, complet, ensemble=False):
+    """Compile, prépare les bases, lance. Rend (tout est bon, liste de tous les essais passés)."""
+    compile_, essaie = groupes(o, essais, complet, ensemble); j = 1
+    if any(g.get("php") for g in essaie) and not shutil.which(o.reglages["php"]): impossible("php est introuvable sur cette machine (réglage « php » de reglages.json)")
+    if any(g["cmd"][0].endswith("/ng") and not os.path.exists(g["cmd"][0]) for g in compile_): impossible("node_modules manque : lancer d'abord « npm ci » dans les écrans")
+    if ensemble: j, permis, libres = places(); j = ensemble if ensemble is not True else j; dire(f"jusqu'à {j} travaux à la fois ({libres:.1f} cœurs libres sur {permis} permis, {charge_plusieurs().libre_mo()} Mo de mémoire libre)")
+    rates = fait(o, compile_, j)
+    if "compile-serveur" in rates: essaie = [g for g in essaie if "trx" not in g]; dire("le serveur ne se compile pas : ses essais ne sont pas lancés")
+    if o.csproj and "compile-serveur" not in rates: compile_finie(o)
+    for g in [g for g in essaie if "trx" in g]:
+        if c := perime(o, g["projet"]): dire(f"  RATÉ : {g['nom']} n'a pas été recompilé après {c}, ses essais ne prouveraient rien"); rates.add(g["nom"]); essaie.remove(g)
+    avec = [g for g in essaie if g.get("base")]
+    if avec and o.base:
+        t = time.monotonic(); quoi = o.base.prete(); o.base.neuves([nom_base(g) for g in avec]); dire(f"  base : {quoi}, {len(avec)} base(s) neuve(s) en {secondes(time.monotonic() - t)}")
+    seuls = [g for g in essaie if g["nom"] in o.reglages["se_genent"]]
+    rates |= fait(o, [g for g in essaie if g not in seuls], j)
+    rates |= fait(o, seuls, 1)
+    passes = []
+    for g in compile_ + essaie:
+        if "attendus" not in g or g["nom"] in rates and lire_resultats(g) is None: continue
+        if g["nom"] not in rates and not g["entier"] and manque(g, lire_resultats(g)):
+            dire(f"  doute : un essai choisi n'apparaît pas dans {g['nom']}, je relance tout ce groupe")
+            g["cmd"] = g["cmd_entier"]; g["attendus"] = set()
+            if g.get("base") and o.base: o.base.neuves([nom_base(g)])
+            rates |= fait(o, [g], 1)
+        l = lire_resultats(g) or []; passes += l
+        if "json" in g and l and (perdus := {os.path.basename(c) for c in essais if c.endswith(".ts")} - {n.split(" : ")[0] for n, _, _ in l}):
+            dire(f"  attention : « ng test » ne lance jamais {court(perdus)}")
+        if not l: dire(f"  RATÉ : aucun essai n'a tourné dans {g['nom']}"); rates.add(g["nom"])
+        for n, _, bon in l:
+            if bon is False: dire(f"  RATÉ : {n}"); rates.add(g["nom"])
+    sautes = sum(bon is None for _, _, bon in passes)
+    if sautes: dire(f"  attention : {sautes} essai(s) sauté(s) (Skip)")
+    return not rates, passes
+
+
+def impossible(pourquoi):
+    dire(f"RIEN N'A ÉTÉ LANCÉ : {pourquoi}"); sys.exit(3)
+
+
+# ==================================================================== les commandes
+def cmd_essais(o, a):
+    t = time.monotonic(); raison, changes, essais, photo = choix(o, a.depuis, a.tout); total = len(choix_total(o))
+    if not total: impossible("aucun essai trouvé dans ce projet")          # surtout pas « bon »
+    joues = (o.reglages.get("base") or {}).get("sql", [])
+    if oublies := {c for c in o.fichiers if c.endswith(".sql") and os.path.dirname(c) in {os.path.dirname(j) for j in joues}} - set(joues):
+        dire(f"attention : {court(oublies)} n'est pas joué dans la base d'essai. L'ajouter à « sql » dans {o.etat}/reglages.json")
+    if perdus := o.liens.essais_perdus: dire(f"attention : des essais sont écrits dans un projet que « dotnet test » ne lance pas : {court(perdus)}")
+    if a.tout: dire(f"série complète : {total} fichiers d'essais" + (", ensemble" if a.ensemble else ""))
+    elif raison: dire(f"TOUT est à lancer ({total} fichiers d'essais) : {raison}")
+    elif not essais: dire("rien à lancer : " + ("rien n'a changé depuis le dernier passage tout bon" if not changes else f"seulement des documents ({court(changes)})"))
+    else:
+        dire(f"changé : {court(changes)}\n{len(essais)} fichier(s) d'essais sur {total} :")
+        for c in sorted(essais): dire("  " + c)
+    if a.liste: return 0
+    if not essais:
+        if changes and not a.depuis: o.garde_repere(photo)
+        return 0
+    o.touches = changes if not raison else set(o.fichiers); complet = bool(raison)
+    bon, passes = lancer(o, essais, complet, a.ensemble)
+    d = time.monotonic() - t; o.note(("ensemble" if a.ensemble else "tout") if a.tout else "essais", d, len(essais), total, bon, court(changes) or raison or "")
+    with open(f"{o.etat}/dernier.json", "w", encoding="utf-8") as f:
+        json.dump({"bon": bon, "raison": raison, "choisis": sorted(essais), "essais": len(passes), "rates": sorted(n for n, _, b in passes if b is False)}, f, ensure_ascii=False)
+    if bon and complet: moins_qu_avant(o, passes)
+    if bon and not a.depuis: o.garde_repere(photo)          # la photo d'AVANT les essais : un fichier changé pendant sera revu
+    dire(f"{'TOUT EST BON' if bon else 'RATÉ'} : {len(passes)} essais, {secondes(d)}" + ("" if complet or not bon else ". Avant de livrer : essais --tout"))
+    return 0 if bon else 1
+
+
+def choix_total(o): return {c for c, f in o.liens.fichiers.items() if f.essai or f.aide_essai}
+def court(l): l = sorted(l); return ", ".join(l[:3]) + (f" et {len(l) - 3} autres" if len(l) > 3 else "")
+
+
+def moins_qu_avant(o, passes):
+    """Un essai disparu ne rate jamais : le dire quand la série complète raccourcit."""
+    f = f"{o.etat}/noms.json"; noms = sorted({n for n, _, _ in passes})
+    if os.path.exists(f):
+        with open(f, encoding="utf-8") as d: perdus = set(json.load(d)) - set(noms)
+        if perdus: dire(f"  attention : {len(perdus)} essai(s) ont disparu depuis la dernière série complète : {court(perdus)}")
+    with open(f, "w", encoding="utf-8") as d: json.dump(noms, d)
+
+
+def cmd_base(o, a):
+    if not o.base and a.action != "arrete": impossible(f"aucune base décrite dans {o.etat}/reglages.json")
+    t = time.monotonic()
+    if a.action == "arrete":
+        n = 0
+        if o.base: o.base.arrete()
+        for d in glob.glob("/proc/[0-9]*/cmdline"):                    # notre compilateur, gardé ouvert entre deux passages
+            try:
+                with open(d) as f: c = f.read()
+            except OSError: continue
+            if "VBCSCompiler" in c and f"devrapide-{o.id}" in c: os.kill(int(d.split("/")[2]), signal.SIGTERM); n += 1
+        dire(("base arrêtée et effacée" if o.base else "pas de base") + (", compilateur fermé" if n else "")); return 0
+    if a.action == "etat": dire(f"base {'ouverte, port ' + str(o.base.m['port']) if o.base.vit() else 'arrêtée'}"); return 0
+    dire(f"{o.base.prete()} : {secondes(time.monotonic() - t)}")
+    if a.action == "remet": t = time.monotonic(); o.base.neuves(["essai_travail"]); dire(f"remise à neuf : {secondes(time.monotonic() - t)}")
+    elif a.action == "prepare": o.base.neuves(["essai_travail"])
+    dire("variables pour un terminal (base et mot de passe d'essai, jetables) :\n  export " + shlex.join(f"{k}={v}" for k, v in o.base.variables("essai_travail").items())); return 0
+
+
+def ouvre_serveur(o):
+    """Démarre le serveur du projet sur un port à nous. Rend (programme, secondes jusqu'à la première réponse) ou (None, 0)."""
+    port = o.reglages["port_serveur"]; env = dict(o.env, **(o.base.variables("essai_travail") if o.base else {}))
+    if bases.port_repond(port): impossible(f"le port {port} est déjà pris (port_serveur dans reglages.json)")
+    web = next((c for c in o.csproj if 'Sdk="Microsoft.NET.Sdk.Web"' in open(o.chemin(c), encoding="utf-8").read()), None)
+    if web: cmd = ["dotnet", trouve_dll(o, web), "--urls", f"http://127.0.0.1:{port}"]; d = o.chemin(os.path.dirname(web))
+    elif o.lanceur and shutil.which(o.reglages["php"]): cmd = [o.reglages["php"], "-S", f"127.0.0.1:{port}", "-t", o.projet]; d = o.projet
+    else: return None, 0
+    return ouvre(o, "serveur", cmd, d, env, port, 30)
+
+
+def ouvre(o, nom, cmd, dossier, env, port, patience):
+    t = time.monotonic()
+    with open(f"{o.etat}/{nom}.log", "w") as j: p = subprocess.Popen(cmd, cwd=dossier, env=env, stdout=j, stderr=j, stdin=subprocess.DEVNULL, start_new_session=True)
+    while p.poll() is None and time.monotonic() - t < patience:
+        if bases.port_repond(port): return p, time.monotonic() - t
+        time.sleep(.03)
+    ferme(p); dire(f"{nom} : ne démarre pas, voir {o.etat}/{nom}.log"); return None, 0
+
+
+def ferme(p):
+    """Arrête un programme que NOUS avons lancé, et ce qu'il a lancé lui-même."""
+    if p is None: return
+    for s in (signal.SIGTERM, signal.SIGKILL):
+        try: os.killpg(p.pid, s)
+        except ProcessLookupError: return
+        try: p.wait(5)
+        except subprocess.TimeoutExpired: continue
+
+
+def cmd_mesure(o, a):
+    if a.passages < 3: sys.exit("devrapide : au moins 3 passages, sinon l'écart entre passages est inconnu")
+    liste = f"{o.etat}/mesure.tsv"; T = {}; un_par_un = {}; o.touches = set(o.fichiers); env = dict(o.env)
+    if os.path.exists(liste): os.remove(liste)
+    def note(nom, d):
+        T.setdefault(nom, []).append(d)
+        with open(liste, "a", encoding="utf-8") as f: f.write(f"{time.time() - d:.2f}\t{d:.2f}\t0\t{nom}\n")
+    def chrono(nom, cmd, dossier=None, env=None):
+        avant = sum(1 for _ in open(liste)) if os.path.exists(liste) else 0
+        with open(f"{o.etat}/mesure.log", "w") as j:
+            c = subprocess.call([sys.executable, f"{SCRIPTS}/ou-passe-le-temps.py", "--note", liste, "--", *cmd], cwd=dossier or o.projet, env=env or o.env, stdout=j, stderr=j, stdin=subprocess.DEVNULL)
+        if c: dire(f"« {nom} » a échoué (code {c}), mesure arrêtée : {o.etat}/mesure.log"); sys.exit(1)
+        with open(liste, encoding="utf-8") as f: l = f.readlines()
+        d = float(l[avant].split("\t")[1]); l[avant] = "\t".join(l[avant].split("\t")[:3]) + f"\t{nom}\n"
+        with open(liste, "w", encoding="utf-8") as f: f.writelines(l)
+        if nom.startswith("compilation du serveur"): compile_finie(o)
+        T.setdefault(nom, []).append(d); return d
+    if o.lanceur and not shutil.which(o.reglages["php"]): dire("php est introuvable : seule la base est mesurée")
+    if o.base: t = time.monotonic(); o.base.arrete(); o.base.prete(); preparation = time.monotonic() - t; dire(f"base : première préparation en {secondes(preparation)} (une seule fois)")
+    if o.csproj: chrono("compilation du serveur", compilation(o)); T.clear(); os.remove(liste)      # chauffe : non comptée
+    ng = os.path.join(o.chemin(o.ecrans or ""), "node_modules/.bin/ng"); ecrans = o.ecrans is not None and os.path.exists(ng)
+    for n in range(a.passages):
+        dire(f"passage {n + 1} sur {a.passages}")
+        if o.base:
+            t = time.monotonic(); o.base.neuves(["essai_travail"]); note("base remise à neuf", time.monotonic() - t); env.update(o.base.variables("essai_travail"))
+        habituel = 0
+        if o.csproj:
+            chrono("compilation du serveur, tout", compilation(o, tout=True)); chrono("compilation du serveur, rien de changé", compilation(o))
+            p, d = ouvre_serveur(o); ferme(p)
+            if p: note("démarrage du serveur", d)
+            res = f"{o.etat}/resultats"; shutil.rmtree(res, ignore_errors=True)
+            habituel += chrono("essais du serveur (dotnet test, tous)", ["sh", "-c", " && ".join(f'dotnet test {shlex.quote(c)} "$@"' for c in cibles(o)), "sh", "--no-restore", "-nr:false", f"-p:SharedCompilationId=devrapide-{o.id}", "--logger", "trx", "--results-directory", res], env=env)
+            for f in glob.glob(res + "/*.trx"):
+                for nom, d, _ in lire_resultats({"trx": f}) or []: un_par_un.setdefault(nom, []).append(d)
+        if ecrans:
+            chrono("compilation des écrans", [ng, "build", "--progress=false", f"--output-path={o.etat}/dist"], o.chemin(o.ecrans))
+            f = f"{o.etat}/ecrans.json"; habituel += chrono("essais des écrans (ng test, tous)", [ng, "test", "--watch=false", "--progress=false", "--reporters=json", f"--output-file={f}"], o.chemin(o.ecrans))
+            for nom, d, _ in lire_resultats({"json": f}) or []: un_par_un.setdefault(nom, []).append(d)
+        if o.lanceur and shutil.which(o.reglages["php"]):
+            habituel += chrono("essais (php tests/lancer.php)", [o.reglages["php"], o.lanceur], env=env)
+            for c in sorted(choix_total(o)):
+                if c.startswith("tests/cas/"): s = os.path.basename(c)[:-4]; un_par_un.setdefault(s, []).append(chrono(f"sujet {s}", [o.reglages["php"], o.lanceur, s], env=env))
+        if habituel: o.note("habituel", habituel, len(choix_total(o)), len(choix_total(o)), True, "mesure")
+    dire(f"\noù part le temps ({a.passages} passages, valeur du milieu, puis écart entre passages)")
+    for nom, v in sorted(T.items(), key=lambda x: -statistics.median(x[1])):
+        if not nom.startswith("sujet "): dire(f"  {secondes(statistics.median(v)):>8}  ± {secondes(max(v) - min(v)):<8} {nom}")
+    if un_par_un:
+        dire(f"\nles dix essais les plus lents, sur {len(un_par_un)}")
+        for nom, v in sorted(un_par_un.items(), key=lambda x: -statistics.median(x[1]))[:10]: dire(f"  {secondes(statistics.median(v)):>8}  {nom}")
+        lents = sorted((statistics.median(v) for v in un_par_un.values()), reverse=True); dire(f"  ces dix-là : {100 * sum(lents[:10]) / max(sum(lents), 1e-9):.0f} % du temps passé dans les essais eux-mêmes")
+    with open(f"{o.etat}/mesure.json", "w", encoding="utf-8") as f: json.dump({"date": time.strftime("%d/%m/%Y %H:%M"), "postes": T, "essais": un_par_un}, f, ensure_ascii=False, indent=1)
+    return 0
+
+
+def cmd_veille(o, a):
+    """Garde tout ouvert ; à chaque fichier enregistré, relance « essais ». Un essai raté : on corrige et on enregistre.
+    Une grosse faute (le serveur, les écrans ou la base ne tiennent plus debout) arrête la veille."""
+    ouverts = {}; arret = []
+    dates = lambda noms: {c: os.stat(c).st_mtime_ns for c in noms if os.path.exists(c)}
+    fichiers = lambda: dates(o.chemin(c) for c in o.liste())
+    programmes = lambda: dates(o.chemin(trouve_dll(o, c)) for c in o.csproj)
+    for s in (signal.SIGINT, signal.SIGTERM): signal.signal(s, lambda *_: arret.append(1))
+    def suit(cmd, **k):         # attend la fin, mais lâche tout si on demande l'arrêt entre-temps
+        p = subprocess.Popen(cmd, **k)
+        while p.poll() is None:
+            if arret: p.terminate(); p.wait(); break
+            time.sleep(.05)
+        return p.returncode
+    def essais(): return suit([sys.executable, os.path.join(ICI, "devrapide"), "-p", o.projet, "essais"])
+    def compile_(**k):          # dans la même file que « essais » : jamais deux compilations ensemble sur ce projet
+        c = suit([sys.executable, f"{SCRIPTS}/file-places.py", "--groupe", "devrapide", "--dossier", f"{os.path.dirname(o.etat)}/file", "--ecart", "0", "--ressource", o.id, "--", *compilation(o)], cwd=o.projet, env=o.env, **k)
+        if not c: compile_finie(o)
+        return c
+    try:
+        if o.base: dire(f"base : {o.base.prete()}"); o.base.neuves(["essai_travail"])
+        if o.csproj and compile_(): arret or dire("GROSSE FAUTE : le serveur ne se compile pas"); return 1
+        if o.csproj or o.lanceur:
+            p, d = ouvre_serveur(o)
+            if p: ouverts["serveur"] = p; dire(f"serveur : http://127.0.0.1:{o.reglages['port_serveur']} ({secondes(d)})")
+            elif o.csproj: dire("GROSSE FAUTE : le serveur ne démarre pas"); return 1
+            else: dire("serveur : pas ouvert, php est introuvable")
+        if o.ecrans is not None and os.path.exists(o.chemin(o.ecrans, "node_modules/.bin/ng")):
+            port = o.reglages["port_ecrans"]
+            p, d = ouvre(o, "ecrans", [o.chemin(o.ecrans, "node_modules/.bin/ng"), "serve", "--host", "127.0.0.1", "--port", str(port)], o.chemin(o.ecrans), o.env, port, 60)
+            if not p: dire("GROSSE FAUTE : les écrans ne démarrent pas"); return 1
+            ouverts["ecrans"] = p; dire(f"écrans : http://127.0.0.1:{port} ({secondes(d)})")
+        vu = fichiers(); compiles = programmes(); tours = n = 0; dire("veille : j'attends un changement (Ctrl+C pour arrêter)")
+        while not arret and (a.tours is None or tours < a.tours):
+            time.sleep(.3); n += 1
+            for nom, p in ouverts.items():
+                if p.poll() is not None: dire(f"GROSSE FAUTE : {nom} s'est arrêté tout seul, voir {o.etat}/{nom}.log"); return 1
+            if n % 6 == 0 and o.base and not o.base.vit(): dire("GROSSE FAUTE : la base s'est arrêtée"); return 1
+            # les fichiers connus à chaque tour ; les nouveaux, qui demandent à git, toutes les deux secondes
+            if (dates(vu) if n % 6 else fichiers()) == vu: continue
+            time.sleep(.3); t = time.monotonic(); o = Outil(o.projet); ancien, vu = vu, fichiers(); tours += 1            # l'éditeur finit d'écrire
+            changes = {os.path.relpath(c, o.projet) for c in ancien.keys() | vu.keys() if ancien.get(c) != vu.get(c)}
+            dire(f"\n--- {time.strftime('%H:%M:%S')} changé : {court(changes)}"); code = essais()
+            if arret: break
+            if code == 3: return 3
+            sql = o.base and any(c.endswith(".sql") for c in changes)
+            if sql: o.base.prete()
+            if programmes() == compiles and any(c.endswith(".cs") for c in changes):      # faute retirée : rien à essayer, mais le serveur doit la perdre aussi
+                compile_(stdout=subprocess.DEVNULL)
+            if o.csproj and (sql or programmes() != compiles):           # le serveur ouvert reprend le nouveau code, et une base neuve si le SQL a changé
+                compiles = programmes(); ferme(ouverts["serveur"])
+                if sql: o.base.neuves(["essai_travail"])
+                p, d = ouvre_serveur(o)
+                if not p: ouverts.pop("serveur"); dire("GROSSE FAUTE : le serveur ne démarre plus"); return 1
+                ouverts["serveur"] = p; dire(f"serveur relancé ({secondes(d)})")
+            dire(f"--- {'bon' if code == 0 else 'À CORRIGER'}, {secondes(time.monotonic() - t)} après l'enregistrement")
+        return 0
+    finally:
+        for p in ouverts.values(): ferme(p)
+        dire("veille terminée : serveur et écrans fermés, base laissée ouverte (« base arrete » pour la fermer)" if o.base else "veille terminée")
+
+
+def cmd_bilan(o, a):
+    T = {}
+    try:
+        with open(f"{o.etat}/journal.tsv", encoding="utf-8") as f: l = [x.rstrip("\n").split("\t") for x in f]
+    except OSError: impossible("rien de mesuré : lancer d'abord « mesure », puis travailler avec « essais »")
+    for x in l:
+        if x[5] == "bon" and not (x[1] == "essais" and x[3] == x[4]): T.setdefault(x[1], []).append(float(x[2]))
+        if x[1] == "essais" and x[3] == x[4] and x[5] == "bon": T.setdefault("doute", []).append(float(x[2]))
+    noms = [("habituel", "avant : toute la série, à la main"), ("tout", "essais --tout, l'un après l'autre"), ("ensemble", "cote-a-cote, toute la série"), ("essais", "essais choisis après un changement"), ("doute", "essais, mais tout relancé par prudence")]
+    ref = statistics.median(T["habituel"]) if "habituel" in T else None
+    dire(f"{'':42} {'au milieu':>10} {'de':>8} {'à':>8} {'fois':>5}   contre avant")
+    for k, n in noms:
+        if k in T: m = statistics.median(T[k]); dire(f"{n:42} {secondes(m):>10} {secondes(min(T[k])):>8} {secondes(max(T[k])):>8} {len(T[k]):>5}   " + (f"{100 * (m - ref) / ref:+.0f} %" if ref and k != "habituel" else ""))
+    if not ref: dire("\npas d'« avant » : lancer « mesure »"); return 0
+    # Le vrai mélange : les passages ciblés ET ceux où l'outil a tout relancé par prudence.
+    vrais = T.get("essais", []) + T.get("doute", [])
+    if not vrais: dire("\npas encore d'« après » : travailler avec « essais »"); return 0
+    for nom, v in (("avant", T["habituel"]), ("apres", vrais)):
+        with open(f"{o.etat}/{nom}.txt", "w") as f: f.write("\n".join(f"{x:.3f}" for x in v) + "\n")
+    dire("\nverdict, tous les passages de « essais » compris :"); subprocess.call([sys.executable, f"{SCRIPTS}/avant-apres.py", "--durees-avant", f"{o.etat}/avant.txt", "--durees-apres", f"{o.etat}/apres.txt"])
+    dire("(« après » mélange des changements différents : son écart n'est pas que du hasard. Pour une preuve, répéter le MÊME changement\n avec scripts/avant-apres.py, comme essais-outil/preuve.sh.)")
+    n = a.par_semaine or o.reglages.get("essais_par_semaine"); moyen = sum(vrais) / len(vrais)
+    sur = f"{n} lancements par semaine" if n else "100 lancements par semaine (HYPOTHÈSE : donner le vrai nombre avec --par-semaine)"
+    dire(f"heures gagnées par semaine : {(ref - moyen) * (n or 100) / 3600:+.1f} h, pour {sur}, à {secondes(moyen)} en moyenne au lieu de {secondes(ref)}")
+    dire("Compté : le temps de machine attendu. Pas compté : ce que la personne fait pendant ce temps."); return 0
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("-p", "--projet", default="."); s = p.add_subparsers(dest="commande", required=True, metavar="COMMANDE")
+    x = s.add_parser("mesure"); x.add_argument("--passages", type=int, default=3)
+    x = s.add_parser("essais"); x.add_argument("--tout", action="store_true"); x.add_argument("--liste", action="store_true"); x.add_argument("--depuis"); x.add_argument("--ensemble", action="store_true")
+    x = s.add_parser("cote-a-cote"); x.add_argument("-j", type=int, help="décider soi-même combien à la fois"); x = s.add_parser("veille"); x.add_argument("--tours", type=int, help="s'arrête après ce nombre de changements")
+    x = s.add_parser("base"); x.add_argument("action", nargs="?", default="etat", choices=["prepare", "remet", "arrete", "etat"])
+    x = s.add_parser("bilan"); x.add_argument("--par-semaine", type=int)
+    a = p.parse_args(); o = Outil(a.projet)
+    signal.signal(signal.SIGTERM, signal.default_int_handler)               # « kill » s'arrête aussi proprement que Ctrl+C
+    if a.commande == "cote-a-cote": a.tout, a.liste, a.depuis, a.ensemble = True, False, None, a.j or True
+    # Une seule compilation à la fois par projet, et personne à côté pendant une mesure : c'est file-places.py qui s'en charge.
+    if a.commande in ("mesure", "essais", "cote-a-cote") and not getattr(a, "liste", False) and os.environ.get("DEVRAPIDE_DEDANS") != o.id:
+        cmd = [sys.executable, f"{SCRIPTS}/file-places.py", "--groupe", "devrapide", "--dossier", f"{os.path.dirname(o.etat)}/file", "--ecart", "0", "--ressource", o.id]
+        os.environ["DEVRAPIDE_DEDANS"] = o.id; sys.stdout.flush()
+        os.execv(sys.executable, cmd + (["--seul"] if a.commande == "mesure" else []) + ["--", sys.executable, os.path.realpath(__file__), *sys.argv[1:]])
+    return {"mesure": cmd_mesure, "essais": cmd_essais, "cote-a-cote": cmd_essais, "veille": cmd_veille, "base": cmd_base, "bilan": cmd_bilan}[a.commande](o, a)
+
+
+if __name__ == "__main__":
+    try: sys.exit(main())
+    except KeyboardInterrupt: sys.exit(130)

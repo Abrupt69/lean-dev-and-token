@@ -89,6 +89,7 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 ## Fiches à lire seulement si besoin
 - **La formule du coût**, la bonne longueur de session, le prix d'une attente, le rendement : [formule.md](references/formule.md).
 - **Jeu vidéo, Godot, 3D** : le supplément `lean-token-jeux`, un skill à part, à installer seulement si besoin.
+- **Site web, application, C#, Angular, PHP** : le supplément `lean-token-web`, en essai. Il ne relance que les essais touchés.
 - **Gros projet**, version qui n'en finit pas, série de plus de 30 minutes : [gros-projets.md](references/gros-projets.md). Petites versions fermées, essais en cascade, tri des ratés.
 - **Trop de tokens**, l'IA lance, attend et relit : [qui-fait-quoi.md](references/qui-fait-quoi.md). La machine répète, l'IA réfléchit, l'humain décide.
 - **Calculer** des passages, des prises, des abris, ou préparer des mouvements : [marquer.md](references/marquer.md).

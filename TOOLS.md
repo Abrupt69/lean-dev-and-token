@@ -11,6 +11,7 @@
 ## Who it is for
 - **Any project run with an AI**: software, website, data, documents, research. That is `lean-token`. It was born on a video game and no longer depends on it.
 - **Games and 3D**, mostly Godot 4.7: a separate supplement, `lean-token-jeux`.
+- **Websites and applications**, C#/Angular and PHP: a supplement **on trial**, `lean-token-web`.
 - Limit: we have only tried it on a game and on small projects made for the purpose. Feedback from another trade is welcome.
 
 ## Install

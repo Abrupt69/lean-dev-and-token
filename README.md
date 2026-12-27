@@ -186,7 +186,7 @@ We read the abstracts of the three papers, not the full texts. What we add is a 
 
 ## Install the skill
 
-The skill is called `lean-token`, with `lean-token-jeux` for games.
+The skill is called `lean-token`, with `lean-token-jeux` for games and `lean-token-web` for the web (on trial).
 The simplest first: [copy the instructions](INSTRUCTIONS.en.md) into Claude, with nothing to install. For the tools and the full method:
 
 Download this repository, open a terminal in its folder, then:

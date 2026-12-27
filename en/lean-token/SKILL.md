@@ -89,6 +89,7 @@ Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the op
 ## Sheets to read only if needed
 - **The cost formula**, the right session length, the price of a wait: [formule.md](references/formule.md).
 - **Video game, Godot, 3D**: the `lean-token-jeux` supplement, a separate skill, to install only if needed.
+- **Website, application, C#, Angular, PHP**: the `lean-token-web` supplement, on trial. It runs only the tests affected.
 - **Large project**, a version that never ends, a series over 30 minutes: [gros-projets.md](references/gros-projets.md). Small closed versions, cascading tests, sorting failures.
 - **Too many tokens**, the AI launches, waits and rereads: [qui-fait-quoi.md](references/qui-fait-quoi.md). The machine repeats, the AI thinks, the human decides.
 - **Computing** passages, holds, cover: [marquer.md](references/marquer.md).
