@@ -1,6 +1,7 @@
 <h1 align="center">Lean Dev and Token</h1>
 
-<p align="center"><b>The lean method, for developing faster and spending fewer tokens.</b><br>
+<p align="center"><b>A token saved is not always a token well used.</b><br>
+The lean method, from the factory floor: develop faster and spend fewer tokens.<br>
 Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in English and French.</p>
 
 <picture>
@@ -8,7 +9,7 @@ Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in Engli
   <img src="images/banniere-en-clair.svg" alt="A tangled line becomes a straight line with seven steps: queue, snapshot, before, change, after, enter, done" width="100%">
 </picture>
 
-<p align="center"><a href="#get-started">Get started</a> · <a href="#the-four-skills">The skills</a> · <a href="#the-method">The method</a> · <a href="STORY.md">The story</a> · <a href="LISEZMOI.md">Français</a></p>
+<p align="center"><a href="#get-started">Get started</a> · <a href="#the-four-skills">The skills</a> · <a href="#the-method">The method</a> · <a href="SUMMARY.md">In one page</a> · <a href="STORY.md">The story</a> · <a href="LISEZMOI.md">Français</a></p>
 
 One person builds a video game with two AIs. At first it moves fast. Five days later every step costs more, and one version never ends. We counted where the spending went:
 
@@ -18,6 +19,45 @@ One person builds a video game with two AIs. At first it moves fast. Five days l
 </picture>
 
 The cause was not the model. **Nothing stopped us from starting something new before finishing.** So we turned our rules into programs. [Read the story and the figures](STORY.md)
+
+## Factory methods, applied to an AI
+
+Before buying a second machine, a good factory checks how well the first one is running. We did the same with tokens: find the waste, find its cause, and block it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/usine-en-sombre.svg">
+  <img src="images/usine-en-clair.svg" alt="Before, over 7 days: 25% of the cost paid twice. Since, over the first 16 hours: under 1%" width="100%">
+</picture>
+
+**First numbers, still rough**, from one of our two computers (27 December 2026):
+
+| | Before, 7 days | Since, first 16 hours |
+|---|---|---|
+| Cost paid twice, after a wait | 25% | under 1% |
+| Time spent waiting | 25% | close to 0% |
+| Tokens saved (estimate) | | 3 to 24% |
+
+Read these numbers with caution. Before, agents accounted for two thirds of the cost on this computer; since then, we have launched almost none. That explains most of the drop, so 24% is the high estimate. Comparing like with like, the saving is about 3%. The second computer is not counted yet, and quality is not included.
+
+### The OEE of a token
+
+Everyone counts the tokens they save. But a token saved is not always a token **well used**: skip a useful check, and you may have to redo the work. Factories have a metric for this: OEE (overall equipment effectiveness), the share of planned time a machine spends making good parts. We adapted it to AI: the share of spending that did real work. [Explained without jargon, in one page](SUMMARY.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/cent-en-sombre.svg">
+  <img src="images/cent-en-clair.svg" alt="Out of 100 tokens paid for: before, at best 73 did real work; since, at best 97" width="100%">
+</picture>
+
+The three rates are multiplied, so a single bad one drags the whole result down.
+
+| **Yield = M × L × Q** | The question | Before | Since |
+|---|---|---|---|
+| **M**, memory | Was context paid again after a wait? | 75% | 99% |
+| **L**, length | Are sessions the right length? (estimated) | 97% | 97% |
+| **Q**, quality | Did the work hold up? | not measured | not measured |
+| **M × L** | The yield, without quality | **73%** | **97%** |
+
+Until quality is measured, 97% is a ceiling, not our OEE: if 10% of the work had to be redone, it would drop to 87%. And as noted above, M rose mostly because we launched almost no agents. [How it is calculated](en/lean-token/references/formule.md)
 
 ## Get started
 
@@ -83,7 +123,7 @@ The program calculates, the AI explains, the person decides.
 To try the lock on its own, from inside a git repository: `python3 /path/to/lean-token/atelier/une-tache.py installe`.
 
 ## What we have not proven
-- **The gain.** We know where the spending went, not yet how much the method saves. The "after" figures will be added, good or bad.
+- **The gain.** The first numbers above cover 16 hours on one computer. They show a trend, not proof. We will add the next ones, good or bad.
 - **Anywhere but here.** One main project, one team, no control group.
 - **Quality on real data.** The calculations match published examples, but the skill has not been used on a shop floor yet.
 

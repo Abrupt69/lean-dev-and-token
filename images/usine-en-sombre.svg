@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="On the top line, one token in four falls into the scrap bin, paid for twice. On the bottom line, fewer than one in a hundred does." font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<style>circle{animation:16s linear infinite}.v{animation-name:v}.r{animation-name:r}.x{animation-name:x;animation-duration:80s}@keyframes v{from{transform:translate(-10px,0)}to{transform:translate(910px,0)}}@keyframes r{0%{transform:translate(-10px,0)}68%{transform:translate(615.6px,0);animation-timing-function:ease-in}72%{transform:translate(640px,66px);opacity:1}80%{transform:translate(640px,66px);opacity:0}100%{transform:translate(640px,66px);opacity:0}}@keyframes x{0%{transform:translate(-10px,0)}20%{transform:translate(910px,0)}20.001%{transform:translate(-10px,0)}40%{transform:translate(910px,0)}40.001%{transform:translate(-10px,0)}60%{transform:translate(910px,0)}60.001%{transform:translate(-10px,0)}80%{transform:translate(910px,0)}80.001%{transform:translate(-10px,0)}93.6%{transform:translate(615.6px,0);animation-timing-function:ease-in}94.4%{transform:translate(640px,66px);opacity:1}96%{transform:translate(640px,66px);opacity:0}100%{transform:translate(640px,66px);opacity:0}}@media (prefers-reduced-motion:reduce){circle{animation-play-state:paused}}</style>
+<text x="2" y="36" font-size="23" font-weight="600" fill="#e6edf3">Before<tspan dx="10" font-weight="400" fill="#9198a1">7 days</tspan></text>
+<path d="M0 71H616M664 71H900" stroke="#3d444d" stroke-width="2"/>
+<path d="M612 112V138H668V112" fill="none" stroke="#9198a1" stroke-width="2"/>
+<text x="690" y="139" font-size="40" font-weight="700" letter-spacing="-1" fill="#f08a4b">25%</text>
+<text x="596" y="137" text-anchor="end" font-size="21" fill="#9198a1">paid for twice</text>
+<circle class="r" cy="62" r="6" fill="#f08a4b" style="animation-delay:-0.00s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-0.67s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-1.33s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-2.00s"/>
+<circle class="r" cy="62" r="6" fill="#f08a4b" style="animation-delay:-2.67s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-3.33s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-4.00s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-4.67s"/>
+<circle class="r" cy="62" r="6" fill="#f08a4b" style="animation-delay:-5.33s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-6.00s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-6.67s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-7.33s"/>
+<circle class="r" cy="62" r="6" fill="#f08a4b" style="animation-delay:-8.00s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-8.67s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-9.33s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-10.00s"/>
+<circle class="r" cy="62" r="6" fill="#f08a4b" style="animation-delay:-10.67s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-11.33s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-12.00s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-12.67s"/>
+<circle class="r" cy="62" r="6" fill="#f08a4b" style="animation-delay:-13.33s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-14.00s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-14.67s"/>
+<circle class="v" cy="62" r="6" fill="#6aa9f4" style="animation-delay:-15.33s"/>
+<text x="2" y="186" font-size="23" font-weight="600" fill="#e6edf3">Since<tspan dx="10" font-weight="400" fill="#9198a1">first 16 hours</tspan></text>
+<path d="M0 221H616M664 221H900" stroke="#3d444d" stroke-width="2"/>
+<path d="M612 262V288H668V262" fill="none" stroke="#9198a1" stroke-width="2"/>
+<text x="690" y="289" font-size="40" font-weight="700" letter-spacing="-1" fill="#6aa9f4">&lt; 1%</text>
+<text x="596" y="287" text-anchor="end" font-size="21" fill="#9198a1">paid for twice</text>
+<circle class="x" cy="212" r="6" fill="#f08a4b" style="animation-delay:-68.88s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-0.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-1.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-2.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-2.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-3.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-4.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-4.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-5.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-6.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-6.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-7.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-8.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-8.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-9.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-10.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-10.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-11.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-12.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-12.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-13.33s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-14.00s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-14.67s"/>
+<circle class="v" cy="212" r="6" fill="#6aa9f4" style="animation-delay:-15.33s"/>
+</svg>
