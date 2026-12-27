@@ -141,14 +141,18 @@ We ran the same counters on five projects by the same person. **Everywhere, 81 t
 [The full guide](en/dev-rapide/references/dmaic.md) gives the commands, the leads and the four questions to ask before launching an AI.
 
 ## How much can be saved?
+*Corrected on December 27: the first version said 8 to 15%, with a restart assumed too light.*
+
 We replayed the week of work by computation, with [`atelier/gain-possible.py`](atelier/gain-possible.py). **This is an estimate, not a saving we obtained.**
 
 | Lever | Share of cost | What it means |
 |---|---|---|
-| Shorter sessions, 200,000 tokens at most | **8 to 15%** | depending on what a restart costs, 100,000 or 60,000 tokens |
+| Shorter sessions, 200,000 tokens at most | **2 to 15%** | 2% if the session restarts with 125,000 tokens, which is what we observe after a summary; 15% if it restarts with 60,000 |
 | The AI's starting baggage | about 10% | rules, tools and connectors, about 55,000 tokens carried at every answer; only part of it can go |
 | The same text file reopened without having changed | next to nothing | we believed the opposite; reads through shell commands are not seen |
 | Not launching a useless agent | **cannot be computed** | agents make up about 72% of the cost, but nothing tells afterwards which ones were useless |
+
+A [November 2026 study](https://arxiv.org/abs/2611.20873) estimates about 60% less energy when starting a fresh session for each task, on a single engineer's sessions. Our figure is far lower: **the saving mostly depends on how light the restart is.**
 
 These rows partly overlap: do not add them up. Shortening a session also has a risk, that of forgetting a decision. So our goal, half the cost, will not be reached by tidying up: it will mostly take **launching less useless work**.
 

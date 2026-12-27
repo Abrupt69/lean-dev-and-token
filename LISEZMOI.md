@@ -141,14 +141,18 @@ On a passé les mêmes compteurs sur cinq projets de la même personne. **Partou
 [Le guide complet](fr/dev-rapide/references/dmaic.md) donne les commandes, les pistes et les quatre questions à se poser avant de lancer une IA.
 
 ## Combien peut-on gagner ?
+*Corrigé le 27 décembre : la première version annonçait 8 à 15 %, avec un redémarrage supposé trop léger.*
+
 On a rejoué par le calcul la semaine de travail, avec [`atelier/gain-possible.py`](atelier/gain-possible.py). **C'est une estimation, pas un gain obtenu.**
 
 | Levier | Part du coût | Ce que ça veut dire |
 |---|---|---|
-| Des sessions plus courtes, 200 000 tokens au plus | **8 à 15 %** | selon ce que coûte un redémarrage, 100 000 ou 60 000 tokens |
+| Des sessions plus courtes, 200 000 tokens au plus | **2 à 15 %** | 2 % si la session repart avec 125 000 tokens, ce qu'on observe après un résumé ; 15 % si elle repart avec 60 000 |
 | Le bagage de départ de l'IA | environ 10 % | règles, outils et connecteurs, environ 55 000 tokens portés à chaque réponse ; une partie seulement peut partir |
 | Un même fichier texte rouvert sans avoir changé | presque rien | on croyait le contraire ; les lectures par commande ne sont pas vues |
 | Ne pas lancer un agent inutile | **pas calculable** | les agents font environ 72 % du coût, mais rien ne dit après coup lesquels étaient inutiles |
+
+Une [étude de novembre 2026](https://arxiv.org/abs/2611.20873) estime environ 60 % d'énergie en moins en repartant d'une session neuve à chaque tâche, sur les sessions d'un seul ingénieur. Notre calcul est bien plus bas : **le gain dépend surtout de la légèreté du redémarrage.**
 
 Ces lignes se recouvrent en partie : on ne les additionne pas. Raccourcir une session a aussi un risque, celui d'oublier une décision. Notre objectif, moitié moins, ne sera donc pas atteint en rangeant mieux : il faudra surtout **lancer moins de travail inutile**.
 
