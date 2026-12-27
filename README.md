@@ -186,6 +186,7 @@ It works without a game: the method and the general scripts depend on no engine.
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |
 | [Who does what](en/dev-rapide/references/qui-fait-quoi.md) | Handing a repeated task to a program |
+| Scrap rate (cost of rework and abandoned tasks) | not measured | 10%, then 5%, then 2% | |
 | [Large projects](en/dev-rapide/references/gros-projets.md) | Small closed versions, cascading tests |
 
 ## Licence

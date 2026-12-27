@@ -150,6 +150,7 @@ On a passé les mêmes compteurs sur cinq projets de la même personne. **Partou
 | Agents en sept jours | 678 * | moins de 340 | |
 | Coût en sept jours, millions d'unités | 2 430 * | moins de 1 215 | |
 | Coût réel par tâche restée bonne | pas mesuré | en baisse | |
+| Taux de rebut (coût des reprises et des abandons) | pas mesuré | 10 %, puis 5 %, puis 2 % | |
 | Régressions bloquantes après livraison | pas comptées | 0 | |
 
 \* Sur un peu plus de six jours.

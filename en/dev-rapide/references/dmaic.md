@@ -23,7 +23,7 @@ python3 SCRIPTS/cout-par-tache.py --help
 |---|---|---|
 | `ou-partent-les-tokens.py` (where the tokens go) | reread or written, agents or main session, day by day | whether it was useful |
 | `ce-qui-reste.py` (what is left) | lines written, still there or overwritten: the scrap | what was redone before being committed |
-| `cout-par-tache.py` (cost per task) | cost of a task that stayed good, rework included | anything, without a task log |
+| `cout-par-tache.py` (cost per task) | cost of a task that stayed good, rework included, and scrap rate | anything, without a task log |
 
 ## Analyse: from the figure to a lead
 | You see | Lead | First change to try |
@@ -42,6 +42,23 @@ A lead is not a cause: check it on two or three real tasks.
 - **Wasted**: it changes neither the decision, nor the quality, nor what you keep for later.
 
 Overwritten work is not always wasted. If it taught something that was then used, it belongs. If it was redone because the request was vague or the test was blind, it is scrap.
+
+## The scrap rate
+**Scrap rate = cost of abandoned tasks and rework ÷ cost of all tasks.** `cout-par-tache.py` gives it, along with the share of tasks right first time.
+
+| Stage | Target |
+|---|---|
+| Start | measure, do not judge |
+| Then | 10% at most |
+| Then | 5% at most |
+| Cruising | 2% at most |
+
+These stages are a choice, not a standard. Move to the next one when the stage holds over the last twenty tasks: with fewer, a single miss moves everything.
+- **This is scrap**: a fault delivered then repaired, work redone because the request was misunderstood, a test that saw nothing, duplicated work.
+- **This is not**: the person changes their mind after seeing it, a mock-up made in order to choose, a trial meant to teach. That is a new task.
+- **Every scrap has its cause written down** in one line, and becomes one more test or rule.
+- **Pitfall**: a target makes people hide rework, or stop trying anything. Whoever did the work does not decide alone that it was not rework.
+- Not to be confused with reread context: that is another item, reduced in other ways (short sessions, fewer agents, fewer round trips).
 
 ## Before launching, every time
 1. Does this need doing now?

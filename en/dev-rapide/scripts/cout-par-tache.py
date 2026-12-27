@@ -7,6 +7,8 @@ TACHES.jsonl : une tâche par ligne, {"nom", "debut": "2026-12-27 03:45", "fin":
 "reprise_de": "nom A" si elle répare la tâche A}. --reprise dit la même chose sans toucher au fichier.
 Coût en millions d'unités pondérées : lu sans cache 1, mis en cache 1,25, relu du cache 0,1, écrit 5 (rapports supposés).
 Coût réel = tout le coût des tâches (essais, reprises et abandons compris) ÷ tâches finies sans reprise ensuite.
+Taux de rebut = coût des tâches abandonnées et des reprises ÷ coût de toutes les tâches.
+Bon du premier coup = tâches ni abandonnées, ni reprises ensuite ÷ tâches demandées (une reprise n'est pas une demande).
 Limites : une réponse va à la tâche ouverte à cette minute (la dernière ouverte s'il y en a deux). Un travail étranger fait en
 même temps est donc compté dedans : ne donner que le dossier du projet. Une autre machine a ses propres transcriptions.
 Lecture seule. Code 0, ou 2 si les données ne permettent pas de répondre."""
@@ -67,12 +69,16 @@ def main():
     reprises = {t["reprise_de"] for t in T if t.get("reprise_de")}
     # une tâche reprise n'est pas restée bonne ; sa réparation, si elle tient, compte pour une
     bonnes = [t["nom"] for t in T if not t.get("abandon") and t["nom"] not in reprises]
-    r = dict(total=round(total, 2), taches=len(T), restees_bonnes=len(bonnes), reprises=sum(1 for t in T if t.get("reprise_de")), abandons=sum(1 for t in T if t.get("abandon")),
+    rebut = sum(t["c"] for t in T if t.get("abandon") or t.get("reprise_de")) / total; demandes = [t for t in T if not t.get("reprise_de")]
+    premier = sum(1 for t in demandes if t["nom"] in bonnes) / len(demandes) if demandes else 0
+    r = dict(taux_rebut=round(rebut, 3), premier_coup=round(premier, 3), total=round(total, 2), taches=len(T), restees_bonnes=len(bonnes), reprises=sum(1 for t in T if t.get("reprise_de")), abandons=sum(1 for t in T if t.get("abandon")),
              cout_reel=round(total / len(bonnes), 2) if bonnes else None, part_ecrite=round(sum(t["e"] for t in T) / total, 3), entre_les_taches=round(hors, 2))
     if o.json: print(json.dumps(r, ensure_ascii=False)); return
     for t in T: print(f"{t['c']:9.2f} M  {t['nom']}" + (f"  (abandonnée)" if t.get("abandon") else "") + (f"  (reprend « {t['reprise_de']} »)" if t.get("reprise_de") else "") + ("  (à reprendre)" if t["nom"] in reprises else ""))
     print(f"\nTâches : {r['taches']}, restées bonnes : {r['restees_bonnes']}, reprises : {r['reprises']}, abandons : {r['abandons']}")
     print(f"COÛT RÉEL : {r['cout_reel']} M par tâche restée bonne" if bonnes else "COÛT RÉEL : aucune tâche n'est restée bonne")
+    print(f"TAUX DE REBUT : {rebut:.1%} du coût. Bon du premier coup : {premier:.0%} de {len(demandes)} tâche(s) demandée(s)")
+    if len(T) < 10: print("Moins de dix tâches : ces taux bougent beaucoup d'une tâche à l'autre, ne rien en conclure seuls")
     print(f"Écrit : {r['part_ecrite']:.0%} du coût, le reste est du contexte chargé ou relu. Dépensé entre les tâches : {r['entre_les_taches']} M")
 
 

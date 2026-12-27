@@ -303,6 +303,7 @@ def essaie_cout_par_tache():
     c, s = cout("cpt"); ok("coût : l'urgence n'est pas comptée à la tâche en pause", "2.00 M  B" in s and "1.00 M  U" in s, s)
     d = j("--reprise", "C=A"); ok("coût : une tâche reprise ne compte plus comme bonne, son coût reste", (d["total"], d["restees_bonnes"], d["cout_reel"]) == (10, 3, 3.33), d)
     taches(A, ("B", "10:20", "10:40", {"abandon": "raté"}), C); d = j(); ok("coût : un abandon coûte et ne compte pas", (d["total"], d["restees_bonnes"], d["cout_reel"]) == (10, 2, 5), d)
+    d = j("--reprise", "C=A"); ok("coût : taux de rebut, abandon et reprise comptés ; bon du premier coup", (d["taux_rebut"], d["premier_coup"]) == (.6, 0), d)
     r = [cout("cpt", "--reprise", "C=Z")[0], cout("absent")[0]]; taches(("X", "12:00", "12:10", {})); r.append(cout("cpt")[0]); taches(A, A); r.append(cout("cpt")[0]); ok("coût : reprise inconnue, dossier absent, aucun token, nom en double : code 2", r == [2, 2, 2, 2], r)
 
 

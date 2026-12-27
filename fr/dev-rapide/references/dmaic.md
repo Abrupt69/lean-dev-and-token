@@ -23,7 +23,7 @@ python3 SCRIPTS/cout-par-tache.py --help
 |---|---|---|
 | `ou-partent-les-tokens.py` | relu ou écrit, agents ou session principale, jour par jour | si c'était utile |
 | `ce-qui-reste.py` | lignes écrites, encore là ou écrasées : le rebut | ce qui a été refait avant d'être enregistré |
-| `cout-par-tache.py` | coût d'une tâche restée bonne, reprises comprises | rien sans un journal des tâches |
+| `cout-par-tache.py` | coût d'une tâche restée bonne, reprises comprises, et taux de rebut | rien sans un journal des tâches |
 
 ## Analyser : du chiffre à la piste
 | On voit | Piste | Premier changement à essayer |
@@ -42,6 +42,23 @@ Une piste n'est pas une cause : la vérifier sur deux ou trois tâches réelles.
 - **Gaspillé** : il ne change ni la décision, ni la qualité, ni ce qu'on garde pour la suite.
 
 Un travail écrasé n'est pas toujours gaspillé. S'il a appris quelque chose qui a servi, il est à sa place. S'il a été refait parce que la demande était floue ou l'essai aveugle, c'est du rebut.
+
+## Le taux de rebut
+**Taux de rebut = coût des tâches abandonnées et des reprises ÷ coût de toutes les tâches.** `cout-par-tache.py` le donne, avec la part de tâches bonnes du premier coup.
+
+| Palier | Objectif |
+|---|---|
+| Départ | mesurer, sans juger |
+| Puis | 10 % au plus |
+| Puis | 5 % au plus |
+| Rythme de croisière | 2 % au plus |
+
+Ces paliers sont un choix, pas une norme. On passe au suivant quand le palier tient sur les vingt dernières tâches : avec moins, un seul raté fait tout bouger.
+- **C'est du rebut** : un défaut livré puis réparé, un travail refait parce que la demande était mal comprise, un essai qui n'avait rien vu, un travail en double.
+- **Ce n'en est pas** : la personne change d'avis après avoir vu, une maquette faite pour choisir, un essai prévu pour apprendre. C'est une nouvelle tâche.
+- **Chaque rebut a sa cause écrite** en une ligne, et devient un essai ou une règle de plus.
+- **Piège** : un objectif donne envie de cacher les reprises, ou de ne plus rien tenter. Celui qui a fait le travail ne décide pas seul que ce n'est pas une reprise.
+- À ne pas confondre avec le contexte relu : c'est un autre poste, il se réduit autrement (sessions courtes, moins d'agents, moins d'allers-retours).
 
 ## Avant de lancer, à chaque fois
 1. Est-ce à faire maintenant ?
