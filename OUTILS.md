@@ -34,6 +34,7 @@ Ils marchent aussi sans Claude, depuis `fr/lean-token/scripts/`. Python 3.8 ou p
 | `ou-passe-le-temps.py` | Où part le temps, d'après les transcriptions des agents ou une liste de durées | `python3 ou-passe-le-temps.py DOSSIER_DE_TRANSCRIPTIONS --depuis 24` |
 | `deja-bon.py` | Ne rejoue pas un essai réussi dont rien n'a changé | `python3 deja-bon.py calcul --dep src --attendu FINI -- python3 essais/calcul.py` |
 | `file-places.py` | File d'attente à plusieurs places, selon la mémoire libre | `python3 file-places.py --places 2 --duree 60 -- python3 essais/calcul.py` |
+| `poids.py` | Retient la mémoire d'un essai et dit combien peuvent partir ensemble (Linux) | `python3 poids.py combien mon-essai` |
 | `plusieurs.py` | Plusieurs essais à la fois, un code d'erreur juste | `python3 plusieurs.py -j 3 --attendu FINI -- "python3 essais/a.py" "python3 essais/b.py"` |
 | `avant-apres.py` | Dit si l'accélération est réelle et si le résultat est resté le même | `python3 avant-apres.py --avant "python3 ancien.py" --apres "python3 nouveau.py" --sortie-identique` |
 | `ou-partent-les-tokens.py` | Relu ou écrit, agents ou session principale, jour par jour | `python3 ou-partent-les-tokens.py ./DOSSIER_DE_TRANSCRIPTIONS` |

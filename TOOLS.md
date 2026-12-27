@@ -34,6 +34,7 @@ They also work without Claude, from `en/lean-token/scripts/`. Python 3.8 or late
 | `ou-passe-le-temps.py` | Where the time goes, from agent transcripts or a list of durations | `python3 ou-passe-le-temps.py TRANSCRIPT_FOLDER --depuis 24` |
 | `deja-bon.py` | Skips a passed test when nothing it depends on has changed | `python3 deja-bon.py maths --dep src --attendu DONE -- python3 tests/maths.py` |
 | `file-places.py` | A queue with several slots, based on free memory | `python3 file-places.py --places 2 --duree 60 -- python3 tests/maths.py` |
+| `poids.py` | Remembers how much memory a test takes and says how many can start together (Linux) | `python3 poids.py combien my-test` |
 | `plusieurs.py` | Several tests at once, with a correct exit code | `python3 plusieurs.py -j 3 --attendu DONE -- "python3 tests/a.py" "python3 tests/b.py"` |
 | `avant-apres.py` | Says whether the speedup is real and the result unchanged | `python3 avant-apres.py --avant "python3 old.py" --apres "python3 new.py" --sortie-identique` |
 | `ou-partent-les-tokens.py` | Reread or written, agents or main session, day by day | `python3 ou-partent-les-tokens.py ./TRANSCRIPT_FOLDER` |

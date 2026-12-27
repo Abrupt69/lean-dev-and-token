@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""verifie.py : contrôle les huit outils sur de petits projets fabriqués pour l'occasion (une minute environ).
+"""verifie.py : contrôle les autres outils sur de petits projets fabriqués pour l'occasion (une minute environ).
 
   verifie.py                      tout ; code 0 si tout est bon
   verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache,
                                   ou-partent-les-tokens, ce-qui-reste, vieilles-sorties,
-                                  memoire-perdue, antiseche)
+                                  memoire-perdue, antiseche, poids)
 
 À lancer après avoir touché un outil, ou sur une nouvelle machine. Chaque ligne est un défaut déjà vu ou redouté.
 Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très courtes peuvent échouer sur une machine surchargée.
@@ -13,7 +13,7 @@ Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très c
 import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); bons = rates = sautes = 0; T = ENV = ""
-OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue", "antiseche"); ADMIN = os.geteuid() == 0
+OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue", "antiseche", "poids"); ADMIN = os.geteuid() == 0
 UNIQUE = os.getpid() % 100000                                 # « sleep 30.12345 » : reconnaître NOS programmes, pas ceux du voisin
 
 
@@ -379,6 +379,22 @@ def essaie_antiseche():
     ok("antisèche : hors sujet, rien d'inventé", o("antiseche", "cherche", "recette de la tarte", "--fiches", "as")[0] == 1)
     a, b = [o("antiseche", "nouvelle", "neuve", "--fiches", "as")[0] for _ in "12"]; ok("antisèche : une fiche n'est jamais écrasée", a == 0 and b != 0)
     ok("antisèche : nom hors du dossier refusé", o("antiseche", "nouvelle", "../dehors", "--fiches", "as")[0] != 0 and not os.path.exists(f"{T}/dehors.md"))
+
+
+def essaie_poids():
+    m = os.path.join(T, "poids.json"); py = shutil.which("python3") or sys.executable; k = {"POIDS": m}
+    def pese(n, mo, code=0): return o("poids", "mesure", n, "--", py, "-c", f"import time,sys;x=b'1'*({mo}<<20);time.sleep(.6);sys.exit({code})", **k)[0]
+    def dit(n, *a): return o("poids", "combien", n, *a, **k)
+    c, s = dit("neuf"); ok("poids : jamais mesuré, un seul", c == 0 and s.startswith("1 : jamais"), s)
+    for mo in (60, 200, 60): pese("a", mo)
+    h = [x[0] for x in json.loads(lu(m))["a"]]; ok("poids : trois mesures justes", len(h) == 3 and 190 <= max(h) <= 240 and min(h) < 100, h)
+    s = dit("a", "--reserve", "0")[1]; ok("poids : calé sur le plus haut, pas sur la moyenne", f"{max(h) * 1.2:.0f} Mo ;" in s, s)
+    c, s = dit("a", "--reserve", "99999999"); ok("poids : la réserve de la personne est gardée, code 1", c == 1 and s.startswith("0 : PAS LA PLACE"), s)
+    n = int(dit("a", "--reserve", "0")[1].split()[0]); ok("poids : jamais plus que la moitié des cœurs", 0 <= n <= max(1, (os.cpu_count() or 2) // 2), n)
+    s = dit("a", "--reserve", "0", "--jeu")[1]; ok("poids : quelqu'un joue, un seul au plus", int(s.split()[0]) <= 1, s)
+    ok("poids : un essai raté rend son code et n'est pas retenu", pese("b", 20, 3) == 3 and "b" not in json.loads(lu(m)))
+    q = [fond("poids", "mesure", "d", "--", "sleep", "0.5", **k) for _ in range(6)]; [fin(x) for x in q]; ok("poids : six mesures en même temps, aucune perdue", len(json.loads(lu(m))["d"]) == 6)
+    ok("poids : mauvais usage, code 2", o("poids", "rien", **k)[0] == 2)
 
 
 if __name__ == "__main__":

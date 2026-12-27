@@ -95,6 +95,16 @@ Mesuré le 27/12/2026 sur les transcriptions gardées, même personne, périodes
 - Lignes comptées sur 120 jours pour A, B et C. Pour E, deux jours d'historique seulement : son 3 % est provisoire.
 - Le contexte relu n'est pas tout du gaspillage : une IA doit lire pour comprendre. Relire deux fois un même fichier inchangé ne coûte presque rien ici (lectures par commande non vues).
 
+## Prouver : la mesure, la récidive, le B/C
+Dans cet ordre. Une mesure fausse rend tout le reste faux.
+1. **Valider la mesure (R&R)** : mêmes traces, même barème, deux calculs, puis une autre personne ou une autre machine. Les tokens doivent tomber juste. « Resté bon ou refait » est un jugement : le faire deux fois, sans voir la première réponse. Vu chez nous : la même version valait 2,45 M puis 1,79 M, parce que le barème avait changé.
+2. **Écrire avant ce qui donnerait tort**, avec les seuils.
+3. **Taux de récidive** = leçons dont le défaut est revenu ÷ leçons mises à l'épreuve. Il dit si on apprend. S'il ne baisse pas, les règles sont écrites mais pas suivies : il faut un programme.
+4. **B/C** = tokens économisés ÷ tokens dépensés par la méthode (lecture, fiches, contrôles, mesures, reprises qu'elle cause). Au-dessus de 1 : remboursé. Le donner avec le gain net et la taille du projet.
+5. **Avec et sans**, sur les mêmes tâches, une vingtaine au moins, comparées par paires (Wilcoxon). Sans ce témoin, on décrit, on ne conclut pas. Une boîte à moustaches montre ce que la moyenne cache : les quelques tâches qui explosent. Un R² dit que deux choses vont ensemble, pas que l'une cause l'autre.
+
+**Pas encore mesuré chez nous** : le B/C, la récidive et l'essai avec et sans.
+
 ## La reprise légère
 Mesuré le 27/12/2026 sur une semaine et deux machines : après un résumé automatique, une session repart avec environ 125 000 tokens. Couper une session à 200 000 n'économise alors que 2 % par calcul. Avec une reprise à 60 000, ce serait 15 %. **C'est le poids du redémarrage qui compte, pas le fait de couper.**
 - **Quand** : entre deux tâches sans lien. Pas au milieu d'une tâche.

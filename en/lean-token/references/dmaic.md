@@ -95,6 +95,16 @@ Measured on 27 December 2026 on the transcripts still kept. Same person, differe
 - Lines counted over 120 days for A, B and C. For E, only two days of history: its 3% is provisional.
 - Reread context is not all waste: an AI has to read in order to understand. Reading the same unchanged file twice costs next to nothing here (reads through shell commands not seen).
 
+## Proving: the measurement, recurrence, B/C
+In this order. A wrong measurement makes all the rest wrong.
+1. **Validate the measurement (R&R)**: same transcripts, same price list, two calculations, then another person or another machine. Tokens must match exactly. "Stayed good or redone" is a judgement: make it twice, without seeing the first answer. Seen on our side: the same version was worth 2.45 M, then 1.79 M, because the price list had changed.
+2. **Write beforehand what would prove you wrong**, with the thresholds.
+3. **Recurrence rate** = lessons whose defect came back ÷ lessons put to the test. It says whether you are learning. If it does not fall, the rules are written but not followed: a program is needed.
+4. **B/C**, benefit over cost = tokens saved ÷ tokens spent by the method (reading, sheets, checks, measurements, rework it causes). Above 1: paid back. Give it with the net gain and the size of the project.
+5. **With and without**, on the same tasks, twenty or so at least, compared in pairs (Wilcoxon). Without this control, you describe, you do not conclude. A box plot shows what the average hides: the few tasks that blow up. An R² says two things move together, not that one causes the other.
+
+**Not measured yet on our side**: B/C, recurrence, and the trial with and without.
+
 ## The light restart
 Measured on 27/12/2026 over one week and two machines: after an automatic summary, a session restarts with about 125,000 tokens. Cutting a session at 200,000 then saves only 2%, by computation. With a restart at 60,000, it would be 15%. **What matters is the weight of the restart, not the cut itself.**
 - **When**: between two unrelated tasks. Not in the middle of a task.

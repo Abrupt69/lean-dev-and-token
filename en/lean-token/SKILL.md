@@ -1,11 +1,13 @@
 ---
 name: lean-token
-description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield". Twelve measuring and testing scripts. Not for finding the cause of a failure.
+description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield". Thirteen measuring and testing scripts. Not for finding the cause of a failure.
 ---
 
 # Lean Token: fewer tokens, less time, without checking anything less
 
 Holds for any project run with an AI, even without code.
+
+**Data and facts.** No decision on an impression: a figure or a fact that was seen, its source, and its label, measured, calculated or assumed. A wrong figure is corrected out loud.
 
 **Three kinds of work.** **Value added** changes the result. **Necessary non-value added** does not change it but prevents an error: checking, rereading, measuring. Keep it and make it lighter. **Waste** serves nothing: waiting, duplicates, rework. Remove it.
 
@@ -24,7 +26,7 @@ Holds for any project run with an AI, even without code.
 - **Sign**: agents relaunched on the same subject, a version that stays open, the same fix redone elsewhere, long rereading.
 - **Before launching**: does this work need doing now? Already done elsewhere? Is a task open? Duplicate work, however well optimized, is still waste.
 - **Do**: one open task at a time, one delivery per subject, one copy of the project. Alone by default. An agent wears blinkers: never a task larger than what it can see; tell it what is around, with the useful lines ([how](references/qui-fait-quoi.md)). Whatever can be counted goes through a script.
-- **Between two unrelated tasks**: a new session, with a one-page sheet. Cutting without lightening saves next to nothing ([measurement](references/dmaic.md)).
+- **Between two unrelated tasks**: a new session, with a one-page sheet. Cutting without lightening saves next to nothing ([measurement](references/dmaic.md)). It never blocks: if it has waited 10 minutes for a click, withdraw the request and carry on here. Never two sessions on the same task.
 - **An agent never waits more than 5 minutes.** Beyond that its cache expires and it pays for its whole context again. On our side: 36 to 44% of the cost of agents. It launches, it hands back; a program waits ([formule.md](references/formule.md)).
 - **Cut long outputs at the entrance**: everything into a file, read only the verdict and the error lines. An output read once is reread at every later answer ([lire-moins.md](references/lire-moins.md)).
 - **The token yield**, the OEE of an AI: Memory × Length × Quality, a single percentage. `memoire-perdue.py` gives M, `cout-par-tache.py` gives Q = 1 − scrap. **Before adding an agent, look at the yield of those running**: at 50%, raise the yield instead of buying a second machine ([formule.md](references/formule.md)).
@@ -33,6 +35,11 @@ Holds for any project run with an AI, even without code.
 - **A mistake that comes back**: 5 whys, evidence for each answer, then a program that blocks it. Yield dropping: overload (Muri), unevenness (Mura), then waste (Muda). With the budget per task (takt), 5S and SMED: [methodes.md](references/methodes.md).
 - **A fact to state** (option, version, price, limit): not from memory. Pull out the cheat sheet, quote the exact passage, have `antiseche.py` check the evidence. Nothing found: "I do not know" ([antiseches.md](references/antiseches.md)).
 - **The full approach**, for any project: [dmaic.md](references/dmaic.md).
+
+## With the person
+- **Stop for a defect, never for a click.** Whatever needs their approval (paying, publishing, deleting) is set aside and reported; the rest of the work already authorized goes on.
+- **A tool is missing**: ask once, when it is needed. What it is for, what it changes on the machine, what is lost by saying no. Without a clear yes, do without. Never install a local AI, never offer one unprompted, never leave a program running in the background.
+- **The AI proposes, the person approves.** This skill does not change its own rules. Whatever is specific to the project goes into its `REX.md`, which no update overwrites.
 
 ## Time goes into tests or startup
 Measure first: `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" TRANSCRIPT_FOLDER --depuis 24`. The leads it prints carry these numbers. Then read **a single** case in [cas.md](references/cas.md), with its examples and pitfalls.
@@ -54,11 +61,13 @@ Measure first: `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" TRANS
 - The time left to gain (gain × planned launches) is smaller than the time it would take.
 - Two attempts on the same item without a proven gain: say so and move on.
 - No item dominates: go back to the real work. Set how long the optimization may last **before** starting.
+- Three improvements in a row without a visible effect: ceiling reached. Keep watch, and look elsewhere.
+- A small project of a few days: the method may cost more than it returns ([B/C](references/dmaic.md)).
 
 ## Improving at every version
-One `REX.md` file per project: read before a version, completed with five lines after. **A single improvement per version**, the one for the largest measured item, measured again at the next, then kept or removed. Whoever is judged does not choose the judge. Detail: [rex.md](references/rex.md).
+One `REX.md` file per project: read before a version, completed with five lines after. **A single improvement per version**, the one for the largest measured item, measured again at the next, then kept or removed. Whoever is judged does not choose the judge. Detail: [rex.md](references/rex.md). Before a large piece of work, read [the mistakes already paid for](references/deja-paye.md).
 
-## The twelve scripts
+## The thirteen scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the options, [outils.md](references/outils.md) the exit codes and limits. The command comes after `--`.
 
 | Question | Script |
@@ -72,13 +81,13 @@ Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the op
 | Does this evidence exist in the card? | `antiseche.py` |
 | Has this test already passed? | `deja-bon.py` |
 | How do we share the machine? | `file-places.py` |
+| How many tests can this machine take? | `poids.py` |
 | How do we run several tests? | `plusieurs.py` |
 | Is it really faster? | `avant-apres.py` |
 | Do the tools work here? | `verifie.py` |
 
 ## Sheets to read only if needed
 - **The cost formula**, the right session length, the price of a wait: [formule.md](references/formule.md).
-- **Long command outputs** that stay in memory: [lire-moins.md](references/lire-moins.md).
 - **Video game, Godot, 3D**: the `lean-token-jeux` supplement, a separate skill, to install only if needed.
 - **Large project**, a version that never ends, a series over 30 minutes: [gros-projets.md](references/gros-projets.md). Small closed versions, cascading tests, sorting failures.
 - **Too many tokens**, the AI launches, waits and rereads: [qui-fait-quoi.md](references/qui-fait-quoi.md). The machine repeats, the AI thinks, the human decides.
