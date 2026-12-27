@@ -1,6 +1,6 @@
 # The tools, the figures, the limits
 
-*[Français](OUTILS.md)* · [Back to the story](README.md)
+*[Français](OUTILS.md)* · [Back to the story](STORY.md)
 
 ## What it does
 - **Measure** where the time goes before touching anything.

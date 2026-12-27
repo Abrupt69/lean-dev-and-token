@@ -1,6 +1,6 @@
 # The instructions to give Claude
 
-*[Français](INSTRUCTIONS.md)* · [Back to the story](README.md)
+*[Français](INSTRUCTIONS.md)* · [Back to the story](STORY.md)
 
 A skill opens when its subject comes up. An instruction is always there. So it must stay **short**: it is reread at every action.
 

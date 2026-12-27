@@ -1,6 +1,6 @@
 # Les outils, les chiffres, les limites
 
-*[English](TOOLS.md)* · [Retour à l'histoire](LISEZMOI.md)
+*[English](TOOLS.md)* · [Retour à l'histoire](HISTOIRE.md)
 
 ## À quoi ça sert
 - **Mesurer** où part le temps avant de toucher à quoi que ce soit.

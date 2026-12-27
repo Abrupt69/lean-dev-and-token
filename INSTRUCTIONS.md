@@ -1,6 +1,6 @@
 # Les instructions à donner à Claude
 
-*[English](INSTRUCTIONS.en.md)* · [Retour à l'histoire](LISEZMOI.md)
+*[English](INSTRUCTIONS.en.md)* · [Retour à l'histoire](HISTOIRE.md)
 
 Un skill s'ouvre quand le sujet arrive. Une instruction est toujours là. Elle doit donc rester **courte** : elle est relue à chaque action.
 
