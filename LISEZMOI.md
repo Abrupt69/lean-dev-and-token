@@ -206,6 +206,7 @@ python3 /chemin/vers/lean-token/atelier/une-tache.py installe
 | [Les instructions à copier](INSTRUCTIONS.md) | Le texte à coller dans Claude et dans Claude Code |
 | [Le DMAIC du token](fr/lean-token/references/dmaic.md) | La démarche pas à pas, sur n'importe quel projet |
 | [Les méthodes du lean pour une IA](fr/lean-token/references/methodes.md) | Muri, Mura, Muda, 5 pourquoi, PDCA, takt, 5S, SMED : laquelle pour quel problème |
+| [Les antisèches d'expert](fr/lean-token/references/antiseches.md) | Une preuve au lieu d'un souvenir : un petit modèle passe de 2 à 9 bonnes réponses sur 10 |
 | [Les outils](OUTILS.md) | Chaque script, nos avant / après essai par essai, les limites, les sources |
 | [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
 | [Les preuves](PREUVES.md) | Ce qu'on a contrôlé et comment |

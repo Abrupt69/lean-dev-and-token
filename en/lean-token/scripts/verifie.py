@@ -4,7 +4,7 @@
   verifie.py                      tout ; code 0 si tout est bon
   verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache,
                                   ou-partent-les-tokens, ce-qui-reste, vieilles-sorties,
-                                  memoire-perdue)
+                                  memoire-perdue, antiseche)
 
 À lancer après avoir touché un outil, ou sur une nouvelle machine. Chaque ligne est un défaut déjà vu ou redouté.
 Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très courtes peuvent échouer sur une machine surchargée.
@@ -13,7 +13,7 @@ Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très c
 import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); bons = rates = sautes = 0; T = ENV = ""
-OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue"); ADMIN = os.geteuid() == 0
+OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste", "vieilles-sorties", "memoire-perdue", "antiseche"); ADMIN = os.geteuid() == 0
 UNIQUE = os.getpid() % 100000                                 # « sleep 30.12345 » : reconnaître NOS programmes, pas ceux du voisin
 
 
@@ -359,6 +359,26 @@ def essaie_memoire_perdue():
     ok("mémoire : surcoût de 1,15 fois le contexte", d.get("part") == round(115000 / 270000, 3), s)
     L.clear(); rep("e", 0, 100000, 0, "claude-opus-5-6"); rep("f", 600, 100000, 0, "claude-opus-5-6"); ecrit("mo/agent-2.jsonl", "\n".join(L) + "\n"); s = o("memoire-perdue", "mo", "--json")[1]; ok("mémoire : surcoût de 1,20 fois le contexte sur Opus 5.6", json.loads(s)["agents"]["part"] == .48, s)
     ok("mémoire : rien à compter : code 2", o("memoire-perdue", "absent")[0] == 2)
+
+
+def essaie_antiseche():
+    from datetime import date, timedelta
+    j = date.today(); c = "# Pompe\n\nLa pompe **s'arrête** à 0,05 bar.\n\n## Filtre\n\nLe filtre se change toutes les 1 200 heures.\n"
+    def fiche(n, perime, tete=True): ecrit(f"as/{n}.md", (f"---\nsource: essai\nversion: 1\ndate: {j}\nperime: {perime}\n---\n" if tete else "") + c)
+    fiche("pompe", j + timedelta(9)); fiche("vieille", j - timedelta(1)); fiche("nue", j, False)
+    def v(texte): ecrit("rep.md", texte); return o("antiseche", "verifie", "rep.md", "--fiches", "as")
+    P = "La pompe s'arrête à 0,05 bar."
+    for nom, texte, code in (("preuve juste", f'Arrêt à 0,05 bar [pompe: "{P}"]', 0), ("apostrophe et point décimal", "Arrêt à 0.05 bar [pompe: « La pompe s’arrête à 0,05 bar »]", 0),
+        ("grand nombre", 'Tous les 1200 h [pompe: "se change toutes les 1 200 heures"]', 0), ("passage inventé", 'Arrêt [pompe: "La pompe explose à 0,05 bar."]', 1),
+        ("fiche inconnue", f'Vrai [turbine: "{P}"]', 1), ("chiffre changé", f'Arrêt à 0,5 bar [pompe: "{P}"]', 1), ("chiffre sans preuve", "Arrêt à 0,05 bar.", 1),
+        ("citation trop courte", 'Vrai [pompe: "La"]', 1), ("fiche périmée", f'Arrêt [vieille: "{P}"]', 1), ("fiche sans source", f'Arrêt [nue: "{P}"]', 1),
+        ("une bonne, une fausse", f'Arrêt [pompe: "{P}"] [pompe: "Le filtre est éternel"]', 1), ("aucune preuve citée", "Tout va bien.", 3)):
+        r = v(texte); ok("antisèche : " + nom, r[0] == code, r)
+    c1, s = o("antiseche", "cherche", "quand changer le filtre ?", "--fiches", "as"); ok("antisèche : le bon passage d'abord", c1 == 0 and "1 200" in s.split("===")[1], s)
+    ecrit("opt/x.md", "# x\n\n--max-un\nvaut 1\n\n--max-deux\nvaut 2\n"); s = o("antiseche", "cherche", "que vaut --max-deux", "--fiches", "opt", "-n", "1")[1]; ok("antisèche : options voisines pas confondues", "vaut 2" in s and "vaut 1" not in s, s)
+    ok("antisèche : hors sujet, rien d'inventé", o("antiseche", "cherche", "recette de la tarte", "--fiches", "as")[0] == 1)
+    a, b = [o("antiseche", "nouvelle", "neuve", "--fiches", "as")[0] for _ in "12"]; ok("antisèche : une fiche n'est jamais écrasée", a == 0 and b != 0)
+    ok("antisèche : nom hors du dossier refusé", o("antiseche", "nouvelle", "../dehors", "--fiches", "as")[0] != 0 and not os.path.exists(f"{T}/dehors.md"))
 
 
 if __name__ == "__main__":

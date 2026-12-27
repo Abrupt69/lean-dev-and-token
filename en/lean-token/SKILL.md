@@ -1,6 +1,6 @@
 ---
 name: lean-token
-description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield". Eleven measuring and testing scripts. Not for finding the cause of a failure.
+description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield". Twelve measuring and testing scripts. Not for finding the cause of a failure.
 ---
 
 # Lean Token: fewer tokens, less time, without checking anything less
@@ -31,6 +31,7 @@ Holds for any project run with an AI, even without code.
 - **Judge** by the cost per task that **stayed good**, rework and abandoned tasks included (`cout-par-tache.py`), never by the number of tokens alone. A check that avoids rework stays, even if it costs.
 - **Pitfall**: squeezing too hard what the AI reads. In one study (arXiv 2607.12161), 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **A mistake that comes back**: 5 whys, evidence for each answer, then a program that blocks it. Yield dropping: overload (Muri), unevenness (Mura), then waste (Muda). With the budget per task (takt), 5S and SMED: [methodes.md](references/methodes.md).
+- **A fact to state** (option, version, price, limit): not from memory. Pull out the cheat sheet, quote the exact passage, have `antiseche.py` check the evidence. Nothing found: "I do not know" ([antiseches.md](references/antiseches.md)).
 - **The full approach**, for any project: [dmaic.md](references/dmaic.md).
 
 ## Time goes into tests or startup
@@ -57,7 +58,7 @@ Measure first: `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" TRANS
 ## Improving at every version
 One `REX.md` file per project: read before a version, completed with five lines after. **A single improvement per version**, the one for the largest measured item, measured again at the next, then kept or removed. Whoever is judged does not choose the judge. Detail: [rex.md](references/rex.md).
 
-## The eleven scripts
+## The twelve scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the options, [outils.md](references/outils.md) the exit codes and limits. The command comes after `--`.
 
 | Question | Script |
@@ -68,6 +69,7 @@ Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the op
 | How much of old outputs is reread? | `vieilles-sorties.py` |
 | What does a task that stayed good cost, and how much scrap? | `cout-par-tache.py` |
 | What was written, then overwritten? | `ce-qui-reste.py` |
+| Does this evidence exist in the card? | `antiseche.py` |
 | Has this test already passed? | `deja-bon.py` |
 | How do we share the machine? | `file-places.py` |
 | How do we run several tests? | `plusieurs.py` |

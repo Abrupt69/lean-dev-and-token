@@ -2,7 +2,7 @@
 
 À lire pour une option, un code rendu ou une limite. Les chemins partent du dossier `scripts/`.
 
-## Les neuf scripts
+## Les scripts
 Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne toutes les options. La commande vient après `--`.
 
 | Script | Usage | À savoir |
@@ -17,6 +17,7 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | `ce-qui-reste.py` | `[DOSSIER_GIT] [--jours 30] [--ext .py,.ts] [--sans MOTIF] [--json]` | Lecture seule. Lignes écrites, encore là ou écrasées depuis. Ne voit pas ce qui est refait avant d'être enregistré. |
 | `vieilles-sorties.py` | `DOSSIERS... [--jours 7] [--gros 8000] [--json]` | Lecture seule. Estimation : 1 jeton = 3,5 caractères, images non comptées. Code 2 : rien à compter. |
 | `memoire-perdue.py` | `DOSSIERS... [--json]` | Lecture seule. Compte le contexte réécrit au lieu d'être relu. Tarif public du modèle, écrit en dur : à revoir si la grille change. Code 2 : rien à compter. |
+| `antiseche.py` | `cherche "QUESTION" [-n N]`, `verifie REPONSE.md`, `etat`, `nouvelle NOM --source S`, et `[--fiches DOSSIER]... [--en]` | Compare le texte cité à la fiche, pas à la source d'origine. Code 1 : rien trouvé, preuve fausse ou fiche à refaire. Code 2 : aucune fiche. Code 3 : aucune preuve citée. Une ligne avec « supposé » ou « calculé » n'est pas jugée sur ses chiffres. |
 | `verifie.py` | sans option, ou un nom d'outil | Contrôle les dix autres. À lancer sur une nouvelle machine ou après avoir touché un script. |
 
 

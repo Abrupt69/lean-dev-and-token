@@ -1,6 +1,6 @@
 ---
 name: lean-token
-description: La méthode lean appliquée au travail avec une IA, sur tout projet (logiciel, site, données, documents, recherche). Moins de tokens et de temps, sans rien contrôler de moins. À charger quand l'IA dépense trop, relit ou refait, quand une version n'en finit pas, quand des agents attendent ou se gênent, avant de lancer plusieurs agents ou une longue série d'essais, quand il faut prouver un gain, ou quand on entend « c'est trop long », « ça bouffe des tokens », « rebut », « gaspillage », « lean », « DMAIC », « TRS », « rendement ». Onze scripts de mesure et d'essais. Pas pour chercher la cause d'une panne.
+description: La méthode lean appliquée au travail avec une IA, sur tout projet (logiciel, site, données, documents, recherche). Moins de tokens et de temps, sans rien contrôler de moins. À charger quand l'IA dépense trop, relit ou refait, quand une version n'en finit pas, quand des agents attendent ou se gênent, avant de lancer plusieurs agents ou une longue série d'essais, quand il faut prouver un gain, ou quand on entend « c'est trop long », « ça bouffe des tokens », « rebut », « gaspillage », « lean », « DMAIC », « TRS », « rendement ». Douze scripts de mesure et d'essais. Pas pour chercher la cause d'une panne.
 ---
 
 # Lean Token : moins de tokens, moins de temps, sans rien contrôler de moins
@@ -31,6 +31,7 @@ Vaut pour tout projet mené avec une IA, même sans code.
 - **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
 - **Piège** : trop comprimer ce que l'IA lit. Dans une étude (arXiv 2607.12161), 38 % de tokens d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **Une erreur qui revient** : 5 pourquoi, une preuve à chaque réponse, puis un programme qui la bloque. Rendement en baisse : surcharge (Muri), irrégularité (Mura), puis gaspillage (Muda). Avec le budget par tâche (takt), le 5S et le SMED : [methodes.md](references/methodes.md).
+- **Un fait à affirmer** (option, version, prix, limite) : pas de mémoire. Sortir l'antisèche, citer le passage exact, faire contrôler la preuve par `antiseche.py`. Rien trouvé : « je ne sais pas » ([antiseches.md](references/antiseches.md)).
 - **Démarche complète**, pour tout projet : [dmaic.md](references/dmaic.md).
 
 ## Le temps part dans les essais ou le démarrage
@@ -57,7 +58,7 @@ Mesurer d'abord : `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" DO
 ## S'améliorer à chaque version
 Un fichier `REX.md` par projet : lu avant une version, complété de cinq lignes après. **Une seule amélioration par version**, celle du plus gros poste mesuré, remesurée à la suivante, puis gardée ou retirée. Celui qui est jugé ne choisit pas le juge. Détail : [rex.md](references/rex.md).
 
-## Les onze scripts
+## Les douze scripts
 Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne les options, [outils.md](references/outils.md) les codes rendus et les limites. La commande vient après `--`.
 
 | Question | Script |
@@ -68,6 +69,7 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | Que relit-on des vieilles sorties ? | `vieilles-sorties.py` |
 | Combien coûte une tâche restée bonne, et quel rebut ? | `cout-par-tache.py` |
 | Qu'est-ce qui a été écrit puis écrasé ? | `ce-qui-reste.py` |
+| Cette preuve existe-t-elle dans la fiche ? | `antiseche.py` |
 | Cet essai est-il déjà bon ? | `deja-bon.py` |
 | Comment partager la machine ? | `file-places.py` |
 | Comment lancer plusieurs essais ? | `plusieurs.py` |

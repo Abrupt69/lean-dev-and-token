@@ -2,7 +2,7 @@
 
 Read it for an option, an exit code or a limit. Paths start from the `scripts/` folder.
 
-## The nine scripts
+## The scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives all the options. The command comes after `--`.
 
 Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom` or `NOM` name, `CHEMIN` path, `MOTIF` pattern, `ERREUR` error text, `MO` megabytes, `S` seconds, `D` folder, `F` or `LISTE.txt` file, `C` file or folder produced, `CMD` command, `N` a number, `M` minutes.
@@ -19,6 +19,7 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 | `ce-qui-reste.py` | `[GIT_FOLDER] [--jours 30] [--ext .py,.ts] [--sans PATTERN] [--json]` | Read-only. Lines written, still there or overwritten since. Does not see what is redone before a commit. |
 | `vieilles-sorties.py` | `FOLDERS... [--jours 7] [--gros 8000] [--json]` | Read only. Estimate: 1 token = 3.5 characters, images not counted. Code 2: nothing to count. |
 | `memoire-perdue.py` | `FOLDERS... [--json]` | Read only. Counts the context written again instead of reread. The model's public price, hard-coded: check again if the list changes. Code 2: nothing to count. |
+| `antiseche.py` | `cherche "QUESTION" [-n N]`, `verifie ANSWER.md`, `etat`, `nouvelle NAME --source S`, and `[--fiches FOLDER]... [--en]` | Compares the quoted text with the card, not with the original source. Code 1: nothing found, false evidence or card to redo. Code 2: no card. Code 3: no evidence quoted. A line saying "assumed" or "computed" is not judged on its figures. |
 | `verifie.py` | no option, or the name of a tool | Checks the other ten. Run it on a new machine or after touching a script. |
 
 
