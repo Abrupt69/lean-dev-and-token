@@ -11,7 +11,7 @@ SCRIPTS = os.environ.get("SCRIPTS_A_ESSAYER") or os.path.join(ICI, "..", "script
 sys.path.insert(0, SCRIPTS)
 sys.dont_write_bytecode = True
 import carte_capabilite as cc, pareto_trs as pt, rr as r_r
-from lecture import Refus, lire, nombre, nombres
+from lecture import Refus, lire, nombre
 
 EX = os.path.join(ICI, "exemples")
 bons = rates = 0
@@ -241,6 +241,10 @@ def essais():
     cde("pareto_trs.py", "sep=;\n" + trois.replace("20", ""), 2, "ligne 4, nombre", *n_)          # le bon numéro de ligne
     cde("pareto_trs.py", trois.replace(";", "\t").encode("utf-16"), 0, "2 cause(s) sur 3", *n_)   # « Texte Unicode » d'Excel
     cde("pareto_trs.py", "cause,nombre,\nchoc,1,5\nrayure,2,5\n", 2, "n'a pas de nom", *n_)        # lu « 1 » et « 2 » avant
+    for x, v in (("98 101", 98101.0), ("12 34", None), ("9,98 10,01", None), ("1_000", None), ("1 234 567,5", 1234567.5), ("1\u202f234", 1234.0), ("-3,2", -3.2), ("1e-3", .001), ("nan", None), ("", None)):
+        verifie(f"nombre lu {x!r}", nombre(x), v)
+    cde("pareto_trs.py", "cause;nombre\n\"" + "x" * 140000 + "\";3\n", 2, "REFUSÉ", *n_)
+    verifie("rr, répétitions identiques", "identiques" in (refuse_de("rr identique", r_r.rr, [(p, o, p * .1 + .1 * (o == "B")) for p in range(1, 6) for o in "AB" for _ in range(3)]) or ""), True)
     for q, net in (((70, 20, 10), True), ((50, 30, 20), True), ((36, 33, 31), False), ((50, 20, 15, 10, 5), True), ((22, 21, 20, 19, 18), False)):
         verifie(f"pareto net {q}", pt.net(pt.pareto([(str(i), x) for i, x in enumerate(q)])[0]), net)
     cde("pareto_trs.py", "cause;nombre\na;36\nb;33\nc;31\n", 0, "Pas de Pareto net", *n_)

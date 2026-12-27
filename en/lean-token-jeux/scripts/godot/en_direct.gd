@@ -1,9 +1,9 @@
 extends Node
 ## Le jeu change pendant qu'on y joue (idée du joueur). Éteint sauf avec l'option --en-direct=<dossier>.
-##   Le portable reçoit du PC IA <dossier>/neuf/<fichiers>, puis <dossier>/envoi.json : {num, nom, fichiers, regles}.
+##   La machine du joueur reçoit de la machine source <dossier>/neuf/<fichiers>, puis <dossier>/envoi.json : {num, nom, fichiers, regles}.
 ##   Ici : sauvegarde, copie des anciens fichiers, pose des neufs, rechargement. Un seul script refusé et tout revient.
 ##   regles : [["res://script.gd", "variable static", valeur], ["/root/chemin", "propriété", valeur]]
-##   Une petite boîte en haut à gauche dit ce qui se passe, comme le journal d'un serveur ; journal.txt y ajoute les mots des Claude
+##   Une petite boîte en haut à gauche dit ce qui se passe, comme le journal d'un serveur ; journal.txt y ajoute les mots de l'IA
 ##   (« en cours : … »). F12 : le jeu se met en pause et on écrit au Claude ; Entrée envoie, Échap referme. La demande part dans
 ##   demandes.jsonl avec une photo de la vue (vues/<n>.jpg), l'endroit et ce qu'on vise. Maj+F12 revient au changement d'avant. <dossier>/etat.json dit chaque seconde où l'on est et la fluidité.
 ## Un script peut avoir « func a_chaud() » : elle est appelée sur ses objets après le rechargement, pour refaire ce qui doit l'être.

@@ -17,7 +17,7 @@ def prix(m):
 vus=set(); cout=collections.Counter(); sur=collections.Counter(); nb=collections.Counter(); ttl=collections.Counter(); tot=collections.Counter(); cl=['< 1 min','1 à 5 min','5 à 60 min','> 60 min']
 for f in sorted({f for s in SRC for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True)},key=os.path.getmtime):
     A='agents' if 'agent' in os.path.basename(f) or 'subagents' in f else 'principales'; R={}
-    for l in open(f,errors='ignore'):
+    for l in open(f,encoding='utf-8',errors='ignore'):
         if '"usage"' not in l: continue
         try: d=json.loads(l); m=d['message']; u=m['usage']; i=m['id']; t=datetime.fromisoformat(d['timestamp'].replace('Z','+00:00')).timestamp()
         except Exception: continue

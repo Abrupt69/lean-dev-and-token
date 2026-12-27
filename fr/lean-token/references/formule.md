@@ -52,6 +52,8 @@ Une semaine, deux machines, sessions d'au moins 10 réponses. B, a, n et S sont 
 
 L'écart des agents a montré ce qui manquait : le point 3. Sur la même semaine, `memoire-perdue.py` trouve **36 et 44 % du coût des agents** repayés après une attente, contre 2 à 3 % pour les sessions principales. En tout, **environ 28 % de la dépense**. Sur 2 114 réponses d'agents sans cache, 2 025 suivent une attente de 5 à 60 minutes.
 
+C'était une semaine chargée en agents. Sur tout l'historique d'une des deux machines, du 14 septembre au 27 décembre 2026, plusieurs projets confondus, la part repayée est de **19 %**.
+
 *Corrigé le 27 décembre : les premiers chiffres (22 % repayés, 31 réponses) supposaient une relecture à 0,1 pour tous les modèles et un seul prix de mise en cache.*
 
 ## Faire

@@ -61,7 +61,7 @@ def rr(mesures, alpha=0.05):
     si = n * sum((mc[p, o] - mp[p] - mo[o] + moy) ** 2 for p in pieces for o in ops)
     se = sum((x - mc[k]) ** 2 for k, v in cases.items() for x in v)
     dp, do, di, de = a - 1, b - 1, (a - 1) * (b - 1), a * b * (n - 1)
-    if se + si == 0:
+    if se + si <= 1e-28 * N * max(abs(v) for _, _, v in mesures) ** 2:      # nul, aux arrondis de l'ordinateur près
         raise Refus("toutes les répétitions sont identiques : instrument trop peu fin, ou valeurs recopiées")
     f = (si / di) / (se / de) if se else math.inf
     p_inter = p_fisher(f, di, de) if se else 0.0

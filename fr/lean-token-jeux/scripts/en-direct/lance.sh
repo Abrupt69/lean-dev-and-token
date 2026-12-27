@@ -1,6 +1,6 @@
 #!/bin/bash
 # le jeu, bêta en direct : prend les nouveautés sur la machine source, ouvre le jeu, et le garde relié pendant qu'on joue.
-# La machine source éteint ou absent : le jeu s'ouvre quand même, avec les derniers fichiers reçus.
+# La machine source éteinte ou absente : le jeu s'ouvre quand même, avec les derniers fichiers reçus.
 F="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; D="$F/direct"; R=source:/srv/en-direct
 exec 9>"$D/verrou"; flock -n 9 || exit 0      # déjà ouvert
 dit() { command -v notify-send >/dev/null && notify-send -a "le jeu" -i "$F/jeu/images/icone.png" "le jeu" "$1"; echo "$(date +%T) $1"; }

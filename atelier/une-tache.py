@@ -13,11 +13,11 @@ if r.returncode: sys.exit('REFUSÉ : pas dans un dépôt git')
 JEU,G,CROCHETS=r.stdout.split('\n')[:3]; CROCHETS=os.path.abspath(CROCHETS); F=os.path.join(G,'une-tache.json'); H=F[:-5]+'.histoire.jsonl'
 def non(m): print('REFUSÉ :',m); sys.exit(1)
 def lit():
-    try: return json.load(open(F))
+    try: return json.load(open(F,encoding='utf-8'))
     except FileNotFoundError: return []
 def ecrit(p,fait=None):
-    json.dump(p,open(F+'.n','w'),ensure_ascii=False,indent=1); os.replace(F+'.n',F)
-    if fait: open(H,'a').write(json.dumps(fait,ensure_ascii=False)+'\n')
+    json.dump(p,open(F+'.n','w',encoding='utf-8'),ensure_ascii=False,indent=1); os.replace(F+'.n',F)
+    if fait: open(H,'a',encoding='utf-8').write(json.dumps(fait,ensure_ascii=False)+'\n')
 def tete(): return subprocess.run(['git','-C',JEU,'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
 def propre():
     s=subprocess.run(['git','-C',JEU,'status','--porcelain','-uno'],capture_output=True,text=True)
@@ -29,8 +29,8 @@ f=s.add_parser('finit'); f.add_argument('--essai',required=True); f.add_argument
 b=s.add_parser('abandonne'); b.add_argument('raison'); o=a.parse_args()
 if o.c=='installe':
     c=os.path.join(CROCHETS,'pre-commit')
-    if os.path.exists(c) and 'une-tache' not in open(c).read(): non(f'un crochet existe déjà ({c}). Ajoutes-y : python3 "{os.path.abspath(__file__)}" crochet')
-    os.makedirs(CROCHETS,exist_ok=True); open(c,'w').write(f'#!/bin/sh\n# une-tache\nexec python3 "{os.path.abspath(__file__)}" crochet\n'); os.chmod(c,0o755); print('INSTALLÉ :',c); sys.exit()
+    if os.path.exists(c) and 'une-tache' not in open(c,encoding='utf-8',errors='replace').read(): non(f'un crochet existe déjà ({c}). Ajoutes-y : python3 "{os.path.abspath(__file__)}" crochet')
+    os.makedirs(CROCHETS,exist_ok=True); open(c,'w',encoding='utf-8').write(f'#!/bin/sh\n# une-tache\nexec python3 "{os.path.abspath(__file__)}" crochet\n'); os.chmod(c,0o755); print('INSTALLÉ :',c); sys.exit()
 if o.c=='crochet':
     if not lit(): non('aucune tâche ouverte. une-tache.py commence "nom" --qui TOI')
     sys.exit()
@@ -41,7 +41,7 @@ elif o.c=='commence':
     if p and not o.urgence: non(f"« {p[-1]['nom']} » n'est pas finie ({p[-1]['qui']}, depuis {p[-1]['debut']}). Finis-la d'abord.")
     if len(p)>1: non('une urgence est déjà ouverte.')
     if o.urgence and not p: non("rien n'est en cours, une tâche normale suffit.")
-    faites=[json.loads(l)['nom'] for l in open(H)] if os.path.exists(H) else []
+    faites=[json.loads(l)['nom'] for l in open(H,encoding='utf-8')] if os.path.exists(H) else []
     if o.nom in faites: non('ce nom a déjà servi, prends-en un autre.')
     if o.reprise_de and o.reprise_de not in faites: non(f"« {o.reprise_de} » n'est pas dans les tâches finies.")
     propre(); p.append({'nom':o.nom,'qui':o.qui,'debut':h,'urgence':o.urgence,'avant':tete(),**({'reprise_de':o.reprise_de} if o.reprise_de else {})}); ecrit(p); print('COMMENCÉE :',o.nom)

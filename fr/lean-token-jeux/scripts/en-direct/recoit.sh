@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sur le portable : à côté du jeu ouvert avec --en-direct=<dossier>. Va chercher chaque envoi, renvoie l'état.
+# Sur la machine du joueur : à côté du jeu ouvert avec --en-direct=<dossier>. Va chercher chaque envoi, renvoie l'état.
 D=$1; R=${2:-source:/srv/en-direct}; H=${R%%:*}; C=${R#*:}; mkdir -p "$D/neuf"
 O="-o ControlMaster=auto -o ControlPath=${XDG_RUNTIME_DIR:-/tmp}/en-direct -o ControlPersist=60 -o ServerAliveInterval=15"
 ( while sleep 1; do for f in reponse.json etat.json; do [ "$D/$f" -nt "$D/.$f" ] && touch "$D/.$f" && scp -q $O "$D/$f" "$H:$C/$f"; done

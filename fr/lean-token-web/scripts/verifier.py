@@ -4,7 +4,7 @@ Il n'a besoin ni de .NET, ni de Node, ni de PHP, ni d'une base. √Ä relancer apr√
 import json, os, re, shutil, subprocess, sys, types
 
 ICI = os.path.dirname(os.path.realpath(__file__)); HAUT = ICI; sys.path.insert(0, HAUT); sys.dont_write_bytecode = True
-import bases, liens
+import liens
 bons = rates = 0
 
 

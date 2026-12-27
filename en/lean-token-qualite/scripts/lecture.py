@@ -22,8 +22,11 @@ def lire(chemin):
     tete = texte.split("\n", 1)[0]
     sep = dit[1] if dit else max(";\t,", key=tete.count)
     lect = csv.reader(io.StringIO(texte, newline=""), delimiter=sep)
-    colonnes = [c.strip() for c in next(lect, [])]
-    rangs = [(lect.line_num + saut, r) for r in lect if any(c.strip() for c in r)]
+    try:
+        colonnes = [c.strip() for c in next(lect, [])]
+        rangs = [(lect.line_num + saut, r) for r in lect if any(c.strip() for c in r)]
+    except csv.Error as e:
+        raise Refus(f"ligne {lect.line_num + saut} : ce n'est pas un CSV lisible ({e})")
     while colonnes and not colonnes[-1] and all(len(r) != len(colonnes) or not r[-1].strip() for _, r in rangs):      # colonnes vides à droite
         rangs = [(no, r[:-1] if len(r) == len(colonnes) else r) for no, r in rangs]
         colonnes.pop()
@@ -54,11 +57,11 @@ def exige(colonnes, *noms):
 
 def nombre(texte):
     """« 1 234,5 » et « 1234.5 » sont lus ; tout le reste rend None."""
-    t = texte.replace("\u00a0", "").replace("\u202f", "").replace(" ", "")
-    if t.count(",") == 1 and "." not in t:
-        t = t.replace(",", ".")
+    t = texte.replace("\u00a0", " ").replace("\u202f", " ").strip()
+    if not re.fullmatch(r"[+-]?(\d{1,3}( \d{3})+|\d+)?([.,]\d*)?([eE][+-]?\d+)?", t, re.A):      # « 12 34 » : deux mesures dans une case ?
+        return None
     try:
-        v = float(t)
+        v = float(t.replace(" ", "").replace(",", "."))
     except ValueError:
         return None
     return v if math.isfinite(v) else None

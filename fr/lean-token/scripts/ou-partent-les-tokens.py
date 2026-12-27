@@ -28,7 +28,7 @@ def main():
         for f in ([s] if os.path.isfile(s) else glob.glob(os.path.join(s, "**", "*.jsonl"), recursive=True)):
             if not os.path.exists(f) or os.path.getmtime(f) < lim: continue
             agent = os.path.basename(f).startswith("agent-"); ne = None
-            for l in open(f, errors="ignore"):
+            for l in open(f, encoding="utf-8", errors="ignore"):
                 if ne is not None and '"usage"' not in l: continue
                 try: d = json.loads(l); t = quand(d)
                 except (ValueError, KeyError, TypeError, AttributeError): continue

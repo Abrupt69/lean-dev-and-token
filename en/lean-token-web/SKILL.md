@@ -29,7 +29,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/devrapide" -p PROJECT_FOLDER essais
 ## What is proven, what is not
 - **C#/.NET, PostgreSQL, Angular**: on a made-up project, 34 faults put in on purpose, all seen by `essais` as well as by the full series. The last series of faults was cut before the end.
 - **PHP, MySQL**: the right subject is chosen for 30 faults out of 30, but **no PHP test has run**.
-- **The time saved is not proven**: too much spread between runs.
+- **On a real C#/Angular application (702 test files), no gain**: 11 past changes replayed on 27 December 2026, 11 times "run everything", after about 20 s of computing. No fault hidden, but nothing saved: the tool sees too many links, mostly to database migrations.
+- **So the time saved is not proven.** On the made-up project too, there was too much spread between runs. Start with `essais --liste`: if it always answers "TOUT" (everything), do not use it.
 - Linux, Python 3.9 or later. The project's tools (.NET, Node, PHP, database) must already be there: if one is missing, ask, install nothing.
 
 ## Pitfalls

@@ -8,7 +8,7 @@ Durée : la moyenne, pour prévoir la fin et faire partir les plus longs d'abord
 Jamais mesuré, ou --jeu (quelqu'un joue) : un seul. « PAS LA PLACE » : attendre (code 1).
 Ne voit ni la carte graphique, ni la chaleur, ni un programme détaché par la commande. Baisse le risque de blocage, ne le supprime pas.
 Codes : 0 on peut partir, 1 pas la place, 2 mauvais usage ou système sans /proc ; pour « mesure », celui de la commande."""
-import json, os, subprocess, sys, time
+import json, os, signal, subprocess, sys, time
 F = os.environ.get("POIDS") or os.path.expanduser("~/.local/share/lean-token/poids.json")
 def lit():
     try: return json.load(open(F))
@@ -25,8 +25,17 @@ def arbre(session):
         except (OSError, StopIteration, IndexError): pass
     return t / 1024
 def mesure(nom, cmd):
-    d = time.monotonic(); p = subprocess.Popen(cmd, start_new_session=True); haut = 0
-    while p.poll() is None: haut = max(haut, arbre(p.pid)); time.sleep(.1)
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    d = time.monotonic(); haut = 0
+    try: p = subprocess.Popen(cmd, start_new_session=True)
+    except OSError as e: print(f"{nom} : commande impossible à lancer, {e}", file=sys.stderr); return 127 if isinstance(e, FileNotFoundError) else 126
+    try:
+        while p.poll() is None: haut = max(haut, arbre(p.pid)); time.sleep(.1)
+    except KeyboardInterrupt:           # arrêté : la commande et ses enfants aussi
+        for s in (signal.SIGTERM, signal.SIGKILL):
+            try: os.killpg(p.pid, s); p.wait(5)
+            except (ProcessLookupError, subprocess.TimeoutExpired): pass
+        return 130
     s = time.monotonic() - d
     if p.returncode == 0 and haut:      # un essai raté s'arrête souvent trop tôt : son poids ne compte pas
         import fcntl
@@ -34,7 +43,7 @@ def mesure(nom, cmd):
         with open(F + ".verrou", "w") as v:
             fcntl.flock(v, fcntl.LOCK_EX); t = lit(); t[nom] = (t.get(nom, []) + [[round(haut), round(s, 1)]])[-10:]
             json.dump(t, open(F + ".neuf", "w")); os.replace(F + ".neuf", F)
-    print(f"{nom} : {haut:.0f} Mo au plus haut, {s:.1f} s, code {p.returncode}", file=sys.stderr); return p.returncode
+    print(f"{nom} : {haut:.0f} Mo au plus haut, {s:.1f} s, code {p.returncode}", file=sys.stderr); return p.returncode if p.returncode >= 0 else 128 - p.returncode
 def combien(nom, reserve, jeu, mo=None, coeurs=None):
     h = lit().get(nom); mo = libre() if mo is None else mo; c = max(1, (coeurs or os.cpu_count() or 2) // 2)
     if not h: return 1, "jamais mesuré : un seul, pour apprendre"

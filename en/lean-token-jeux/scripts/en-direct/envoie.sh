@@ -1,9 +1,10 @@
 #!/bin/bash
-# Sur le machine source : envoie un changement au jeu ouvert chez le joueur.
+# Sur la machine source : envoie un changement au jeu ouvert chez le joueur.
 #   envoie.sh <dossier du jeu> "ce qui change" fichier [fichier…]       chemins depuis le dossier du jeu
 #   REGLES='[["res://scripts/x.gd","vitesse",2.0]]' envoie.sh <jeu> "ce qui change"
 # Chaque script est lu par Godot avant de partir. Puis on attend la réponse du jeu (30 s au plus).
 J=$1; NOM=$2; shift 2; D=${EN_DIRECT:-/srv/en-direct}; G=${GODOT:-godot}
+for f in "$@"; do case $f in *.gd) command -v "$G" >/dev/null || { echo "Godot introuvable ($G) : rien n'est envoyé. Régler GODOT=/chemin/de/godot"; exit 1; };; esac; done
 mkdir -p "$D/neuf"; exec 9>"$D/verrou"; flock 9
 for f in "$@"; do
   [ -f "$J/$f" ] || { echo "absent : $f"; exit 1; }
@@ -16,6 +17,7 @@ import json,sys,os
 d,n,nom,r,*f=sys.argv[1:]
 open(d+'/envoi.tmp','w').write(json.dumps({"num":int(n),"nom":nom,"fichiers":f,"regles":json.loads(r)},ensure_ascii=False)); os.replace(d+'/envoi.tmp',d+'/envoi.json')
 P
+[ -s "$D/envoi.json" ] && grep -q "\"num\": $N," "$D/envoi.json" || { echo "envoi raté : REGLES mal écrit ?"; exit 1; }
 echo $N > "$D/num"
 for i in $(seq 60); do grep -q "\"num\":$N[,}.]" "$D/reponse.json" 2>/dev/null && { cat "$D/reponse.json"; echo; exit; }; sleep 0.5; done
 echo "envoyé, pas de réponse : le jeu n'est pas ouvert en direct"

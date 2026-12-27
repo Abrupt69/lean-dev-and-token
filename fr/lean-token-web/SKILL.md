@@ -29,7 +29,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/devrapide" -p DOSSIER_DU_PROJET essais
 ## Ce qui est prouvé, ce qui ne l'est pas
 - **C#/.NET, PostgreSQL, Angular** : sur un projet fictif, 34 fautes remises exprès, toutes vues par `essais` comme par la série complète. La dernière série de fautes a été coupée avant la fin.
 - **PHP, MySQL** : le bon sujet est choisi pour 30 fautes sur 30, mais **aucun essai PHP n'a tourné**.
-- **Le gain de temps n'est pas prouvé** : trop d'écart entre les passages.
+- **Sur une vraie application C#/Angular (702 fichiers d'essais), aucun gain** : 11 changements passés rejoués le 27/12/2026, 11 fois « tout relancer », après environ 20 s de calcul. Aucune faute cachée, mais rien d'épargné : l'outil voit trop de liens, surtout vers les migrations de la base.
+- **Le gain de temps n'est donc pas prouvé.** Sur le projet fictif aussi, trop d'écart entre les passages. Commencer par `essais --liste` : s'il répond toujours « TOUT », ne pas s'en servir.
 - Linux, Python 3.9 ou plus. Les outils du projet (.NET, Node, PHP, base) doivent déjà être là : s'il en manque un, demander, ne rien installer.
 
 ## Pièges

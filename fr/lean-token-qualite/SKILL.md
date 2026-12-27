@@ -17,7 +17,7 @@ description: Supplément de lean-token pour la qualité et l'amélioration conti
 | Le processus est-il stable ? | `python3 carte_capabilite.py mesures.csv --valeur diametre --groupe prelevement` |
 | Tient-il la tolérance ? | la même, avec `--mini 9.9 --maxi 10.1` |
 
-Le CSV vient d'Excel tel quel (point-virgule et virgule décimale acceptés), noms de colonnes en première ligne. `--help` donne les colonnes attendues.
+Le CSV vient d'Excel tel quel (point-virgule, virgule ou tabulation ; virgule ou point décimal), noms de colonnes en première ligne. Le TRS demande ces colonnes : `requis_min`, `arrets_min`, `cycle_ideal_s`, `pieces`, `rebuts`. Le R&R : `piece`, `operateur`, `mesure`.
 
 **Dans l'ordre** : la mesure (R&R), puis la stabilité (carte), puis la capabilité (Cp/Cpk). Un Cpk sur une mesure douteuse ou un processus instable ne veut rien dire.
 

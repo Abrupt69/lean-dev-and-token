@@ -17,10 +17,10 @@ def ne(f,A,lim):
     """Un fichier agent-*.jsonl = un agent : sa naissance et son nom."""
     nom=''
     try:
-        d=json.load(open(f[:-6]+'.meta.json')); nom=d.get('description') or d.get('label') or ''
+        d=json.load(open(f[:-6]+'.meta.json',encoding='utf-8')); nom=d.get('description') or d.get('label') or ''
     except Exception: pass
     try:
-        with open(f,errors='ignore') as h: d=json.loads(h.readline())
+        with open(f,encoding='utf-8',errors='ignore') as h: d=json.loads(h.readline())
         t=calendar.timegm(time.strptime(d['timestamp'][:19],'%Y-%m-%dT%H:%M:%S'))
         if not nom:
             c=(d.get('message') or {}).get('content') or ''
@@ -33,7 +33,7 @@ def charge(j=7):
     for f in glob.glob(os.path.expanduser('~/.claude/projects/**/*.jsonl'),recursive=True):
         if os.path.getmtime(f)<lim: continue
         if os.path.basename(f).startswith('agent-'): ne(f,A,lim)
-        for l in open(f,errors='ignore'):
+        for l in open(f,encoding='utf-8',errors='ignore'):
             if '"usage"' not in l: continue
             try: d=json.loads(l); t=calendar.timegm(time.strptime(d['timestamp'][:19],'%Y-%m-%dT%H:%M:%S'))
             except Exception: continue

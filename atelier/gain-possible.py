@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gain-possible.py DOSSIERS... [--jours 7] [--json] : ce qu'on aurait pu économiser, calculé sur le passé. Lecture seule.
 Coût en millions d'unités pondérées (tarif public : lu sans cache 1, mis en cache 1,25 ou 2, relu 0,025 à 0,1 selon le modèle, écrit 5).
-A. contexte plafonné : si aucune session n'avait dépassé P jetons ; chaque redémarrage recharge REPRISE jetons (compté en moins).
+A. contexte plafonné : si aucune session n'avait dépassé P jetons ; chaque redémarrage recharge REPRISE jetons (variable d'environnement, 30 000 par défaut ; compté en moins).
 B. même fichier relu par la même session sans avoir été modifié entre-temps (mêmes lignes demandées).
 C. même fichier lu par plusieurs agents ou sessions : toutes les lectures sauf la première. Plafond haut : souvent nécessaire.
 B et C : le texte entre une fois en cache, puis est relu à chaque réponse suivante. 1 jeton = 3,5 caractères (supposé).
@@ -23,7 +23,7 @@ fs=sorted({f for s in a for f in glob.glob(os.path.join(s,'**','*.jsonl'),recurs
 for f in fs:
     rep={}; ordre=[]; ev=[]            # réponses dans l'ordre ; lectures (position, clé, taille)
     att={}; modif={}
-    for l in open(f,errors='ignore'):
+    for l in open(f,encoding='utf-8',errors='ignore'):
         try: d=json.loads(l); t=datetime.fromisoformat(d['timestamp'].replace('Z','+00:00')).timestamp()
         except Exception: continue
         if t<lim: continue

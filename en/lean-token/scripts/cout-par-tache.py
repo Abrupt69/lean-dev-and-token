@@ -29,7 +29,7 @@ def reponses(sources, depuis):
     for s in sources:
         for f in ([s] if os.path.isfile(s) else glob.glob(os.path.join(s, "**", "*.jsonl"), recursive=True)):
             if os.path.getmtime(f) < depuis: continue
-            for l in open(f, errors="ignore"):
+            for l in open(f, encoding="utf-8", errors="ignore"):
                 if '"usage"' not in l: continue
                 try:
                     d = json.loads(l); m = d["message"]
@@ -49,7 +49,7 @@ def main():
     for s in o.sources:
         if not os.path.exists(s): stop(f"{s} n'existe pas")
     try:
-        for l in open(o.taches):
+        for l in open(o.taches, encoding="utf-8"):
             if not l.strip(): continue
             d = json.loads(l); d["d"] = datetime.fromisoformat(d["debut"]).timestamp()
             d["f"] = (datetime.fromisoformat(d["fin"]) + timedelta(minutes=1)).timestamp(); d["c"] = d["e"] = 0.; T.append(d)

@@ -394,6 +394,8 @@ def essaie_poids():
     s = dit("a", "--reserve", "0", "--jeu")[1]; ok("poids : quelqu'un joue, un seul au plus", int(s.split()[0]) <= 1, s)
     ok("poids : un essai raté rend son code et n'est pas retenu", pese("b", 20, 3) == 3 and "b" not in json.loads(lu(m)))
     q = [fond("poids", "mesure", "d", "--", "sleep", "0.5", **k) for _ in range(6)]; [fin(x) for x in q]; ok("poids : six mesures en même temps, aucune perdue", len(json.loads(lu(m))["d"]) == 6)
+    ok("poids : commande introuvable, code 127", o("poids", "mesure", "e", "--", "commande-absente", **k)[0] == 127)
+    p = fond("poids", "mesure", "f", "--", *dort(48).split(), **k); attend(lambda: vit(48)); os.kill(p.pid, signal.SIGTERM); v = attend(lambda: p.poll() is not None and not vit(48)); arrete(48); c, s = fin(p); ok("poids : arrêté, la commande aussi", v and c == 130 and "f" not in json.loads(lu(m)), (c, s))
     ok("poids : mauvais usage, code 2", o("poids", "rien", **k)[0] == 2)
 
 

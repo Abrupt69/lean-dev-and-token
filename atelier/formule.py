@@ -13,7 +13,7 @@ def prix(m):
 P=[]; vus=set()
 for f in sorted({f for s in sys.argv[1:] for f in glob.glob(os.path.join(s,'**','*.jsonl'),recursive=True)},key=os.path.getmtime):
     seg=[]; rep={}; ordre=[]
-    for l in open(f,errors='ignore'):
+    for l in open(f,encoding='utf-8',errors='ignore'):
         if '"usage"' not in l: continue
         try: m=json.loads(l)['message']; u=m['usage']; i=m['id']; g=[u.get(k) or 0 for k in('input_tokens','cache_creation_input_tokens','cache_read_input_tokens','output_tokens')]; p=prix(m); g+=[p[1]/g[1] if g[1] else 0,prix(dict(m,usage={'cache_read_input_tokens':1}))[2]]
         except Exception: continue

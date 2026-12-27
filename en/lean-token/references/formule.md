@@ -52,6 +52,8 @@ One week, two machines, sessions of at least 10 answers. B, a, n and S are read 
 
 The gap for agents showed what was missing: point 3. Over the same week, `memoire-perdue.py` finds **36 and 44% of the cost of agents** paid again after a wait, against 2 to 3% for main sessions. Overall, **about 28% of the spending**. Out of 2,114 agent answers without cache, 2,025 follow a wait of 5 to 60 minutes.
 
+That was a week heavy with agents. Over the whole history of one of the two machines, from 14 September to 27 December 2026, all projects together, the share paid again is **19%**.
+
 *Corrected on 27 December: the first figures (22% paid again, 31 answers) assumed rereading at 0.1 for every model and a single price for writing to cache.*
 
 ## Do

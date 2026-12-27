@@ -9,13 +9,13 @@ The tools check themselves, without Godot and without Claude, in one to two minu
 ```bash
 python3 en/lean-token/scripts/verifie.py
 ```
-On our side, on 27 December 2026: **168 checks passed, 0 failed**. They do not only cover what works. They kill commands midway, fill the disk, and compare two identical commands twenty times to see whether the tool invents a gain. The scripts print in French; `bon` means passed, `raté` means failed. Excerpt:
+On our side, on 27 December 2026: **170 checks passed, 0 failed**. They do not only cover what works. They kill commands midway, fill the disk, and compare two identical commands twenty times to see whether the tool invents a gain. The scripts print in French; `bon` means passed, `raté` means failed. Excerpt:
 ```text
 bon  file : l'attente ne compte pas dans --duree
 bon  plusieurs : erreur cachée par un tube, vue
 bon  avant-apres : plus rapide mais faux, refusé
 bon  avant-apres : 20 fois deux commandes identiques, presque aucun faux gain (1 toléré)
-168 bons, 0 ratés
+170 bons, 0 ratés
 ```
 In order: time spent queuing does not count toward the time limit; an error hidden by a pipe is caught; faster but wrong is refused; twenty comparisons of identical commands give almost no false gain, with one allowed.
 
