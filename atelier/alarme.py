@@ -60,7 +60,7 @@ if __name__=='__main__':
             for k,m in juge(U,A,n-h*3600):
                 if n-h*3600-der.get(k,0)>=21600: der[k]=n-h*3600; c[k.split()[0]]+=1; print(time.strftime('%d/%m %Hh',time.localtime(n-h*3600)),m[:130])
         print(dict(c),'agents',len(A)); sys.exit()
-    e=os.path.expanduser('~/.local/share/dev-opti/alarme.json'); os.makedirs(os.path.dirname(e),exist_ok=True)
+    e=os.path.expanduser('~/.local/share/lean-token/alarme.json'); os.makedirs(os.path.dirname(e),exist_ok=True)
     try: der=json.load(open(e))
     except Exception: der={}
     out=[(k,m) for k,m in juge(U,A,time.time()) if time.time()-der.get(k,0)>=21600]

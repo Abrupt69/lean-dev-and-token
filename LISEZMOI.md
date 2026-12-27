@@ -1,4 +1,6 @@
-# Du brouillard à la méthode
+# Lean Token
+
+**Du brouillard à la méthode : la chasse aux tokens qui ne résolvent rien.**
 
 *[English](README.md)*
 
@@ -113,7 +115,7 @@ Le lean, né dans les usines, fait la chasse au gaspillage. Ses mots collent ét
 
 Un token n'est pas un gaspillage en soi. **Le gaspillage, c'est le token qui ne change ni la décision, ni la qualité, ni ce qu'on garde pour la suite.** Un contrôle qui évite une reprise vaut son prix.
 
-On peut chercher à trois endroits :
+Il ne s'agit pas d'écrire des demandes plus courtes ni de comprimer des textes. On peut chercher à trois endroits :
 - **le moteur :** combien coûte un token ?
 - **l'agent :** ce token est-il utile ?
 - **l'atelier :** cette tâche devait-elle seulement commencer ?
@@ -155,7 +157,7 @@ La troisième ligne contrôle les outils sur votre machine, en une minute enviro
 
 Pour essayer le verrou seul, depuis un dépôt git :
 ```bash
-python3 /chemin/vers/dev-opti/atelier/une-tache.py installe
+python3 /chemin/vers/lean-token/atelier/une-tache.py installe
 ```
 
 Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent d'aucun moteur. Python 3.8 ou plus. Essayé sous Linux seulement.

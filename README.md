@@ -1,4 +1,6 @@
-# From fog to method
+# Lean Token
+
+**From fog to method: hunting the tokens that solve nothing.**
 
 *[Français](LISEZMOI.md)*
 
@@ -113,7 +115,7 @@ Lean manufacturing hunts for waste. Its words fit an AI project surprisingly wel
 
 A token is not waste in itself. **Waste is the token that changes neither the decision, nor the quality, nor what we keep for next time.** A check that avoids rework is worth its price.
 
-There are three places to look:
+This is not about writing shorter prompts or squeezing texts. There are three places to look:
 - **the engine:** what does a token cost?
 - **the agent:** is this token useful?
 - **the workshop:** should this task have started at all?
@@ -155,7 +157,7 @@ The third line checks the tools on your machine, in about a minute. Then, in Cla
 
 To try the lock on its own, from inside a git repository:
 ```bash
-python3 /path/to/dev-opti/atelier/une-tache.py installe
+python3 /path/to/lean-token/atelier/une-tache.py installe
 ```
 
 It works without a game: the method and the general scripts depend on no engine. Python 3.8 or later. Tried on Linux only.
