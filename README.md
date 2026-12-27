@@ -1,6 +1,6 @@
-# Lean Token
+# Lean Dev and Token
 
-**Add the lean method to the token.**\
+**The lean method, for developing faster and spending fewer tokens.**\
 From fog to method: hunting the tokens that solve nothing.
 
 *[Français](LISEZMOI.md)*
@@ -185,6 +185,8 @@ These rows partly overlap: do not add them up. Shortening a session also has a r
 We read the abstracts of the three papers, not the full texts. What we add is a dated case: causes in the organisation, a measured cost, and programs that enforce the rules.
 
 ## Install the skill
+
+The skill is called `lean-token`, with `lean-token-jeux` for games.
 The simplest first: [copy the instructions](INSTRUCTIONS.en.md) into Claude, with nothing to install. For the tools and the full method:
 
 Download this repository, open a terminal in its folder, then:

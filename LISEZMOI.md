@@ -1,6 +1,6 @@
-# Lean Token
+# Lean Dev and Token
 
-**Mettre la méthode lean dans les tokens.**\
+**La méthode lean, pour développer plus vite et dépenser moins de tokens.**\
 Du brouillard à la méthode : la chasse aux tokens qui ne résolvent rien.
 
 *[English](README.md)*
@@ -185,6 +185,8 @@ Ces lignes se recouvrent en partie : on ne les additionne pas. Raccourcir une se
 On a lu les résumés des trois études, pas les textes entiers. Ce qu'on ajoute, c'est un cas daté : des causes dans l'organisation, un coût mesuré, et des programmes qui font respecter les règles.
 
 ## Installer le skill
+
+Le skill s'appelle `lean-token`, avec `lean-token-jeux` pour les jeux.
 Le plus simple d'abord : [copier les instructions](INSTRUCTIONS.md) dans Claude, sans rien installer. Pour les outils et la méthode complète :
 
 Téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :
