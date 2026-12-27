@@ -125,10 +125,25 @@ Un agent très économe gaspille tout s'il refait un travail déjà fait ailleur
 
 > **coût réel = (premier essai + reprises + contrôles) ÷ tâches restées bonnes**
 
+## Sur votre projet : le DMAIC du token
+La démarche ne dépend ni du jeu, ni du langage. C'est le DMAIC du lean six sigma, appliqué aux tokens.
+
+| Étape | Chez nous | Où on en est |
+|---|---|---|
+| **Définir** | Chaque pas coûte plus cher, la version ne finit pas | fait |
+| **Mesurer** | Relu ou écrit, agents, par jour | fait |
+| **Analyser** | Cinq pourquoi : une règle que rien ne faisait respecter | fait |
+| **Améliorer** | Une tâche à la fois, un verrou, une cascade d'essais | en cours |
+| **Contrôler** | Mêmes compteurs, version après version | à venir |
+
+On a passé les mêmes compteurs sur cinq projets de la même personne. **Partout, 81 à 96 % du coût part à charger et relire du contexte.** Le travail écrasé, lui, reste minoritaire : 3 à 22 % des lignes de code, sur les quatre projets où on a pu le compter. Lire est souvent nécessaire : on ne sait pas encore quelle part est inutile.
+
+[Le guide complet](fr/dev-rapide/references/dmaic.md) donne les commandes, les pistes et les quatre questions à se poser avant de lancer une IA.
+
 ## Ce qu'on n'a pas prouvé
 - **Le gain.** À la date de cette page, le 27 décembre 2026, la méthode a quelques heures.
 - **Notre pari :** à qualité égale, limiter les tâches ouvertes économise plus que raccourcir les réponses de l'IA. Si les chiffres disent le contraire, on l'écrira.
-- Un seul projet, une semaine, pas de groupe témoin. L'IA qui a rédigé cette page a aussi participé au travail.
+- La méthode n'a été essayée que sur un projet. Pas de groupe témoin. L'IA qui a rédigé cette page a aussi participé au travail.
 
 | À remplir | Avant | But | Après |
 |---|---|---|---|
@@ -166,6 +181,7 @@ Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent
 ## Pour aller plus loin
 | Page | Ce qu'on y trouve |
 |---|---|
+| [Le DMAIC du token](fr/dev-rapide/references/dmaic.md) | La démarche pas à pas, sur n'importe quel projet |
 | [Les outils](OUTILS.md) | Chaque script, nos avant / après essai par essai, les limites, les sources |
 | [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
 | [Les preuves](PREUVES.md) | Ce qu'on a contrôlé et comment |

@@ -125,10 +125,25 @@ A very thrifty agent still wastes everything if it does work already done elsewh
 
 > **real cost = (first attempt + rework + checks) ÷ tasks that stayed good**
 
+## On your project: DMAIC for tokens
+The approach depends on neither the game nor the language. It is DMAIC, from lean six sigma, applied to tokens.
+
+| Step | For us | Status |
+|---|---|---|
+| **Define** | Every step costs more, the version never ends | done |
+| **Measure** | Reread or written, agents, per day | done |
+| **Analyse** | Five whys: a rule nothing enforced | done |
+| **Improve** | One task at a time, a lock, cascading tests | in progress |
+| **Control** | Same counters, version after version | to come |
+
+We ran the same counters on five projects by the same person. **Everywhere, 81 to 96% of the cost goes to loading and rereading context.** Overwritten work is a minority: 3 to 22% of code lines, on the four projects where we could count it. Reading is often necessary: we do not know yet which share is useless.
+
+[The full guide](en/dev-rapide/references/dmaic.md) gives the commands, the leads and the four questions to ask before launching an AI.
+
 ## What we have not proven
 - **The savings.** The method is a few hours old on this page's date, 27 December 2026.
 - **Our main bet:** at equal quality, limiting open tasks saves more than shortening the AI's answers. If the figures say otherwise, we will write it.
-- One project, one week, no control group. The AI that wrote this page also took part in the work.
+- The method has been tried on one project only. No control group. The AI that wrote this page also took part in the work.
 
 | To be filled in | Before | Goal | After |
 |---|---|---|---|
@@ -166,6 +181,7 @@ It works without a game: the method and the general scripts depend on no engine.
 ## Read more
 | Page | What is in it |
 |---|---|
+| [DMAIC for tokens](en/dev-rapide/references/dmaic.md) | The approach step by step, on any project |
 | [The tools](TOOLS.md) | Every script, our before / after test by test, limits, sources |
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |

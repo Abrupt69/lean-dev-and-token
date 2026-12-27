@@ -33,6 +33,8 @@ Ils marchent aussi sans Claude, depuis `fr/dev-rapide/scripts/`. Python 3.8 ou p
 | `file-places.py` | File d'attente à plusieurs places, selon la mémoire libre | `python3 file-places.py --places 2 --duree 60 -- python3 essais/calcul.py` |
 | `plusieurs.py` | Plusieurs essais à la fois, un code d'erreur juste | `python3 plusieurs.py -j 3 --attendu FINI -- "python3 essais/a.py" "python3 essais/b.py"` |
 | `avant-apres.py` | Dit si l'accélération est réelle et si le résultat est resté le même | `python3 avant-apres.py --avant "python3 ancien.py" --apres "python3 nouveau.py" --sortie-identique` |
+| `ou-partent-les-tokens.py` | Relu ou écrit, agents ou session principale, jour par jour | `python3 ou-partent-les-tokens.py ./DOSSIER_DE_TRANSCRIPTIONS` |
+| `ce-qui-reste.py` | Les lignes écrites qui sont encore là, et celles qu'on a écrasées | `python3 ce-qui-reste.py DOSSIER_GIT` |
 | `cout-par-tache.py` | Ce que coûte vraiment une tâche finie, reprises comprises | `python3 cout-par-tache.py TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS` |
 | `verifie.py` | Contrôle les cinq outils ci-dessus | `python3 verifie.py` |
 | `atelier-objet.py` | Dessine un objet en cubes sous quatre angles, sans moteur de jeu. Demande NumPy et Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |

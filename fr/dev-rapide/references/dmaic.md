@@ -1,0 +1,68 @@
+# DMAIC : réduire les tokens gaspillés, sur n'importe quel projet
+
+Le DMAIC est la démarche du lean six sigma : définir, mesurer, analyser, améliorer, contrôler. On fait le tour complet, sur **un seul** gaspillage, puis on recommence.
+
+| Étape | La question | Ce qu'on fait | On passe à la suite quand |
+|---|---|---|---|
+| **D**éfinir | Qu'est-ce qui coûte sans avancer ? | Une phrase, un chiffre visé, une date. Dire ce qui ne doit pas baisser : la qualité, les essais. | La phrase tient sans le mot « IA ». |
+| **M**esurer | Où partent les tokens ? | Les trois compteurs ci-dessous, avant de toucher à quoi que ce soit. | On a un « avant » daté. |
+| **A**nalyser | Pourquoi ? | Cinq pourquoi sur le plus gros poste. Arriver à une règle absente ou non tenue, pas à une personne. | La cause explique le chiffre, et on sait ce qui prouverait qu'elle est fausse. |
+| **I**nnover, améliorer | Quel est le plus petit changement ? | **Un seul** changement, de préférence un programme qui dit oui ou non. | Au moins cinq tâches de taille semblable faites avec. |
+| **C**ontrôler | Est-ce que ça tient ? | Mêmes compteurs, mêmes réglages. Ça aide : on le verrouille. Sinon : on l'enlève et on l'écrit. | Le gain tient à la version suivante. |
+
+## Mesurer : trois compteurs
+```bash
+cd ~/.claude/projects
+python3 SCRIPTS/ou-partent-les-tokens.py ./NOM-DU-PROJET --jours 7
+python3 SCRIPTS/ce-qui-reste.py /chemin/du/projet --jours 30
+python3 SCRIPTS/cout-par-tache.py --help
+```
+`SCRIPTS` est le dossier `scripts/` du skill. Écrire `./` devant le nom : ces dossiers commencent souvent par un tiret, pris sinon pour une option.
+
+| Compteur | Dit | Ne dit pas |
+|---|---|---|
+| `ou-partent-les-tokens.py` | relu ou écrit, agents ou session principale, jour par jour | si c'était utile |
+| `ce-qui-reste.py` | lignes écrites, encore là ou écrasées : le rebut | ce qui a été refait avant d'être enregistré |
+| `cout-par-tache.py` | coût d'une tâche restée bonne, reprises comprises | rien sans un journal des tâches |
+
+## Analyser : du chiffre à la piste
+| On voit | Piste | Premier changement à essayer |
+|---|---|---|
+| Presque tout est relu, peu est écrit | sessions trop longues, projet relu à chaque fois | une session par tâche, donner les lignes utiles |
+| Les agents font l'essentiel du coût | travail découpé trop fin, chacun redécouvre | seul par défaut, moins d'agents, mieux informés |
+| Le coût d'un agent monte de jour en jour | missions qui grossissent | une mission, une question, une limite |
+| Beaucoup de lignes écrasées au même endroit | demande floue, deux copies, goût pas encore fixé | décider sur une maquette avant de construire |
+| Tâches reprises | essai qui ne voit pas le défaut | écrire l'essai d'abord, retour après deux échecs |
+
+Une piste n'est pas une cause : la vérifier sur deux ou trois tâches réelles.
+
+## Trois sortes de tokens
+- **Utile** : il change le résultat.
+- **Nécessaire** : il ne change rien, mais il protège. Un essai, une sauvegarde, une relecture avant de livrer. On le rend moins cher, on ne le supprime pas.
+- **Gaspillé** : il ne change ni la décision, ni la qualité, ni ce qu'on garde pour la suite.
+
+Un travail écrasé n'est pas toujours gaspillé. S'il a appris quelque chose qui a servi, il est à sa place. S'il a été refait parce que la demande était floue ou l'essai aveugle, c'est du rebut.
+
+## Avant de lancer, à chaque fois
+1. Est-ce à faire maintenant ?
+2. Est-ce déjà fait ailleurs ?
+3. Une autre tâche est-elle ouverte ?
+4. Comment saura-t-on que c'est bon ?
+
+Une réponse manque : on ne lance pas.
+
+## Ce qu'on a vu sur cinq projets
+Mesuré le 27/12/2026 sur les transcriptions gardées, même personne, périodes et tailles différentes.
+
+| Projet | Jours actifs | Contexte chargé ou relu | Dû aux agents | Lignes écrasées |
+|---|---|---|---|---|
+| A | 29 | 92 % | 82 % | 7 % |
+| B | 20 | 96 % | 89 % | 22 % |
+| C | 9 | 86 % | 71 % | 4 % |
+| D | 9 | 81 % | 38 % | pas mesuré |
+| E | 8 | 84 % | 64 % | 3 % |
+
+- **Partout, l'essentiel part à charger et relire**, pas à écrire. Ce n'est donc pas propre à un projet.
+- **Le code écrasé est minoritaire.** Réduire le rebut est utile, mais ce n'est pas le plus gros poste ici.
+- Lignes comptées sur 120 jours pour A, B et C. Pour E, deux jours d'historique seulement : son 3 % est provisoire.
+- Le contexte relu n'est pas tout du gaspillage : une IA doit lire pour comprendre. La part inutile reste à mesurer.

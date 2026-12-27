@@ -100,6 +100,7 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Faire** : une tâche ouverte à la fois, une livraison par sujet, une seule copie du projet. Seul par défaut ; un agent reçoit les fichiers et les lignes utiles. Ce qui se compte passe par un script.
 - **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
 - **Piège** : trop comprimer ce que l'IA lit. Dans une étude, 38 % de sorties d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
+- **Démarche complète**, pour tout projet (définir, mesurer, analyser, améliorer, contrôler) : [dmaic.md](references/dmaic.md).
 
 ## 3. Prouver le gain
 ```bash
@@ -136,7 +137,7 @@ Un REX est un retour d'expérience : ce qui a coûté du temps, pourquoi, et ce 
 
 Ajouter : machine et date ; nombre de contrôles avant et après ; faute remise exprès, vue ou non ; ce qui a été annulé et pourquoi ; ce qui n'a pas été essayé. Chaque chiffre dit s'il est **mesuré**, **documenté** (source) ou **rapporté** (source). Un gain nul s'écrit « aucun gain ».
 
-## Les sept scripts
+## Les neuf scripts
 Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne toutes les options. La commande vient après `--`.
 
 | Script | Usage | À savoir |
@@ -147,7 +148,9 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | `plusieurs.py` | `[-j N] [--libre MO] [--duree S] [--attendu FINI] [--interdit ERREUR] [--stop] [--nettoie] [--journaux D] LISTE.txt` ou `-- "cmd 1" "cmd 2"` | Liste : `nom :: commande` par ligne. Donne `ESSAI_PLACE` et `ESSAI_DOSSIER` à chacun. Code 0 si toutes ont réussi. |
 | `avant-apres.py` | `--avant CMD --apres CMD [--passages N] [--chauffe N] [--prepare CMD] [--sortie-identique] [--produit-avant C --produit-apres C] [--lancements N --minutes M] [--journal F]` ou `--durees-avant F --durees-apres F` | Code 0 : plus rapide. 1 : pas prouvé. 3 : résultat différent ou pas comparable. 4 : une commande a échoué. |
 | `cout-par-tache.py` | `TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS... [--reprise "B=A"] [--json]` | Lecture seule. Une ligne par tâche : `nom`, `debut`, `fin`, et `abandon` ou `reprise_de`. Compte aussi un travail étranger fait à la même heure : donner le dossier du projet seulement. Code 2 : pas de réponse possible. |
-| `verifie.py` | sans option, ou un nom d'outil | Contrôle les six autres, pas `scripts/godot/` ni l'atelier. À lancer sur une nouvelle machine ou après avoir touché un script. |
+| `ou-partent-les-tokens.py` | `./DOSSIER_DE_TRANSCRIPTIONS... [--jours 7] [--json]` | Lecture seule. Relu ou écrit, agents ou session principale, par jour. Dit où ça part, pas si c'était utile. |
+| `ce-qui-reste.py` | `[DOSSIER_GIT] [--jours 30] [--ext .py,.ts] [--sans MOTIF] [--json]` | Lecture seule. Lignes écrites, encore là ou écrasées depuis. Ne voit pas ce qui est refait avant d'être enregistré. |
+| `verifie.py` | sans option, ou un nom d'outil | Contrôle les huit autres, pas `scripts/godot/` ni l'atelier. À lancer sur une nouvelle machine ou après avoir touché un script. |
 
 À part, `atelier-objet.py` montre un objet en cubes sous quatre angles, sans ouvrir de moteur. C'est le seul qui demande NumPy et Pillow ; il exécute le fichier `.py` qu'on lui donne. Voir la fiche « modeliser ».
 

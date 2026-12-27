@@ -33,6 +33,8 @@ They also work without Claude, from `en/dev-rapide/scripts/`. Python 3.8 or late
 | `file-places.py` | A queue with several slots, based on free memory | `python3 file-places.py --places 2 --duree 60 -- python3 tests/maths.py` |
 | `plusieurs.py` | Several tests at once, with a correct exit code | `python3 plusieurs.py -j 3 --attendu DONE -- "python3 tests/a.py" "python3 tests/b.py"` |
 | `avant-apres.py` | Says whether the speedup is real and the result unchanged | `python3 avant-apres.py --avant "python3 old.py" --apres "python3 new.py" --sortie-identique` |
+| `ou-partent-les-tokens.py` | Reread or written, agents or main session, day by day | `python3 ou-partent-les-tokens.py ./TRANSCRIPT_FOLDER` |
+| `ce-qui-reste.py` | Which written lines are still there, and which were overwritten | `python3 ce-qui-reste.py GIT_FOLDER` |
 | `cout-par-tache.py` | What a finished task really costs, rework included | `python3 cout-par-tache.py TASKS.jsonl TRANSCRIPT_FOLDER` |
 | `verifie.py` | Checks the general tools | `python3 verifie.py` |
 | `atelier-objet.py` | Draws a cube-based object from four angles, without a game engine. Needs NumPy and Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |

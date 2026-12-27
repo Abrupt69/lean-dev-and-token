@@ -98,6 +98,7 @@ For reference: across 55 agents on a game project, about 75% of the time went to
 - **Do**: one open task at a time, one delivery per subject, one copy of the project. Alone by default; an agent gets the useful files and lines. Whatever can be counted goes through a script.
 - **Judge** by the cost per task that **stayed good**, rework and abandoned tasks included (`cout-par-tache.py`), never by the number of tokens alone. A check that avoids rework stays, even if it costs.
 - **Pitfall**: squeezing too hard what the AI reads. In one study, 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
+- **The full approach**, for any project (define, measure, analyse, improve, control): [dmaic.md](references/dmaic.md).
 
 ## 3. Prove the gain
 ```bash
@@ -134,7 +135,7 @@ What cost time, why, and what we change. One file per project, `REX.md`, next to
 
 Add: machine and date; number of checks before and after; fault put back on purpose, caught or not; what was undone and why; what was not tried. Each number says whether it is **measured**, **documented** (source) or **reported** (source). A zero gain is written "no gain".
 
-## The seven scripts
+## The nine scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives all the options. The command comes after `--`.
 
 Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom` or `NOM` name, `CHEMIN` path, `MOTIF` pattern, `ERREUR` error text, `MO` megabytes, `S` seconds, `D` folder, `F` or `LISTE.txt` file, `C` file or folder produced, `CMD` command, `N` a number, `M` minutes.
@@ -147,7 +148,9 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 | `plusieurs.py` | `[-j N] [--libre MO] [--duree S] [--attendu FINI] [--interdit ERREUR] [--stop] [--nettoie] [--journaux D] LISTE.txt` or `-- "cmd 1" "cmd 2"` | List: `nom :: commande` (name :: command), one per line. Gives `ESSAI_PLACE` and `ESSAI_DOSSIER` to each. Code 0 if all passed. |
 | `avant-apres.py` | `--avant CMD --apres CMD [--passages N] [--chauffe N] [--prepare CMD] [--sortie-identique] [--produit-avant C --produit-apres C] [--lancements N --minutes M] [--journal F]` or `--durees-avant F --durees-apres F` | Code 0: faster. 1: not proven. 3: different result or not comparable. 4: a command failed. |
 | `cout-par-tache.py` | `TACHES.jsonl TRANSCRIPT_FOLDER... [--reprise "B=A"] [--json]` | Read-only. One line per task: `nom` (name), `debut` (start), `fin` (end), and `abandon` or `reprise_de` (repairs which task). Unrelated work done at the same time is counted too: give the project's folder only. Code 2: no answer possible. |
-| `verifie.py` | no option, or the name of a tool | Checks the other six, not `scripts/godot/` nor the workshop (`atelier-objet.py`). Run it on a new machine or after touching a script. |
+| `ou-partent-les-tokens.py` | `./TRANSCRIPT_FOLDER... [--jours 7] [--json]` | Read-only. Reread or written, agents or main session, per day. Says where it goes, not whether it was useful. |
+| `ce-qui-reste.py` | `[GIT_FOLDER] [--jours 30] [--ext .py,.ts] [--sans PATTERN] [--json]` | Read-only. Lines written, still there or overwritten since. Does not see what is redone before a commit. |
+| `verifie.py` | no option, or the name of a tool | Checks the other eight, not `scripts/godot/` nor the workshop (`atelier-objet.py`). Run it on a new machine or after touching a script. |
 
 Separately, `atelier-objet.py` shows an object made of cubes from four angles, without opening an engine. It is the only one that needs NumPy and Pillow; it executes the `.py` file you give it. See the "modeliser" sheet.
 

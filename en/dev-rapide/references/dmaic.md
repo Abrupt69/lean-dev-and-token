@@ -1,0 +1,68 @@
+# DMAIC: cutting wasted tokens, on any project
+
+DMAIC is the lean six sigma approach: define, measure, analyse, improve, control. Go all the way round on **one** waste, then start again.
+
+| Step | The question | What you do | Move on when |
+|---|---|---|---|
+| **D**efine | What costs without moving forward? | One sentence, one target figure, one date. Say what must not drop: quality, tests. | The sentence still works without the word "AI". |
+| **M**easure | Where do the tokens go? | The three counters below, before touching anything. | You have a dated "before". |
+| **A**nalyse | Why? | Five whys on the biggest item. End at a missing or unenforced rule, not at a person. | The cause explains the figure, and you know what would prove it wrong. |
+| **I**mprove | What is the smallest change? | **One** change, preferably a program that says yes or no. | At least five tasks of similar size were done with it. |
+| **C**ontrol | Does it hold? | Same counters, same settings. It helps: lock it in. It does not: remove it and write that down. | The saving holds on the next version. |
+
+## Measure: three counters
+```bash
+cd ~/.claude/projects
+python3 SCRIPTS/ou-partent-les-tokens.py ./PROJECT-NAME --jours 7
+python3 SCRIPTS/ce-qui-reste.py /path/to/project --jours 30
+python3 SCRIPTS/cout-par-tache.py --help
+```
+`SCRIPTS` is the skill's `scripts/` folder. Type `./` before the name: these folders often start with a dash, which would be read as an option. `--jours` means days.
+
+| Counter | Tells you | Does not tell you |
+|---|---|---|
+| `ou-partent-les-tokens.py` (where the tokens go) | reread or written, agents or main session, day by day | whether it was useful |
+| `ce-qui-reste.py` (what is left) | lines written, still there or overwritten: the scrap | what was redone before being committed |
+| `cout-par-tache.py` (cost per task) | cost of a task that stayed good, rework included | anything, without a task log |
+
+## Analyse: from the figure to a lead
+| You see | Lead | First change to try |
+|---|---|---|
+| Almost everything is reread, little is written | sessions too long, project reread every time | one session per task, give the useful lines |
+| Agents make up most of the cost | work cut too thin, each one rediscovers | solo by default, fewer agents, better briefed |
+| The cost of one agent climbs day after day | missions that keep growing | one mission, one question, one limit |
+| Many lines overwritten in the same place | vague request, two copies, taste not settled | decide on a mock-up before building |
+| Tasks redone | a test that does not see the fault | write the test first, roll back after two failures |
+
+A lead is not a cause: check it on two or three real tasks.
+
+## Three kinds of tokens
+- **Useful**: it changes the result.
+- **Necessary**: it changes nothing, but it protects. A test, a backup, a read-through before delivery. Make it cheaper, do not remove it.
+- **Wasted**: it changes neither the decision, nor the quality, nor what you keep for later.
+
+Overwritten work is not always wasted. If it taught something that was then used, it belongs. If it was redone because the request was vague or the test was blind, it is scrap.
+
+## Before launching, every time
+1. Does this need doing now?
+2. Has it already been done elsewhere?
+3. Is another task open?
+4. How will we know it is good?
+
+One answer missing: do not launch.
+
+## What we saw on five projects
+Measured on 27 December 2026 on the transcripts still kept. Same person, different periods and sizes.
+
+| Project | Active days | Context loaded or reread | Due to agents | Lines overwritten |
+|---|---|---|---|---|
+| A | 29 | 92% | 82% | 7% |
+| B | 20 | 96% | 89% | 22% |
+| C | 9 | 86% | 71% | 4% |
+| D | 9 | 81% | 38% | not measured |
+| E | 8 | 84% | 64% | 3% |
+
+- **Everywhere, most of it goes to loading and rereading**, not to writing. So it is not specific to one project.
+- **Overwritten code is a minority.** Cutting scrap helps, but it is not the biggest item here.
+- Lines counted over 120 days for A, B and C. For E, only two days of history: its 3% is provisional.
+- Reread context is not all waste: an AI has to read in order to understand. The useless share remains to be measured.

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""verifie.py : contrôle les six outils sur de petits projets fabriqués pour l'occasion (une minute environ).
+"""verifie.py : contrôle les huit outils sur de petits projets fabriqués pour l'occasion (une minute environ).
 
   verifie.py                      tout ; code 0 si tout est bon
-  verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache)
+  verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache,
+                                  ou-partent-les-tokens, ce-qui-reste)
 
 À lancer après avoir touché un outil, ou sur une nouvelle machine. Chaque ligne est un défaut déjà vu ou redouté.
 Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très courtes peuvent échouer sur une machine surchargée.
@@ -11,7 +12,7 @@ Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très c
 import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); bons = rates = sautes = 0; T = ENV = ""
-OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache"); ADMIN = os.geteuid() == 0
+OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache", "ou-partent-les-tokens", "ce-qui-reste"); ADMIN = os.geteuid() == 0
 UNIQUE = os.getpid() % 100000                                 # « sleep 30.12345 » : reconnaître NOS programmes, pas ceux du voisin
 
 
@@ -303,6 +304,31 @@ def essaie_cout_par_tache():
     d = j("--reprise", "C=A"); ok("coût : une tâche reprise ne compte plus comme bonne, son coût reste", (d["total"], d["restees_bonnes"], d["cout_reel"]) == (10, 3, 3.33), d)
     taches(A, ("B", "10:20", "10:40", {"abandon": "raté"}), C); d = j(); ok("coût : un abandon coûte et ne compte pas", (d["total"], d["restees_bonnes"], d["cout_reel"]) == (10, 2, 5), d)
     r = [cout("cpt", "--reprise", "C=Z")[0], cout("absent")[0]]; taches(("X", "12:00", "12:10", {})); r.append(cout("cpt")[0]); taches(A, A); r.append(cout("cpt")[0]); ok("coût : reprise inconnue, dossier absent, aucun token, nom en double : code 2", r == [2, 2, 2, 2], r)
+
+
+def essaie_ou_partent_les_tokens():
+    from datetime import datetime, timedelta
+    midi = datetime.now().astimezone().replace(hour=12, minute=0, second=0, microsecond=0) - timedelta(days=1); L = {"s.jsonl": [], "agent-1.jsonl": []}
+    def rep(f, n, lu, dit, jours=0): L[f].append(json.dumps({"timestamp": (midi - timedelta(days=jours)).isoformat(), "message": {"id": n, "usage": {"cache_read_input_tokens": lu * 10**7, "output_tokens": dit * 10**6}}}))
+    rep("s.jsonl", "a", 5, 0); rep("s.jsonl", "a", 5, 1); rep("s.jsonl", "vieux", 90, 0, 30); rep("agent-1.jsonl", "b", 25, 1); rep("agent-1.jsonl", "c", 5, 0, 1); L["s.jsonl"] += ["\"usage\" cassée", '{"message": "x", "usage": 1}']
+    for f, l in L.items(): ecrit(f"opt/{f}", "\n".join(l) + "\n")
+    c, s = o("ou-partent-les-tokens", "opt", "--json"); d = json.loads(s) if c == 0 else {}; ok("tokens : total, relu, part et prix de l'agent ; réponse coupée en deux comptée une fois, vieille ignorée", [d.get(k) for k in ("total", "part_relue", "part_agents", "agents", "cout_moyen_agent")] == [45, .778, .778, 1, 35], s)
+    ok("tokens : chaque jour à part", [x["total"] for x in d.get("jours", {}).values()] == [5, 40], s)
+    ecrit("vide/x.jsonl", "{}\n"); r = [o("ou-partent-les-tokens", x)[0] for x in ("vide", "absent")]; ok("tokens : rien à compter ou dossier absent : code 2", r == [2, 2], r)
+
+
+def essaie_ce_qui_reste():
+    import shutil
+    if not shutil.which("git"): ok("ce-qui-reste : pas de git ici, contrôle non fait", True); return
+    def g(*x): subprocess.run(["git", "-C", os.path.join(T, "gr"), "-c", "user.name=x", "-c", "user.email=x@x", "-c", "commit.gpgsign=false", *x], check=True, capture_output=True)
+    def pose(n, t): ecrit("gr/" + n, t); g("add", "-A"); g("commit", "-qm", n)
+    L = lambda m, n: "".join(f"{m} {i}\n" for i in range(n))
+    os.makedirs(os.path.join(T, "gr"), exist_ok=True); g("init", "-q"); pose("vieux.py", L("bloc", 50))
+    pose("a.py", L("a", 10)); pose("a.py", L("neuf", 4) + "".join(f"a {i}\n" for i in range(4, 10))); pose("note.txt", L("n", 30))
+    c, s = o("ce-qui-reste", "gr", "--json"); d = json.loads(s) if c == 0 else {}
+    ok("reste : 14 lignes écrites, 10 encore là ; arrivée en bloc et texte laissés de côté", [d.get("ecrites"), d.get("restees")] == [14, 10], s)
+    g("mv", "a.py", "b.py"); g("commit", "-qm", "renomme"); s = o("ce-qui-reste", "gr", "--json")[1]; ok("reste : un fichier renommé n'est pas du rebut", json.loads(s)["restees"] == 10, s)
+    ok("reste : pas un dépôt git : code 2", o("ce-qui-reste", "/")[0] == 2)
 
 
 if __name__ == "__main__":
