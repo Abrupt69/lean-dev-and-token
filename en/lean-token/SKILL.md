@@ -5,24 +5,24 @@ description: The lean method applied to working with an AI, on any project (soft
 
 # Lean Token: fewer tokens, less time, without checking anything less
 
-Holds for any project run with an AI, even without code.
+This applies to any project run with an AI, even one without code.
 
 **Data and facts.** No decision on an impression: a figure or a fact that was seen, its source, and its label, measured, calculated or assumed. A wrong figure is corrected out loud.
 
-**Three kinds of work.** **Value added** changes the result. **Necessary non-value added** does not change it but prevents an error: checking, rereading, measuring. Keep it and make it lighter. **Waste** serves nothing: waiting, duplicates, rework. Remove it.
+**Three kinds of work.** **Value added** changes the result. **Necessary non-value added** does not change it but prevents an error: checking, rereading, measuring. Keep it and make it lighter. **Waste** adds nothing: waiting, duplicates, rework. Remove it.
 
 **The loop**: 1. measure; 2. choose the largest item, only one; 3. change one thing, in a copy; 4. prove: better than the spread between runs, and same result; 5. keep or undo, and say so; 6. start again or stop.
 
 **Code first, reinforce afterwards.** Before a loop of tests or agents, write as a rule what is already known. Three rounds without progress: the rule is wrong, revise it.
 
-## What is never sacrificed
+## What we never sacrifice
 - No test removed, emptied or made more tolerant to save time: same number of checks before and after. An outdated test is updated; it is removed only if what it checks no longer exists or is checked elsewhere, with the reason written down.
 - Whoever fixes does not modify the test that judges them.
 - A test is good only if it ran: code 0, **and** its end line, **and** no error displayed. It counts in steps, not in seconds.
 - After speeding up a test, **put a fault back on purpose**: it must see it. Then remove it.
 - The **full series** runs once per version. If long: the essentials and the affected tests decide on delivery, the rest follows behind, failures written down.
 
-## Case 8. The AI spends, the result does not move
+## Case 8. The AI keeps spending, but the result does not move forward
 - **Sign**: agents relaunched on the same subject, a version that stays open, the same fix redone elsewhere, long rereading.
 - **Before launching**: does this work need doing now? Already done elsewhere? Is a task open? Duplicate work, however well optimized, is still waste.
 - **Do**: one open task at a time, one delivery per subject, one copy of the project. Alone by default. An agent wears blinkers: never a task larger than what it can see; tell it what is around, with the useful lines ([how](references/qui-fait-quoi.md)). Whatever can be counted goes through a script.

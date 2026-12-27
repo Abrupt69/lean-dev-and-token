@@ -11,14 +11,14 @@ Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in Engli
 
 <p align="center"><a href="#get-started">Get started</a> · <a href="#the-four-skills">The skills</a> · <a href="#the-method">The method</a> · <a href="SUMMARY.md">In one page</a> · <a href="STORY.md">The story</a> · <a href="LISEZMOI.md">Français</a></p>
 
-One person builds a video game with two AIs. At first it moves fast. Five days later every step costs more, and one version never ends. We counted where the spending went:
+One person was building a video game with two AIs. At first, it moved fast. Five days later, every step cost more, and one version never got finished. So we measured where the money was going:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/chiffres-en-sombre.svg">
   <img src="images/chiffres-en-clair.svg" alt="82% of the cost is context loaded or reread; an agent costs 4.3 times more after five days; 28% of the cost is paid twice, because of waiting" width="100%">
 </picture>
 
-The cause was not the model. **Nothing stopped us from starting something new before finishing.** So we turned our rules into programs. [Read the story and the figures](STORY.md)
+The cause was not the model. **Nothing stopped us from starting something new before finishing what was open.** So we turned our rules into programs. [Read the story and the numbers](STORY.md)
 
 ## Factory methods, applied to an AI
 
@@ -71,20 +71,20 @@ cp -r en/lean-token ~/.claude/skills/
 python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
 
-The last line checks the tools on your machine, in about a minute. Then, in Claude Code, just say "the tests take too long", or type `/lean-token`. Python 3.8 or later. Tried on Linux only. The scripts print in French.
+The last line checks the tools on your machine in about a minute. Then, in Claude Code, just say "the tests take too long" or type `/lean-token`. You need Python 3.8 or later. Tested on Linux only. The scripts still print in French.
 
 ## The four skills
 
 | Skill | When to use it | Status |
 |---|---|---|
-| [`lean-token`](en/lean-token/SKILL.md) | The AI spends too much, rereads, redoes, or a version never ends. Any project, even without code | used on our own project |
+| [`lean-token`](en/lean-token/SKILL.md) | The AI spends too much, rereads or redoes work, or a version never gets finished. Any project, even one without code | used on our own project |
 | [`lean-token-jeux`](en/lean-token-jeux/SKILL.md) | A game or 3D, mostly with Godot | used on one game |
-| [`lean-token-web`](en/lean-token-web/SKILL.md) | A website or an application, C#/Angular or PHP | on trial |
-| [`lean-token-qualite`](en/lean-token-qualite/SKILL.md) | A table of measurements or defects: Pareto, OEE, control chart, Cp/Cpk, gage R&R | on trial |
+| [`lean-token-web`](en/lean-token-web/SKILL.md) | A website or an application, C#/Angular or PHP | experimental |
+| [`lean-token-qualite`](en/lean-token-qualite/SKILL.md) | A table of measurements or defects: Pareto, OEE, control chart, Cp/Cpk, gage R&R | experimental |
 
 `lean-token` is the base. The others go next to it, with the same command: `cp -r en/lean-token-qualite ~/.claude/skills/`.
 
-**What it looks like**, on a small defect file supplied as an example (scratch, burr, knock, dimension, missing, other):
+**What it looks like** on a small sample defect file (the causes, in order: scratch, burr, knock, dimension, missing part, other):
 
 ```text
 $ python3 en/lean-token-qualite/scripts/pareto_trs.py pareto \
@@ -108,17 +108,17 @@ The program calculates, the AI explains, the person decides.
   <img src="images/methode-en-clair.svg" alt="Seven steps: queue, snapshot, tests before, change in a copy, tests after, enter as one block, done. A failure leads to a second attempt, then back to the queue" width="100%">
 </picture>
 
-1. **One open task.** Whatever changes the project goes one after the other. Whatever only reads it can run in parallel.
-2. **Compare before and after.** Old failures are known, so a new one shows.
-3. **Two attempts, then back.** Never repair on top of a repair.
+1. **One open task.** Anything that changes the project is done one at a time. Anything that only reads it can run in parallel.
+2. **Compare before and after.** Known failures are recorded, so a new one stands out.
+3. **Two attempts, then roll back.** Never patch a patch.
 
-**Tests run from the fastest to the longest**, stopping at the first failure: it reads, what we just did works, what is linked to it works, the essentials work, then everything else behind.
+**Tests run from fastest to slowest** and stop at the first failure: the code loads, the change works, whatever depends on it works, the essentials work, and everything else runs afterwards.
 
 | Who | What for |
 |---|---|
 | The program | Count, compare, keep the queue, hold the lock, say yes or no |
 | The AI | Understand, find the cause, write the fix and the program |
-| The human | Direction, taste, priority, risk, "that's good" |
+| The human | Direction, taste, priorities, risk, and the final "yes, that's good" |
 
 To try the lock on its own, from inside a git repository: `python3 /path/to/lean-token/atelier/une-tache.py installe`.
 
@@ -130,7 +130,7 @@ To try the lock on its own, from inside a git repository: `python3 /path/to/lean
 The AI that wrote this page also took part in the work. [Our calculations, our mistakes and their corrections](STORY.md#how-much-can-be-saved)
 
 ## Try it, and tell us what breaks
-What is wrong, unclear or useless interests us more than a compliment. [Write it here](https://github.com/Abrupt69/lean-dev-and-token/issues), without confidential data: a small made-up file showing the problem is enough.
+Tell us what is wrong, unclear or useless: it helps more than a compliment. [Open an issue](https://github.com/Abrupt69/lean-dev-and-token/issues), without any confidential data. A small made-up file that shows the problem is enough.
 
 ## Read more
 | Page | What is in it |
