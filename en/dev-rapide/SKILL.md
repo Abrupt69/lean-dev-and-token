@@ -98,6 +98,7 @@ For reference: across 55 agents on a game project, about 75% of the time went to
 - **Sign**: agents relaunched on the same subject, a version that stays open, the same fix redone elsewhere, long rereading.
 - **Before launching**: does this work need doing now? Already done elsewhere? Is a task open? Duplicate work, however well optimized, is still waste.
 - **Do**: one open task at a time, one delivery per subject, one copy of the project. Alone by default; an agent gets the useful files and lines. Whatever can be counted goes through a script.
+- **Between two unrelated tasks**: a new session, with a one-page sheet. Cutting without lightening saves next to nothing ([measurement](references/dmaic.md)).
 - **Judge** by the cost per task that **stayed good**, rework and abandoned tasks included (`cout-par-tache.py`), never by the number of tokens alone. A check that avoids rework stays, even if it costs.
 - **Pitfall**: squeezing too hard what the AI reads. In one study (arXiv 2607.12161), 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **The full approach**, for any project (define, measure, analyse, improve, control): [dmaic.md](references/dmaic.md).

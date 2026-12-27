@@ -28,7 +28,7 @@ python3 SCRIPTS/cout-par-tache.py --help
 ## Analyser : du chiffre à la piste
 | On voit | Piste | Premier changement à essayer |
 |---|---|---|
-| Presque tout est relu, peu est écrit | sessions trop longues, projet relu à chaque fois | une session par tâche, donner les lignes utiles |
+| Presque tout est relu, peu est écrit | sessions trop longues, projet relu à chaque fois | une session par tâche, qui repart d'une **fiche courte** (voir plus bas) |
 | Les agents font l'essentiel du coût | travail découpé trop fin, chacun redécouvre | seul par défaut, moins d'agents, mieux informés |
 | Le coût d'un agent monte de jour en jour | missions qui grossissent | une mission, une question, une limite |
 | Beaucoup de lignes écrasées au même endroit | demande floue, deux copies, goût pas encore fixé | décider sur une maquette avant de construire |
@@ -58,7 +58,7 @@ Ces paliers sont un choix, pas une norme. On passe au suivant quand le palier ti
 - **Ce n'en est pas** : la personne change d'avis après avoir vu, une maquette faite pour choisir, un essai prévu pour apprendre. C'est une nouvelle tâche.
 - **Chaque rebut a sa cause écrite** en une ligne, et devient un essai ou une règle de plus.
 - **Piège** : un objectif donne envie de cacher les reprises, ou de ne plus rien tenter. Celui qui a fait le travail ne décide pas seul que ce n'est pas une reprise.
-- À ne pas confondre avec le contexte relu : c'est un autre poste, il se réduit autrement (sessions courtes, moins d'agents, moins d'allers-retours).
+- À ne pas confondre avec le contexte relu : c'est un autre poste, il se réduit autrement (reprise légère, moins d'agents, moins d'allers-retours).
 
 ## Cinq indicateurs, pas plus
 | Indicateur | Question | D'où il vient | Sens voulu |
@@ -69,7 +69,7 @@ Ces paliers sont un choix, pas une norme. On passe au suivant quand le palier ti
 | Contexte relu | Combien pour reprendre le dossier ? | `ou-partent-les-tokens.py` | baisse, sans viser zéro |
 | Défauts bloquants après livraison | Est-ce qu'on casse ? | compté à la main, à chaque version | zéro |
 
-On les lit **ensemble**, une fois par version. Un coût qui baisse pendant que les défauts montent n'est pas un gain.
+On les lit **ensemble**, une fois par version. Un coût qui baisse pendant que les défauts montent n'est pas un gain. Noter à côté le **nombre de tâches finies** : moins de tâches ouvertes raccourcit les délais, mais peut baisser le débit.
 
 ## Avant de lancer, à chaque fois
 1. Est-ce à faire maintenant ?
@@ -93,4 +93,19 @@ Mesuré le 27/12/2026 sur les transcriptions gardées, même personne, périodes
 - **Partout, l'essentiel part à charger et relire**, pas à écrire. Ce n'est donc pas propre à un projet.
 - **Le code écrasé est minoritaire.** Réduire le rebut est utile, mais ce n'est pas le plus gros poste ici.
 - Lignes comptées sur 120 jours pour A, B et C. Pour E, deux jours d'historique seulement : son 3 % est provisoire.
-- Le contexte relu n'est pas tout du gaspillage : une IA doit lire pour comprendre. La part inutile reste à mesurer.
+- Le contexte relu n'est pas tout du gaspillage : une IA doit lire pour comprendre. Relire deux fois un même fichier inchangé ne coûte presque rien ici (lectures par commande non vues).
+
+## La reprise légère
+Mesuré le 27/12/2026 sur une semaine et deux machines : après un résumé automatique, une session repart avec environ 125 000 tokens. Couper une session à 200 000 n'économise alors que 2 % par calcul. Avec une reprise à 60 000, ce serait 15 %. **C'est le poids du redémarrage qui compte, pas le fait de couper.**
+- **Quand** : entre deux tâches sans lien. Pas au milieu d'une tâche.
+- **Comment** : une session neuve, avec une fiche d'une page. But, décisions prises, fichiers et lignes utiles, ce qui est prouvé, ce qui reste à faire. Rien de l'historique.
+- **Piège** : une décision oubliée coûte une reprise. La personne relit la fiche, ou la session neuve redit le but et les interdits avant de commencer.
+- **Pas encore prouvé chez nous** : l'effet réel, à qualité égale, se mesure au coût par tâche.
+
+## Ce que disent les études
+| Étude | Résultat | Ce qu'on en fait | Prudence |
+|---|---|---|---|
+| Vartziotis et al., arXiv 2611.20873 | 94,8 % des tokens sont des relectures ; une session neuve par tâche baisserait l'énergie estimée d'environ 60 % | reprise légère | un seul ingénieur, énergie modélisée |
+| Sjøberg, ESEM 2018 | plus de 8 000 travaux, cinq équipes : moins d'en-cours va avec des délais plus courts, mais une productivité plus faible | compter aussi les tâches finies ; garder en parallèle ce qui ne se gêne pas | une seule entreprise, des humains, résumé lu |
+| Weinberger et Hozez, arXiv 2607.12161 | 38 % de tokens d'outils en moins, facture 6,8 % plus haute | juger au coût par tâche réussie | résumé lu |
+| Guégain et al., 2026 | un modèle sur téléphone est en moyenne trois fois moins efficace que sur un serveur | déplacer vers la machine locale les **calculs simples**, pas le modèle pour économiser l'énergie | téléphones, résumé lu |

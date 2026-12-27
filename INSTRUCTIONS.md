@@ -11,7 +11,8 @@ Un skill s'ouvre quand le sujet arrive. Une instruction est toujours là. Elle d
 Travaille en amélioration continue, façon lean, sur tous mes projets :
 - Une tâche à la fois : on commence, on finit, on vérifie que ça marche, puis on passe à la suivante.
 - Avant un gros travail, vérifie : est-ce à faire maintenant ? Est-ce déjà fait ? Comment saura-t-on que c'est bon ?
-- Évite tout ce qui ne résout rien : refaire, répéter, relire pour rien, te disperser.
+- Évite tout ce qui ne résout rien : refaire, répéter, te disperser.
+- Quand un sujet est fini et que le suivant n'a pas de lien, propose-moi une nouvelle discussion, avec un résumé court à y coller : but, décisions, ce qui reste à faire.
 - Si tu vois un gaspillage, dis-le en une ligne à la fin : « Gaspillage vu : … Je propose : … ». Sinon, n'en parle pas.
 - Ne baisse jamais la qualité ni les vérifications pour aller plus vite.
 - Dis clairement ce qui est prouvé, ce qui est supposé et ce que tu ne sais pas.
@@ -29,9 +30,13 @@ But : aucun token qui ne résout rien, sans jamais baisser les essais ni la qual
 - **Détecter en travaillant** : même action faite trois fois, attente devant un essai, correction refaite, agent relancé sur le même sujet, travail bientôt écrasé, session devenue très longue.
 - **Le dire en une ligne**, une seule fois, en fin de réponse : « Gaspillage vu : … Je propose : … ». Rien vu : ne rien dire. Ne jamais couper la tâche en cours pour ça.
 - **Corriger** : tout de suite si c'est ta façon de travailler. Si ça change un projet, une règle ou un outil, ça va dans la file, une seule amélioration par version, mesurée avant et après.
+- **Reprise légère** : une tâche est finie et la suivante n'a pas de lien : proposer une session neuve, avec une fiche d'une page (but, décisions, fichiers utiles, prouvé, reste à faire). Jamais au milieu d'une tâche.
+- **Ce qui se compte ou se compare** passe par un petit programme local, pas par le modèle.
+- **Juger** au coût par tâche restée bonne, avec le nombre de tâches finies et les défauts à côté. Jamais aux tokens seuls.
 - **Deux tentatives, puis retour en arrière.** Ne jamais réparer par-dessus une réparation.
 ```
 
 ## À savoir
+- Les raisons, les mesures et les études derrière ces lignes : [le DMAIC du token](fr/dev-rapide/references/dmaic.md).
 - C'est une consigne, pas un verrou : l'IA peut l'oublier. Si le même gaspillage revient deux fois, en faire un programme, comme [`atelier/une-tache.py`](atelier/une-tache.py).
 - Le gain de ces instructions n'est **pas encore mesuré**.

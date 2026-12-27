@@ -28,7 +28,7 @@ python3 SCRIPTS/cout-par-tache.py --help
 ## Analyse: from the figure to a lead
 | You see | Lead | First change to try |
 |---|---|---|
-| Almost everything is reread, little is written | sessions too long, project reread every time | one session per task, give the useful lines |
+| Almost everything is reread, little is written | sessions too long, project reread every time | one session per task, restarting from a **short sheet** (see below) |
 | Agents make up most of the cost | work cut too thin, each one rediscovers | solo by default, fewer agents, better briefed |
 | The cost of one agent climbs day after day | missions that keep growing | one mission, one question, one limit |
 | Many lines overwritten in the same place | vague request, two copies, taste not settled | decide on a mock-up before building |
@@ -58,7 +58,7 @@ These stages are a choice, not a standard. Move to the next one when the stage h
 - **This is not**: the person changes their mind after seeing it, a mock-up made in order to choose, a trial meant to teach. That is a new task.
 - **Every scrap has its cause written down** in one line, and becomes one more test or rule.
 - **Pitfall**: a target makes people hide rework, or stop trying anything. Whoever did the work does not decide alone that it was not rework.
-- Not to be confused with reread context: that is another item, reduced in other ways (short sessions, fewer agents, fewer round trips).
+- Not to be confused with reread context: that is another item, reduced in other ways (light restarts, fewer agents, fewer round trips).
 
 ## Five indicators, no more
 | Indicator | Question | Where it comes from | Wanted direction |
@@ -69,7 +69,7 @@ These stages are a choice, not a standard. Move to the next one when the stage h
 | Reread context | How much to pick the file back up? | `ou-partent-les-tokens.py` | down, without aiming for zero |
 | Blocking faults after delivery | Do we break things? | counted by hand, at every version | zero |
 
-Read them **together**, once per version. A cost that drops while faults rise is not a saving.
+Read them **together**, once per version. A cost that drops while faults rise is not a saving. Note the **number of finished tasks** alongside: fewer open tasks shorten lead times, but can lower throughput.
 
 ## Before launching, every time
 1. Does this need doing now?
@@ -93,4 +93,19 @@ Measured on 27 December 2026 on the transcripts still kept. Same person, differe
 - **Everywhere, most of it goes to loading and rereading**, not to writing. So it is not specific to one project.
 - **Overwritten code is a minority.** Cutting scrap helps, but it is not the biggest item here.
 - Lines counted over 120 days for A, B and C. For E, only two days of history: its 3% is provisional.
-- Reread context is not all waste: an AI has to read in order to understand. The useless share remains to be measured.
+- Reread context is not all waste: an AI has to read in order to understand. Reading the same unchanged file twice costs next to nothing here (reads through shell commands not seen).
+
+## The light restart
+Measured on 27/12/2026 over one week and two machines: after an automatic summary, a session restarts with about 125,000 tokens. Cutting a session at 200,000 then saves only 2%, by computation. With a restart at 60,000, it would be 15%. **What matters is the weight of the restart, not the cut itself.**
+- **When**: between two unrelated tasks. Not in the middle of a task.
+- **How**: a new session, with a one-page sheet. Goal, decisions made, useful files and lines, what is proven, what is left to do. Nothing of the history.
+- **Pitfall**: a forgotten decision costs a redo. The person rereads the sheet, or the new session restates the goal and the prohibitions before starting.
+- **Not proven yet on our side**: the real effect, at equal quality, is measured by the cost per task.
+
+## What studies say
+| Study | Result | What we do with it | Caution |
+|---|---|---|---|
+| Vartziotis et al., arXiv 2611.20873 | 94.8% of tokens are rereads; a fresh session per task would lower the estimated energy by about 60% | light restart | a single engineer, modelled energy |
+| Sjøberg, ESEM 2018 | more than 8,000 work items, five teams: less work in progress goes with shorter lead times, but lower productivity | also count finished tasks; keep in parallel what does not interfere | a single company, humans, abstract read |
+| Weinberger and Hozez, arXiv 2607.12161 | 38% fewer tool tokens, a bill 6.8% higher | judge by the cost per successful task | abstract read |
+| Guégain et al., 2026 | a model on a phone is on average three times less efficient than on a server | move **simple computations** to the local machine, not the model to save energy | phones, abstract read |
