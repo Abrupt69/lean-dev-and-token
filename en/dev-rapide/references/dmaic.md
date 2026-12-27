@@ -60,6 +60,17 @@ These stages are a choice, not a standard. Move to the next one when the stage h
 - **Pitfall**: a target makes people hide rework, or stop trying anything. Whoever did the work does not decide alone that it was not rework.
 - Not to be confused with reread context: that is another item, reduced in other ways (short sessions, fewer agents, fewer round trips).
 
+## Five indicators, no more
+| Indicator | Question | Where it comes from | Wanted direction |
+|---|---|---|---|
+| Cost per task that stayed good | What does a real result cost? | `cout-par-tache.py` | down |
+| Scrap rate | How much to redo or throw away? | `cout-par-tache.py` | down |
+| Right first time | How many pass without rework? | `cout-par-tache.py` | up |
+| Reread context | How much to pick the file back up? | `ou-partent-les-tokens.py` | down, without aiming for zero |
+| Blocking faults after delivery | Do we break things? | counted by hand, at every version | zero |
+
+Read them **together**, once per version. A cost that drops while faults rise is not a saving.
+
 ## Before launching, every time
 1. Does this need doing now?
 2. Has it already been done elsewhere?

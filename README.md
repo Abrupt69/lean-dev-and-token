@@ -150,6 +150,7 @@ We ran the same counters on five projects by the same person. **Everywhere, 81 t
 | Agents over seven days | 678 * | under 340 | |
 | Cost over seven days, millions of units | 2,430 * | under 1,215 | |
 | Real cost per task that stayed good | not measured | falling | |
+| Scrap rate (cost of rework and abandoned tasks) | not measured | 10%, then 5%, then 2% | |
 | Blocking regressions after delivery | not counted | 0 | |
 
 \* Over a little more than six days.
@@ -186,7 +187,6 @@ It works without a game: the method and the general scripts depend on no engine.
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |
 | [Who does what](en/dev-rapide/references/qui-fait-quoi.md) | Handing a repeated task to a program |
-| Scrap rate (cost of rework and abandoned tasks) | not measured | 10%, then 5%, then 2% | |
 | [Large projects](en/dev-rapide/references/gros-projets.md) | Small closed versions, cascading tests |
 
 ## Licence

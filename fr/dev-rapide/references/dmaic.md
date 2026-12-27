@@ -60,6 +60,17 @@ Ces paliers sont un choix, pas une norme. On passe au suivant quand le palier ti
 - **Piège** : un objectif donne envie de cacher les reprises, ou de ne plus rien tenter. Celui qui a fait le travail ne décide pas seul que ce n'est pas une reprise.
 - À ne pas confondre avec le contexte relu : c'est un autre poste, il se réduit autrement (sessions courtes, moins d'agents, moins d'allers-retours).
 
+## Cinq indicateurs, pas plus
+| Indicateur | Question | D'où il vient | Sens voulu |
+|---|---|---|---|
+| Coût par tâche restée bonne | Combien coûte un vrai résultat ? | `cout-par-tache.py` | baisse |
+| Taux de rebut | Combien pour refaire ou jeter ? | `cout-par-tache.py` | baisse |
+| Bon du premier coup | Combien passent sans reprise ? | `cout-par-tache.py` | monte |
+| Contexte relu | Combien pour reprendre le dossier ? | `ou-partent-les-tokens.py` | baisse, sans viser zéro |
+| Défauts bloquants après livraison | Est-ce qu'on casse ? | compté à la main, à chaque version | zéro |
+
+On les lit **ensemble**, une fois par version. Un coût qui baisse pendant que les défauts montent n'est pas un gain.
+
 ## Avant de lancer, à chaque fois
 1. Est-ce à faire maintenant ?
 2. Est-ce déjà fait ailleurs ?
