@@ -67,7 +67,7 @@ The base skill works for any project, even one without code. There are three add
 ## Where we stand
 Before, the yield was 73% at best. Over the first 16 hours of the method, it was 97% at best. We say "at best" because quality is not measured yet, and it can only bring these numbers down.
 
-**This is not proof yet.** These numbers cover one computer and less than a day. We also launched almost no agents on it during that time, which explains most of the increase. Comparing like with like, we estimate the saving at about 3%. We will add the next numbers, good or bad.
+**This is not proof yet.** The count is partial and covers less than a day. We also launched far fewer agents during that time, which explains most of the increase. Comparing like with like, we estimate the saving at about 3%. We will add the next numbers, good or bad.
 
 **The takeaway:** before asking "How do we spend less?", ask "What did real work, and what will we end up paying for again?"
 

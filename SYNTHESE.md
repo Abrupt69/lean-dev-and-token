@@ -67,7 +67,7 @@ Le skill de base convient à tout projet, même sans code. Trois compléments ex
 ## Où on en est
 Avant, le rendement était de 73 % au mieux. Sur les 16 premières heures de la méthode, il est de 97 % au mieux. Nous disons « au mieux » parce que la qualité n'est pas encore mesurée, et qu'elle ne peut que faire baisser ces chiffres.
 
-**Ce n'est pas encore une preuve.** Ces chiffres portent sur un seul ordinateur et sur moins d'une journée. De plus, nous n'y avons presque plus lancé d'agents, ce qui explique l'essentiel de la hausse. À travail comparable, l'économie est estimée à environ 3 %. Les prochains chiffres seront ajoutés, bons ou mauvais.
+**Ce n'est pas encore une preuve.** La mesure est partielle et porte sur moins d'une journée. De plus, nous avons lancé beaucoup moins d'agents pendant cette période, ce qui explique l'essentiel de la hausse. À travail comparable, l'économie est estimée à environ 3 %. Les prochains chiffres seront ajoutés, bons ou mauvais.
 
 **À retenir :** avant de se demander « comment dépenser moins ? », il faut se demander « qu'est-ce qui a vraiment servi, et que faudra-t-il repayer plus tard ? »
 

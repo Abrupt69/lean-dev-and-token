@@ -29,7 +29,7 @@ Avant d'acheter une deuxième machine, un bon atelier regarde le rendement de la
   <img src="images/usine-fr-clair.svg" alt="Avant, sur 7 jours : 25 % du coût payé deux fois. Depuis, sur les 16 premières heures : moins de 1 %" width="100%">
 </picture>
 
-**Premiers chiffres, encore approximatifs**, comptés sur un seul de nos deux ordinateurs (27 décembre 2026) :
+**Premiers chiffres, encore approximatifs** (27 décembre 2026) :
 
 | | Avant, 7 jours | Depuis, 16 premières heures |
 |---|---|---|
@@ -37,7 +37,7 @@ Avant d'acheter une deuxième machine, un bon atelier regarde le rendement de la
 | Temps passé à attendre | 25 % | presque 0 % |
 | Tokens économisés (estimation) | | 3 à 24 % |
 
-Ces chiffres sont à lire avec prudence. Avant, les agents représentaient les deux tiers du coût sur cet ordinateur ; depuis, nous n'en avons presque pas lancé. Cela explique l'essentiel de la baisse : 24 % est donc l'estimation haute. À travail comparable, l'économie est d'environ 3 %. Le deuxième ordinateur n'est pas encore compté, et la qualité n'entre pas dans ces chiffres.
+Ces chiffres sont à lire avec prudence : la mesure est partielle, et nous avons aussi lancé beaucoup moins d'agents depuis, ce qui explique l'essentiel de la baisse. 24 % est donc l'estimation haute ; à travail comparable, l'économie est d'environ 3 %. La qualité n'est pas encore comptée.
 
 ### Le TRS d'un token
 
@@ -123,7 +123,7 @@ Le programme calcule, l'IA explique, la personne décide.
 Pour essayer le verrou seul, depuis un dépôt git : `python3 /chemin/vers/lean-token/atelier/une-tache.py installe`.
 
 ## Ce qu'on n'a pas prouvé
-- **Le gain.** Les premiers chiffres donnés plus haut couvrent 16 heures sur un seul ordinateur. C'est une tendance, pas une preuve. Les suivants seront ajoutés, bons ou mauvais.
+- **Le gain.** Les premiers chiffres donnés plus haut couvrent 16 heures d'une mesure partielle. C'est une tendance, pas une preuve. Les suivants seront ajoutés, bons ou mauvais.
 - **Ailleurs que chez nous.** Un projet principal, une seule équipe, pas de groupe témoin.
 - **La qualité sur de vraies données.** Les calculs retrouvent des exemples publiés, mais le skill n'a pas encore servi en atelier.
 

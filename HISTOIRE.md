@@ -44,7 +44,7 @@ La deuxième phrase est déjà un programme. On l'a donc écrit.
   <img src="images/agents-fr-clair.svg" alt="Du 22 au 26 décembre, les agents lancés par jour passent de 166 à 82, et le coût moyen d’un agent monte de 0,9 à 4,1 millions d’unités pondérées" width="100%">
 </picture>
 
-| Une semaine, deux machines | Portable | Fixe |
+| Une semaine | Relevé 1 | Relevé 2 |
 |---|---|---|
 | Contexte, chargé ou relu | 81 % | 85 % |
 | Écriture | 19 % | 15 % |

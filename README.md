@@ -29,7 +29,7 @@ Before buying a second machine, a good factory checks how well the first one is 
   <img src="images/usine-en-clair.svg" alt="Before, over 7 days: 25% of the cost paid twice. Since, over the first 16 hours: under 1%" width="100%">
 </picture>
 
-**First numbers, still rough**, from one of our two computers (27 December 2026):
+**First numbers, still rough** (27 December 2026):
 
 | | Before, 7 days | Since, first 16 hours |
 |---|---|---|
@@ -37,7 +37,7 @@ Before buying a second machine, a good factory checks how well the first one is 
 | Time spent waiting | 25% | close to 0% |
 | Tokens saved (estimate) | | 3 to 24% |
 
-Read these numbers with caution. Before, agents accounted for two thirds of the cost on this computer; since then, we have launched almost none. That explains most of the drop, so 24% is the high estimate. Comparing like with like, the saving is about 3%. The second computer is not counted yet, and quality is not included.
+Read these numbers with caution: the count is partial, and we have also launched far fewer agents since, which explains most of the drop. So 24% is the high estimate; comparing like with like, the saving is about 3%. Quality is not included yet.
 
 ### The OEE of a token
 
@@ -123,7 +123,7 @@ The program calculates, the AI explains, the person decides.
 To try the lock on its own, from inside a git repository: `python3 /path/to/lean-token/atelier/une-tache.py installe`.
 
 ## What we have not proven
-- **The gain.** The first numbers above cover 16 hours on one computer. They show a trend, not proof. We will add the next ones, good or bad.
+- **The gain.** The first numbers above cover 16 hours of a partial count. They show a trend, not proof. We will add the next ones, good or bad.
 - **Anywhere but here.** One main project, one team, no control group.
 - **Quality on real data.** The calculations match published examples, but the skill has not been used on a shop floor yet.
 

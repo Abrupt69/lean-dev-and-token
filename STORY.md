@@ -44,7 +44,7 @@ The second one is already a program. So we wrote it.
   <img src="images/agents-en-clair.svg" alt="From 22 to 26 December, agents launched per day fall from 166 to 82, while the average cost of an agent rises from 0.9 to 4.1 million weighted units" width="100%">
 </picture>
 
-| One week, two machines | Laptop | Desktop |
+| One week | Count 1 | Count 2 |
 |---|---|---|
 | Context, loaded or reread | 81% | 85% |
 | Writing | 19% | 15% |
