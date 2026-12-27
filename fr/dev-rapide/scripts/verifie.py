@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""verifie.py : contrôle les cinq outils sur de petits projets fabriqués pour l'occasion (une minute environ).
+"""verifie.py : contrôle les six outils sur de petits projets fabriqués pour l'occasion (une minute environ).
 
   verifie.py                      tout ; code 0 si tout est bon
-  verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps)
+  verifie.py deja-bon plusieurs   seulement ces outils (deja-bon, file-places, plusieurs, avant-apres, ou-passe-le-temps, cout-par-tache)
 
 À lancer après avoir touché un outil, ou sur une nouvelle machine. Chaque ligne est un défaut déjà vu ou redouté.
 Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très courtes peuvent échouer sur une machine surchargée.
@@ -11,7 +11,7 @@ Tout se passe dans un dossier temporaire, effacé à la fin. Les durées très c
 import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 
 ICI = os.path.dirname(os.path.abspath(__file__)); bons = rates = sautes = 0; T = ENV = ""
-OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps"); ADMIN = os.geteuid() == 0
+OUTILS = ("deja-bon", "file-places", "plusieurs", "avant-apres", "ou-passe-le-temps", "cout-par-tache"); ADMIN = os.geteuid() == 0
 UNIQUE = os.getpid() % 100000                                 # « sleep 30.12345 » : reconnaître NOS programmes, pas ceux du voisin
 
 
@@ -288,6 +288,21 @@ def essaie_ou_passe_le_temps():
     n = lambda *l: ecrit("d.tsv", "".join(f"{100*i}\t{x}\n" for i, x in enumerate(l))); n("60.00\t0\tcalcul=0.10\tpython3 file-places.py -- npm test", "60.00\t143\tcalcul=0.10\tnpm test", "60.00\t124\tcalcul=0.10\ttimeout 60 npm test", "4.90\t0\tcalcul=0.00\tcourt", "60.00\t0\tcalcul=15.00\tquart", "60.00\t0\tcalcul=300.00\tdix coeurs")
     c, s = temps("d.tsv"); ok("temps : file, commande coupée, courte, ou qui calcule : pas d'alerte, et c'est dit", c == 0 and "dort ou attend" not in s and "pas jugées : 3 " in s, s)
     n("60.00\t0\tnpm test", "60.00\t0\tcalcul=14.90\tpresque rien"); c, s = temps("d.tsv"); ok("temps : ancienne note lue sans alerte, à côté d'une nouvelle signalée", c == 0 and "2.0 min cumulées" in s and "dort ou attend, 1 commande(s), 60.0 s" in s and "] npm test" in s and "calcul=" not in s, s)
+
+
+def essaie_cout_par_tache():
+    from datetime import datetime
+    L = []; cout = lambda *a: o("cout-par-tache", "t.jsonl", *a); iso = lambda x: datetime.fromtimestamp(datetime.fromisoformat("2026-01-01 " + x).timestamp()).astimezone().isoformat()
+    def rep(x, n, m): L.append({"type": "assistant", "timestamp": iso(x), "message": {"id": n, "usage": {"input_tokens": m * 10**6, "output_tokens": 0}}})
+    def taches(*l): ecrit("t.jsonl", "".join(json.dumps(dict(zip(("nom", "debut", "fin"), (n, "2026-01-01 " + d, "2026-01-01 " + f)), **k)) + "\n" for n, d, f, k in l))
+    rep("10:05:00", "a", 4); rep("10:05:01", "a", 4); rep("10:25:00", "b", 2); rep("10:35:00", "u", 1); rep("10:50:00", "h", 9); rep("11:05:00", "c", 3); rep("08:00:00", "vieux", 50)
+    ecrit("cpt/s.jsonl", "\n".join(map(json.dumps, L)) + "\n\"usage\" cassée\n"); j = lambda *a: json.loads(cout("cpt", "--json", *a)[1])
+    A, B, U, C = ("A", "10:00", "10:10", {}), ("B", "10:20", "10:40", {}), ("U", "10:30", "10:36", {}), ("C", "11:00", "11:10", {}); taches(A, B, U, C); d = j()
+    ok("coût : réponse en double comptée une fois, hors tâche à part, vieille ignorée", (d["total"], d["entre_les_taches"], d["cout_reel"]) == (10, 9, 2.5), d)
+    c, s = cout("cpt"); ok("coût : l'urgence n'est pas comptée à la tâche en pause", "2.00 M  B" in s and "1.00 M  U" in s, s)
+    d = j("--reprise", "C=A"); ok("coût : une tâche reprise ne compte plus comme bonne, son coût reste", (d["total"], d["restees_bonnes"], d["cout_reel"]) == (10, 3, 3.33), d)
+    taches(A, ("B", "10:20", "10:40", {"abandon": "raté"}), C); d = j(); ok("coût : un abandon coûte et ne compte pas", (d["total"], d["restees_bonnes"], d["cout_reel"]) == (10, 2, 5), d)
+    r = [cout("cpt", "--reprise", "C=Z")[0], cout("absent")[0]]; taches(("X", "12:00", "12:10", {})); r.append(cout("cpt")[0]); taches(A, A); r.append(cout("cpt")[0]); ok("coût : reprise inconnue, dossier absent, aucun token, nom en double : code 2", r == [2, 2, 2, 2], r)
 
 
 if __name__ == "__main__":

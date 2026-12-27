@@ -1,120 +1,173 @@
-# dev-rapide
+# From fog to method
 
-*[Français](LISEZMOI.md)* · **[The proof: what we checked, how, and what failed](PROOF.md)**
+*[Français](LISEZMOI.md)*
 
-A skill for [Claude Code](https://code.claude.com/docs) that shortens the "change, test, repeat" loop without checking anything less. The name means "fast dev" in French. It comes from a large cube-based Godot game where the agents spent their time waiting.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/fil-en-sombre.svg">
+  <img src="images/fil-en-clair.svg" alt="A tangled line becomes a straight line with seven steps: queue, snapshot, before, change, after, enter, done" width="100%">
+</picture>
 
-## What it does
-- **Measure** where the time goes before touching anything.
-- **Choose** what to fix from the measurement: slow startup, tests replayed for nothing, everything loaded to test one thing, one test at a time, idle waiting, the full suite after every small edit.
-- **Prove** the gain: alternating runs, same result, and a fault put back on purpose that must be caught.
-- **Stop** when there is nothing left to gain, and say so.
+For one week, one person built a video game with two AIs. It moved fast. Then every step cost more than the last, and one version never ended.
 
-## Who it is for
-- Game developers, mostly on Godot 4.7: four sheets (startup, graphics, crowds and physics, tests) and one sheet on modelling from rough shapes to details.
-- Other projects: the method and the general scripts depend on no engine. We have only tried them on a game and on small projects made for the purpose.
+This page tells what we saw, what we measured, and the method that came out of it. The method is packed as a skill for [Claude Code](https://code.claude.com/docs), with its tools. **We do not know yet how much it saves:** the "after" figures will be added here, good or bad.
 
-## Install
+[The story](#the-story) · [The figures](#what-the-figures-said) · [The method](#the-method) · [Install the skill](#install-the-skill)
+
+## In thirty seconds
+- **About 85% of our cost was context, loaded or reread.** Only 15% was writing.
+- **An agent cost 4.3 times more after five days**, while we launched half as many.
+- Making the tests faster worked, and the total still went up.
+- The cause we settled on was not the model. **Nothing stopped us from starting something new before finishing.**
+- So we turned our rules into programs: a queue, a lock, tests before and after, a way back.
+
+## The story
+
+**1. The fog, days 1 and 2.** No plan. We try, look, throw away. It costs little, and it is the right way to find a direction. The mistake would be to stay there.
+
+**2. Everything at once, days 3 and 4.** Several agents work in parallel, the project swells, new features pile up on old ones. The human in charge feels it first:
+
+> "Let's stop everything and take stock. It's going in all directions, isn't it?"
+
+We took stock. We set no limit. The next day, faced with a nine-hour computation, he asks: "Couldn't we have put a rule there instead?" That sentence holds the whole method, but we had not seen it yet.
+
+**3. We speed up the wrong thing, day 5.** Tests are slow, so we make them faster, up to 15 times. [The gains are real](TOOLS.md). Yet the daily bill keeps rising. We had improved one machine in the workshop, not the workshop.
+
+**4. The same defect, twice, days 6 and 7.** In the game, some characters spin on the spot. The fix exists. But a second copy of the project never received it, so the defect comes back on screen. A fix only exists if it is everywhere the defect can appear.
+
+**5. We finally measure, night of day 7.** We split the bill for the first time. Most of it is not work, it is rereading. And the version in progress has no reason to end: each new idea goes in, and each addition replays its tests.
+
+**6. The click.** The human sums it up:
+
+> "One task starts, one task ends. We see that it works, we move on to the next."
+
+> "If not, we go back, and so on."
+
+The second one is already a program. So we wrote it.
+
+## What the figures said
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/agents-en-sombre.svg">
+  <img src="images/agents-en-clair.svg" alt="From 22 to 26 December, agents launched per day fall from 166 to 82, while the average cost of an agent rises from 1.1 to 4.7 million weighted units" width="100%">
+</picture>
+
+| One week, two machines | Laptop | Desktop |
+|---|---|---|
+| Context, loaded or reread | 84% | 87% |
+| Writing | 16% | 13% |
+| Share of the cost due to agents | 64% | 80% |
+| Agents launched | 308 | 370 |
+
+A "weighted unit" is one token read without cache. Written to cache counts 1.25, reread from cache 0.1, written by the model 5. These ratios are assumed, not taken from an invoice.
+
+We do not know why each agent became more expensive. A bigger project, longer missions, more tests to read: we cannot tell them apart.
+
+## Five whys
+
+| Why? | Because |
+|---|---|
+| Why did the version never end? | Its tests kept restarting. |
+| Why did they restart? | The content changed while they ran. |
+| Why did it change? | Every new request went into the open version. |
+| Why did it go there? | Nothing separated this version from the next one. |
+| Why was nothing separating them? | The rule was spoken. No program enforced it. |
+
+The AI has its share of the blame: it accepted each addition, and never answered "that's for the next version".
+
+## The method
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/methode-en-sombre.svg">
+  <img src="images/methode-en-clair.svg" alt="Seven steps: queue, snapshot, tests before, change in a copy, tests after, enter as one block, done. A failure leads to a second attempt, then back to the queue" width="100%">
+</picture>
+
+Three rules hold it together.
+1. **One open task.** What changes the project goes one after the other. What only reads it can run in parallel.
+2. **Compare, before and after.** Old failures are known, so a new one stands out.
+3. **Two attempts, then back.** We never repair on top of a repair.
+
+### Tests in a cascade
+From the quickest to the longest, stopping at the first failure: it parses, what we did works, what is linked to it works, the essentials work, then everything else in the background.
+
+### Who does what
+
+| Who | For what |
+|---|---|
+| The program | Count, compare, queue, lock, say yes or no |
+| The AI | Understand, find the cause, write the fix and the program |
+| The human | Direction, taste, priority, risk, "it's good" |
+
+**If it can be written with "if" and "else", it is for the program.**
+
+## The idea behind it: a lean for tokens
+Lean manufacturing hunts for waste. Its words fit an AI project surprisingly well.
+
+| In the factory | Here |
+|---|---|
+| Stock | Versions left open, work ready but not delivered |
+| Relearning | Each agent rereads the project |
+| Rework | The same defect fixed twice |
+| Waiting | An agent in front of a test |
+| Andon, the alarm cord | An alarm on spending |
+| Poka-yoke, the mistake-proof part | A lock that refuses a second task |
+
+A token is not waste in itself. **Waste is the token that changes neither the decision, nor the quality, nor what we keep for next time.** A check that avoids rework is worth its price.
+
+There are three places to look:
+- **the engine:** what does a token cost?
+- **the agent:** is this token useful?
+- **the workshop:** should this task have started at all?
+
+A very thrifty agent still wastes everything if it does work already done elsewhere. This is why we start with the workshop, and why we count this way:
+
+> **real cost = (first attempt + rework + checks) ÷ tasks that stayed good**
+
+## What we have not proven
+- **The savings.** The method is a few hours old on this page's date, 27 December 2026.
+- **Our main bet:** at equal quality, limiting open tasks saves more than shortening the AI's answers. If the figures say otherwise, we will write it.
+- One project, one week, no control group. The AI that wrote this page also took part in the work.
+
+| To be filled in | Before | Goal | After |
+|---|---|---|---|
+| Agents over seven days | 678 * | under 340 | |
+| Cost over seven days, millions of units | 2,430 * | under 1,215 | |
+| Real cost per task that stayed good | not measured | falling | |
+| Blocking regressions after delivery | not counted | 0 | |
+
+\* Over a little more than six days.
+
+## We are not the first
+- [Lean AI](https://github.com/Coinupbtc/lean-ai), by a quality engineer, measures lean wastes in an agent's token stream.
+- [How Do AI Agents Waste Your Money?](https://arxiv.org/abs/2611.07238) removes 41 to 46% of the reasoning while largely keeping the results.
+- [How Do AI Agents Spend Your Money?](https://arxiv.org/abs/2604.22750) shows that spending more does not guarantee better.
+- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161) cuts tool-output tokens by 38.4% and sees the bill rise by 6.8%.
+
+We read the abstracts of the three papers, not the full texts. What we add is a dated case: causes in the organisation, a measured cost, and programs that enforce the rules.
+
+## Install the skill
 Download this repository, open a terminal in its folder, then:
 ```bash
 mkdir -p ~/.claude/skills
 cp -r en/dev-rapide ~/.claude/skills/
 python3 ~/.claude/skills/dev-rapide/scripts/verifie.py
 ```
-The third line checks the tools on your machine, in about a minute. The French version is in `fr/dev-rapide`: pick one or the other, they share the same name. The scripts print their messages in French in both.
+The third line checks the tools on your machine, in about a minute. Then, in Claude Code: `/dev-rapide` ("fast dev" in French), or simply "the tests take too long". The French version is in `fr/dev-rapide`: pick one. The scripts print in French in both.
 
-Then, in Claude Code: `/dev-rapide`, or simply "the tests take too long".
+To try the lock on its own, from inside a git repository:
+```bash
+python3 /path/to/dev-opti/atelier/une-tache.py installe
+```
 
-## The tools
-They also work without Claude, from `en/dev-rapide/scripts/`. Python 3.8 or later, on Linux. `--help` lists the options, in French.
+It works without a game: the method and the general scripts depend on no engine. Python 3.8 or later. Tried on Linux only.
 
-| Tool | What it does | Example |
-|---|---|---|
-| `ou-passe-le-temps.py` | Where the time goes, from agent transcripts or a list of durations | `python3 ou-passe-le-temps.py TRANSCRIPT_FOLDER --depuis 24` |
-| `deja-bon.py` | Skips a passed test when nothing it depends on has changed | `python3 deja-bon.py maths --dep src --attendu DONE -- python3 tests/maths.py` |
-| `file-places.py` | A queue with several slots, based on free memory | `python3 file-places.py --places 2 --duree 60 -- python3 tests/maths.py` |
-| `plusieurs.py` | Several tests at once, with a correct exit code | `python3 plusieurs.py -j 3 --attendu DONE -- "python3 tests/a.py" "python3 tests/b.py"` |
-| `avant-apres.py` | Says whether the speedup is real and the result unchanged | `python3 avant-apres.py --avant "python3 old.py" --apres "python3 new.py" --sortie-identique` |
-| `verifie.py` | Checks the five tools above | `python3 verifie.py` |
-| `atelier-objet.py` | Draws a cube-based object from four angles, without a game engine. Needs NumPy and Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |
-
-For Godot, in `scripts/godot/`. Tried with 4.7.2, headless.
-
-| Tool | What it does | Example |
-|---|---|---|
-| `profil.py` | The most expensive GDScript function, and what caused the worst frame | `python3 profil.py -- timeout 60 godot --headless --path PROJECT --quit-after 1200` |
-| `duree_scripts.gd` | Script compile time, and which scripts are broken | `godot --headless --path PROJECT -s /path/duree_scripts.gd -- res://main.gd` |
-| `banc_jolt.gd` | The cost of physics alone | `godot --headless --fixed-fps 60 --path PROJECT -s /path/banc_jolt.gd -- corps=30` |
-| `mesure_images.gd` | Median, 99% and worst frame | `var r = await meter.releve(10.0, "street")` |
-| `profil_essai.gd` | Reduced rendering for tests | `ProfilEssai.pose(get_viewport(), environment, sun)` |
-| `maillage_ombre.gd` | Shadow mesh for models built by code | `MaillageOmbre.pose(mesh)` |
-| `maillage_ombre_controle.gd` | Checks the previous one | `godot --headless --path PROJECT -s res://maillage_ombre_controle.gd` |
-
-## Update, 2026-12-26: what it gave in real work
-Two days of development after adopting the skill, on the same game. Read by `ou-passe-le-temps.py` in **290 agent logs**: 169 before, 121 after.
-
-| | Before | After | Difference |
-|---|---|---|---|
-| Average length of a test, queue included | 81 s | 55 s | **32% less** |
-| Share of time spent in tests | 44% | 21% | **halved** |
-| Number of tests run | 2,978 | 3,131 | we did not check less |
-| Hours of tests | 67.0 h | 47.8 h | 19 h less, for 153 more tests |
-| Share of time waiting and doing nothing | 24% | 25% | **no gain** |
-| Median test | 3.3 s | 6.6 s | **longer** |
-
-At the old average, the 3,131 tests would have taken 70 h instead of 48: about **22 h of tests avoided, summed over all agents** (they work in parallel: this is not 22 h on the clock).
-
-This is not a controlled experiment: the work was not the same before and after. Waiting did not move at all: that is the next thing to fix.
-
-**Four new methods**
-
-| Method | Before | After | Evidence |
-|---|---|---|---|
-| Mark instead of exploring, all the roofs of a district | about 2 h 14 | 143 s | before extrapolated, after measured once |
-| Change a script in the open game, from one machine to another | close, reopen (28 s until the player stands), walk back | 13 s, without moving | one run of each |
-| Tune a movement on a small piece of the real scenery | one picture, one case | 90 cases and 5 settings in 50 s | measured, no figure for "before" |
-| One scene filmed by six cameras at once | six renders | one 3-minute render | gain not measured |
-
-And a box inside the game: the player types what is wrong, the agent receives the sentence with a picture of the view, fixes it, and the game changes before their eyes. All in [en-direct.md](en/dev-rapide/references/en-direct.md).
-
-## Our before / after, test by test
-Measured by us on 24 December 2026, on a Godot 4.7.2 game that loads a whole city. Laptop: 6 cores, mid-range mobile graphics card. Desktop: 4 cores, fast desktop graphics card. Median of three runs unless stated. Each figure was measured by its author on their own part, before everything was merged. The full report will come at the end of the game's development.
-
-| What | Before | After | Machine |
-|---|---|---|---|
-| Opening the city for a headless test, geometry kept on disk | 13.2 s | 3.2 s | laptop |
-| Same, loading only a piece of the city without what only the eye needs | 14.3 s | 0.96 s | laptop |
-| The shortest player test: whole city, then empty arena | 16.4 s | 3.3 s | laptop |
-| Three city tests: three openings, then a single lighter one | 62.7 s | 11.1 s | desktop |
-| 13 everyday game tests, sum of their durations, three at a time on both sides (one run) | 298 s | 173 s | laptop |
-| A door test bench, village then empty arena: **no gain** | 13.9 s | 14.0 s | laptop |
-
-These are test durations, not frames per second: we did not measure how smooth the game is on screen. Your numbers will differ. The full story, failures included, is in [EXPERIENCE.en.md](EXPERIENCE.en.md).
-
-## Limits
-- Tried on Linux only. macOS: not tried. Windows: use WSL.
-- The Godot sheets target 4.7. Version 4.8 came out on 10 December 2026: nothing has been checked against it.
-- `profil.py` reads an internal protocol of Godot 4.7.2. It may break with the next version.
-- Several graphics leads have no gain measured by us. The sheets say so each time.
-- `ou-passe-le-temps.py` sorts commands by keywords, so it is approximate. Its output shows commands: read it before sharing it.
-- A lighter test does not see everything. The full test, in the real game, is still required before shipping.
-
-In the sheets, **measured** means by us, **documented** means in official documentation, **reported** means said by someone else.
-
-## Sources
-Nothing is copied: ideas are redone our own way and each sheet names its pages. Licences and latest versions read in the repositories on 24 December 2026.
-
-| Source | What we took from it | Licence | Version |
-|---|---|---|---|
-| [Godot](https://github.com/godotengine/godot) | Reading the engine code | MIT | 4.7.2, used for our tests; latest: 4.8 |
-| [Godot documentation](https://docs.godotengine.org/en/4.7/) | Settings, limits, advice | CC BY 3.0 | 4.7 |
-| [godot-benchmarks](https://github.com/godotengine/godot-benchmarks) | Tracking measurements over time | MIT | no published release |
-| [gdharness](https://github.com/Aureliolo/gdharness) | Long tests first, a kept-open game replaced when it slows down | MIT | 1.4.60 |
-| [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Headless tests | Apache-2.0 | 3.1.0 |
-| [Hill-Climb](https://github.com/Bil0000/Hill-Climb) | Keep a step only if the measurement is better | MIT | 1.1.0 |
-| [Google Benchmark](https://github.com/google/benchmark) | Interleaving runs to reduce variance | Apache-2.0 | 1.10.0 |
-| [Godot Jolt](https://github.com/godot-jolt/godot-jolt) | A user report on bodies with many shapes | MIT | 0.16.0 |
-| [Unreal Engine documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine), [80 Level](https://80.lv/articles/building-weapons-and-props-for-games), [GDC Vault](https://www.gdcvault.com/play/1022141/) | Blockout before details; large crowds | all rights reserved, only cited | pages read on 24 December 2026 |
+## Read more
+| Page | What is in it |
+|---|---|
+| [The tools](TOOLS.md) | Every script, our before / after test by test, limits, sources |
+| [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
+| [The proof](PROOF.md) | What we checked and how |
+| [Who does what](en/dev-rapide/references/qui-fait-quoi.md) | Handing a repeated task to a program |
+| [Large projects](en/dev-rapide/references/gros-projets.md) | Small closed versions, cascading tests |
 
 ## Licence
 [MIT](LICENSE).

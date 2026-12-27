@@ -1,120 +1,173 @@
-# dev-rapide
+# Du brouillard à la méthode
 
-*[English](README.md)* · **[Les preuves : ce qu'on a vérifié, comment, et ce qui a raté](PREUVES.md)**
+*[English](README.md)*
 
-Un skill pour [Claude Code](https://code.claude.com/docs) qui raccourcit la boucle « je modifie, j'essaie, je recommence », sans rien contrôler de moins. Il vient d'un gros jeu Godot en cubes, où les agents passaient leur temps à attendre.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/fil-fr-sombre.svg">
+  <img src="images/fil-fr-clair.svg" alt="Un trait emmêlé devient une ligne droite avec sept étapes : file, photo, avant, modifier, après, entrée, fini" width="100%">
+</picture>
 
-## À quoi ça sert
-- **Mesurer** où part le temps avant de toucher à quoi que ce soit.
-- **Choisir** quoi corriger selon la mesure : démarrage trop long, essais rejoués pour rien, tout chargé pour tester une chose, un seul essai à la fois, attente sans rien faire, série complète après chaque retouche.
-- **Prouver** le gain : passages alternés, même résultat, une faute remise exprès qui doit être vue.
-- **S'arrêter** quand il n'y a plus rien à gagner, et le dire.
+Pendant une semaine, une personne a construit un jeu vidéo avec deux IA. Ça allait vite. Puis chaque pas a coûté plus cher que le précédent, et une version n'a plus voulu finir.
 
-## Pour qui
-- Les développeurs de jeux, surtout avec Godot 4.7 : quatre fiches (ouverture, graphismes, foule et physique, essais) et une fiche pour modéliser du grossier vers le détail.
-- Les autres projets : la méthode et les scripts généraux ne dépendent d'aucun moteur. Nous ne les avons éprouvés que sur du jeu et sur de petits projets fabriqués exprès.
+Cette page raconte ce qu'on a vu, ce qu'on a mesuré, et la méthode qui en est sortie. Elle est rangée dans un skill pour [Claude Code](https://code.claude.com/docs), avec ses outils. **On ne sait pas encore combien elle fait gagner :** les chiffres d'après seront ajoutés ici, bons ou mauvais.
 
-## Installer
-Télécharger ce dépôt, ouvrir un terminal dans son dossier, puis :
+[L'histoire](#lhistoire) · [Les chiffres](#ce-que-les-chiffres-ont-dit) · [La méthode](#la-méthode) · [Installer le skill](#installer-le-skill)
+
+## En trente secondes
+- **Environ 85 % de notre coût, c'était du contexte chargé ou relu.** L'écriture n'en faisait que 15 %.
+- **Un agent coûtait 4,3 fois plus cher au bout de cinq jours**, alors qu'on en lançait deux fois moins.
+- Accélérer les essais a marché, et le total a continué de monter.
+- La cause retenue n'était pas le modèle. **Rien ne nous empêchait de commencer autre chose avant d'avoir fini.**
+- On a donc transformé nos règles en programmes : une file, un verrou, des essais avant et après, un retour en arrière.
+
+## L'histoire
+
+**1. Le brouillard, jours 1 et 2.** Pas de plan. On essaie, on regarde, on jette. Ça coûte peu, et c'est la bonne façon de trouver une direction. L'erreur serait d'y rester.
+
+**2. Tout en même temps, jours 3 et 4.** Plusieurs agents travaillent en parallèle, le projet gonfle, le neuf s'empile sur l'ancien. L'humain le sent le premier :
+
+> « Viens on arrête tout, on fait un point après, ça part dans tous les sens un peu, non ? »
+
+On a fait le point. On n'a pas posé de limite. Le lendemain, devant un calcul de neuf heures, il demande : « On pouvait pas mettre une règle à la place ? » Toute la méthode tient dans cette phrase, mais on ne l'avait pas encore vue.
+
+**3. On accélère le mauvais endroit, jour 5.** Les essais sont lents, alors on les accélère, jusqu'à 15 fois. [Les gains sont réels](OUTILS.md). Pourtant, la dépense du jour continue de monter. On avait amélioré une machine de l'atelier, pas l'atelier.
+
+**4. Le même défaut, deux fois, jours 6 et 7.** Dans le jeu, des personnages tournent sur eux-mêmes. La correction existe. Mais une deuxième copie du projet ne l'a jamais reçue, et le défaut revient à l'écran. Une correction n'existe que si elle est partout où le défaut peut apparaître.
+
+**5. On mesure enfin, nuit du jour 7.** On découpe la dépense pour la première fois. Le plus gros n'est pas du travail, c'est de la relecture. Et la version en cours n'a aucune raison de finir : chaque idée y entre, et chaque ajout relance ses essais.
+
+**6. Le déclic.** L'humain résume :
+
+> « Une tâche commence, une tâche finit. On voit qu'elle fonctionne, on passe à l'autre. »
+
+> « If, non, on revient en arrière, et ainsi de suite. »
+
+La deuxième phrase est déjà un programme. On l'a donc écrit.
+
+## Ce que les chiffres ont dit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/agents-fr-sombre.svg">
+  <img src="images/agents-fr-clair.svg" alt="Du 22 au 26 décembre, les agents lancés par jour passent de 166 à 82, et le coût moyen d’un agent monte de 1,1 à 4,7 millions d’unités pondérées" width="100%">
+</picture>
+
+| Une semaine, deux machines | Portable | Fixe |
+|---|---|---|
+| Contexte, chargé ou relu | 84 % | 87 % |
+| Écriture | 16 % | 13 % |
+| Part du coût due aux agents | 64 % | 80 % |
+| Agents lancés | 308 | 370 |
+
+Une « unité pondérée » vaut un token lu sans cache. Un token mis en cache compte 1,25, relu du cache 0,1, écrit par le modèle 5. Ces rapports sont supposés, ils ne viennent pas d'une facture.
+
+On ne sait pas pourquoi chaque agent est devenu plus cher. Un projet plus gros, des missions plus longues, plus d'essais à lire : on ne peut pas les départager.
+
+## Les cinq pourquoi
+
+| Pourquoi ? | Parce que |
+|---|---|
+| Pourquoi la version ne finissait-elle pas ? | Ses essais recommençaient sans cesse. |
+| Pourquoi recommençaient-ils ? | Le contenu changeait pendant qu'ils tournaient. |
+| Pourquoi changeait-il ? | Chaque demande entrait dans la version ouverte. |
+| Pourquoi y entrait-elle ? | Rien ne séparait cette version de la suivante. |
+| Pourquoi rien ne les séparait ? | La règle était dite. Aucun programme ne la faisait respecter. |
+
+L'IA a sa part : elle a accepté chaque ajout, sans jamais répondre « ça, c'est pour la version d'après ».
+
+## La méthode
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/methode-fr-sombre.svg">
+  <img src="images/methode-fr-clair.svg" alt="Sept étapes : file, photo, essais avant, modification dans une copie, essais après, entrée d’un seul bloc, fini. Un raté mène à une deuxième tentative, puis au retour dans la file" width="100%">
+</picture>
+
+Trois règles la font tenir.
+1. **Une seule tâche ouverte.** Ce qui change le projet passe l'un après l'autre. Ce qui le lit seulement peut avancer en parallèle.
+2. **Comparer avant et après.** Les anciens ratés sont connus, donc un nouveau se voit.
+3. **Deux tentatives, puis retour.** On ne répare jamais par-dessus une réparation.
+
+### Les essais en cascade
+Du plus rapide au plus long, avec arrêt au premier raté : ça se lit, ce qu'on a fait marche, ce qui y est relié marche, l'essentiel marche, puis tout le reste derrière.
+
+### Qui fait quoi
+
+| Qui | Pour quoi |
+|---|---|
+| Le programme | Compter, comparer, ranger la file, tenir le verrou, dire oui ou non |
+| L'IA | Comprendre, trouver la cause, écrire la correction et le programme |
+| L'humain | La direction, le goût, la priorité, le risque, le « c'est bon » |
+
+**Si ça s'écrit avec des « si » et des « sinon », c'est pour le programme.**
+
+## L'idée derrière : un lean du token
+Le lean, né dans les usines, fait la chasse au gaspillage. Ses mots collent étonnamment bien à un projet mené avec des IA.
+
+| À l'usine | Ici |
+|---|---|
+| Le stock | Des versions ouvertes, du travail prêt mais pas livré |
+| Le réapprentissage | Chaque agent relit le projet |
+| La reprise | Le même défaut corrigé deux fois |
+| L'attente | Un agent devant un essai |
+| L'andon, le cordon d'alarme | Une alarme sur la dépense |
+| Le poka-yoke, la pièce anti-erreur | Un verrou qui refuse une deuxième tâche |
+
+Un token n'est pas un gaspillage en soi. **Le gaspillage, c'est le token qui ne change ni la décision, ni la qualité, ni ce qu'on garde pour la suite.** Un contrôle qui évite une reprise vaut son prix.
+
+On peut chercher à trois endroits :
+- **le moteur :** combien coûte un token ?
+- **l'agent :** ce token est-il utile ?
+- **l'atelier :** cette tâche devait-elle seulement commencer ?
+
+Un agent très économe gaspille tout s'il refait un travail déjà fait ailleurs. C'est pour ça qu'on commence par l'atelier, et qu'on compte ainsi :
+
+> **coût réel = (premier essai + reprises + contrôles) ÷ tâches restées bonnes**
+
+## Ce qu'on n'a pas prouvé
+- **Le gain.** À la date de cette page, le 27 décembre 2026, la méthode a quelques heures.
+- **Notre pari :** à qualité égale, limiter les tâches ouvertes économise plus que raccourcir les réponses de l'IA. Si les chiffres disent le contraire, on l'écrira.
+- Un seul projet, une semaine, pas de groupe témoin. L'IA qui a rédigé cette page a aussi participé au travail.
+
+| À remplir | Avant | But | Après |
+|---|---|---|---|
+| Agents en sept jours | 678 * | moins de 340 | |
+| Coût en sept jours, millions d'unités | 2 430 * | moins de 1 215 | |
+| Coût réel par tâche restée bonne | pas mesuré | en baisse | |
+| Régressions bloquantes après livraison | pas comptées | 0 | |
+
+\* Sur un peu plus de six jours.
+
+## On n'est pas les premiers
+- [Lean AI](https://github.com/Coinupbtc/lean-ai), par un ingénieur qualité, mesure les gaspillages du lean dans les tokens d'un agent.
+- [How Do AI Agents Waste Your Money?](https://arxiv.org/abs/2611.07238) retire 41 à 46 % du raisonnement en gardant en grande partie les résultats.
+- [How Do AI Agents Spend Your Money?](https://arxiv.org/abs/2604.22750) montre que dépenser plus ne garantit pas mieux.
+- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161) coupe 38,4 % des tokens venant des outils et voit la facture monter de 6,8 %.
+
+On a lu les résumés des trois études, pas les textes entiers. Ce qu'on ajoute, c'est un cas daté : des causes dans l'organisation, un coût mesuré, et des programmes qui font respecter les règles.
+
+## Installer le skill
+Téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :
 ```bash
 mkdir -p ~/.claude/skills
 cp -r fr/dev-rapide ~/.claude/skills/
 python3 ~/.claude/skills/dev-rapide/scripts/verifie.py
 ```
-La troisième ligne contrôle les outils sur votre machine, en une minute environ. La version anglaise est dans `en/dev-rapide` : prendre l'une ou l'autre, elles portent le même nom. Les scripts affichent leurs messages en français dans les deux.
+La troisième ligne contrôle les outils sur votre machine, en une minute environ. Ensuite, dans Claude Code : `/dev-rapide`, ou simplement « les tests sont trop longs ». La version anglaise est dans `en/dev-rapide` : prenez l'une ou l'autre.
 
-Ensuite, dans Claude Code : `/dev-rapide`, ou simplement « les essais sont trop longs ».
+Pour essayer le verrou seul, depuis un dépôt git :
+```bash
+python3 /chemin/vers/dev-opti/atelier/une-tache.py installe
+```
 
-## Les outils
-Ils marchent aussi sans Claude, depuis `fr/dev-rapide/scripts/`. Python 3.8 ou plus, sous Linux. `--help` donne les options.
+Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent d'aucun moteur. Python 3.8 ou plus. Essayé sous Linux seulement.
 
-| Outil | À quoi il sert | Exemple |
-|---|---|---|
-| `ou-passe-le-temps.py` | Où part le temps, d'après les transcriptions des agents ou une liste de durées | `python3 ou-passe-le-temps.py DOSSIER_DE_TRANSCRIPTIONS --depuis 24` |
-| `deja-bon.py` | Ne rejoue pas un essai réussi dont rien n'a changé | `python3 deja-bon.py calcul --dep src --attendu FINI -- python3 essais/calcul.py` |
-| `file-places.py` | File d'attente à plusieurs places, selon la mémoire libre | `python3 file-places.py --places 2 --duree 60 -- python3 essais/calcul.py` |
-| `plusieurs.py` | Plusieurs essais à la fois, un code d'erreur juste | `python3 plusieurs.py -j 3 --attendu FINI -- "python3 essais/a.py" "python3 essais/b.py"` |
-| `avant-apres.py` | Dit si l'accélération est réelle et si le résultat est resté le même | `python3 avant-apres.py --avant "python3 ancien.py" --apres "python3 nouveau.py" --sortie-identique` |
-| `verifie.py` | Contrôle les cinq outils ci-dessus | `python3 verifie.py` |
-| `atelier-objet.py` | Dessine un objet en cubes sous quatre angles, sans moteur de jeu. Demande NumPy et Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |
-
-Pour Godot, dans `scripts/godot/`. Essayés avec la 4.7.2, sans image.
-
-| Outil | À quoi il sert | Exemple |
-|---|---|---|
-| `profil.py` | La fonction GDScript la plus chère, et ce qui a fait la pire image | `python3 profil.py -- timeout 60 godot --headless --path PROJET --quit-after 1200` |
-| `duree_scripts.gd` | Le temps de compilation des scripts, et ceux qui sont cassés | `godot --headless --path PROJET -s /chemin/duree_scripts.gd -- res://main.gd` |
-| `banc_jolt.gd` | Le coût de la physique seule | `godot --headless --fixed-fps 60 --path PROJET -s /chemin/banc_jolt.gd -- corps=30` |
-| `mesure_images.gd` | Médiane, 99 % et pire image | `var r = await mesure.releve(10.0, "rue")` |
-| `profil_essai.gd` | Image réduite pour les essais | `ProfilEssai.pose(get_viewport(), environnement, soleil)` |
-| `maillage_ombre.gd` | Maillage d'ombre pour les modèles faits par le code | `MaillageOmbre.pose(maille)` |
-| `maillage_ombre_controle.gd` | Contrôle le précédent | `godot --headless --path PROJET -s res://maillage_ombre_controle.gd` |
-
-## Mise à jour du 26/12/2026 : ce que ça a donné en vrai
-Deux jours de développement après l'adoption du skill, sur le même jeu. Relevé par `ou-passe-le-temps.py` dans **290 journaux d'agents** : 169 avant, 121 après.
-
-| | Avant | Après | Écart |
-|---|---|---|---|
-| Durée moyenne d'un essai, file comprise | 81 s | 55 s | **32 % de moins** |
-| Part du temps passée dans les essais | 44 % | 21 % | **deux fois moins** |
-| Nombre d'essais lancés | 2 978 | 3 131 | on n'a pas contrôlé moins |
-| Heures d'essais | 67,0 h | 47,8 h | 19 h de moins, pour 153 essais de plus |
-| Part du temps à attendre sans rien faire | 24 % | 25 % | **aucun gain** |
-| Essai médian | 3,3 s | 6,6 s | **plus long** |
-
-À la durée moyenne d'avant, les 3 131 essais auraient pris 70 h au lieu de 48 : environ **22 h d'essais évitées, cumulées sur tous les agents** (ils travaillent en parallèle : ce n'est pas 22 h à la montre).
-
-Ce n'est pas une expérience contrôlée : le travail n'était pas le même avant et après. L'attente, elle, n'a pas bougé : c'est le prochain chantier.
-
-**Quatre méthodes nouvelles**
-
-| Méthode | Avant | Après | Preuve |
-|---|---|---|---|
-| Marquer au lieu d'explorer, tous les toits d'un quartier | environ 2 h 14 | 143 s | avant extrapolé, après mesuré une fois |
-| Changer un script dans le jeu ouvert, d'une machine à l'autre | fermer, rouvrir (28 s jusqu'au joueur), revenir sur place | 13 s, sans quitter sa place | un passage de chaque |
-| Régler un geste sur un petit morceau du vrai décor | une photo, un cas | 90 cas et 5 réglages en 50 s | mesuré, pas de « avant » chiffré |
-| Une scène filmée par six caméras à la fois | six rendus | un rendu de 3 min | gain non mesuré |
-
-Et une boîte dans le jeu : le joueur écrit ce qui ne va pas, l'agent reçoit la phrase avec la photo de ce qu'il regarde, corrige, et le jeu change sous ses yeux. Tout est dans [en-direct.md](fr/dev-rapide/references/en-direct.md).
-
-## Notre avant / après, essai par essai
-Mesuré par nous, le 24/12/2026, sur un jeu Godot 4.7.2 qui charge toute une ville. Portable : 6 cœurs, carte graphique mobile de milieu de gamme. Fixe : 4 cœurs, carte de bureau rapide. Médiane de trois passages, sauf mention. Chaque chiffre a été mesuré par son auteur sur sa partie, avant de tout réunir. Le bilan complet viendra à la fin du développement du jeu.
-
-| Quoi | Avant | Après | Machine |
-|---|---|---|---|
-| Ouvrir la ville pour un essai sans image, volumes gardés sur disque | 13,2 s | 3,2 s | portable |
-| Même chose, en ne chargeant qu'un morceau de ville sans ce qui ne sert qu'à l'œil | 14,3 s | 0,96 s | portable |
-| Le plus court essai du joueur : ville entière, puis décor vide | 16,4 s | 3,3 s | portable |
-| Trois essais de la ville : trois ouvertures, puis une seule, allégée | 62,7 s | 11,1 s | fixe |
-| 13 essais courants du jeu, somme de leurs durées, trois à la fois des deux côtés (un passage) | 298 s | 173 s | portable |
-| Un banc d'essai de porte, village puis décor vide : **aucun gain** | 13,9 s | 14,0 s | portable |
-
-Ce sont des temps d'essai, pas des images par seconde : nous n'avons pas mesuré la fluidité du jeu à l'écran. Vos chiffres seront différents. Le récit complet, avec les ratés, est dans [EXPERIENCE.md](EXPERIENCE.md).
-
-## Limites
-- Essayé sous Linux seulement. macOS : pas essayé. Windows : passer par WSL.
-- Les fiches Godot visent la 4.7. La 4.8 est sortie le 10/12/2026 : rien n'y a été vérifié.
-- `profil.py` lit le protocole interne de Godot 4.7.2. Il peut casser à la version suivante.
-- Plusieurs pistes graphiques n'ont pas de gain mesuré chez nous. Les fiches le disent à chaque fois.
-- Le classement de `ou-passe-le-temps.py` se fait par mots-clés : il est approximatif. Sa sortie montre des commandes : la relire avant de la partager.
-- Un essai allégé ne voit pas tout. L'essai complet, dans le vrai jeu, reste obligatoire avant de livrer.
-
-Dans les fiches, **mesuré** veut dire chez nous, **documenté** dans une documentation officielle, **rapporté** dit par quelqu'un d'autre.
-
-## Sources
-Rien n'est recopié : les idées sont refaites à notre façon et chaque fiche nomme ses pages. Licences et dernières versions lues dans les dépôts le 24/12/2026.
-
-| Source | Ce qu'on y a pris | Licence | Version |
-|---|---|---|---|
-| [Godot](https://github.com/godotengine/godot) | Lecture du code du moteur | MIT | 4.7.2, celle de nos essais ; dernière : 4.8 |
-| [Documentation de Godot](https://docs.godotengine.org/en/4.7/) | Réglages, limites, conseils | CC BY 3.0 | 4.7 |
-| [godot-benchmarks](https://github.com/godotengine/godot-benchmarks) | Suivre les mesures dans le temps | MIT | pas de version publiée |
-| [gdharness](https://github.com/Aureliolo/gdharness) | Longs essais d'abord, jeu ouvert remplacé quand il ralentit | MIT | 1.4.60 |
-| [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Essais sans image | Apache-2.0 | 3.1.0 |
-| [Hill-Climb](https://github.com/Bil0000/Hill-Climb) | Ne garder une étape que si la mesure est meilleure | MIT | 1.1.0 |
-| [Google Benchmark](https://github.com/google/benchmark) | Mélanger les passages pour réduire l'écart | Apache-2.0 | 1.10.0 |
-| [Godot Jolt](https://github.com/godot-jolt/godot-jolt) | Un retour d'utilisateur sur les corps à beaucoup de formes | MIT | 0.16.0 |
-| [Documentation d'Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine), [80 Level](https://80.lv/articles/building-weapons-and-props-for-games), [GDC Vault](https://www.gdcvault.com/play/1022141/) | Ébauche avant détail ; foule nombreuse | tous droits réservés, seulement cités | pages lues le 24/12/2026 |
+## Pour aller plus loin
+| Page | Ce qu'on y trouve |
+|---|---|
+| [Les outils](OUTILS.md) | Chaque script, nos avant / après essai par essai, les limites, les sources |
+| [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
+| [Les preuves](PREUVES.md) | Ce qu'on a contrôlé et comment |
+| [Qui fait quoi](fr/dev-rapide/references/qui-fait-quoi.md) | Confier une tâche répétée à un programme |
+| [Gros projets](fr/dev-rapide/references/gros-projets.md) | Petites versions fermées, essais en cascade |
 
 ## Licence
 [MIT](LICENSE).

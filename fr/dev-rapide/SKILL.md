@@ -17,11 +17,12 @@ La boucle, dans cet ordre :
 
 ## Ce qu'on ne sacrifie jamais
 - Aucun essai supprimé, vidé ou rendu plus tolérant pour gagner du temps. Compter les contrôles avant et après : même nombre.
+- **Ménage à chaque version** : un essai dépassé se met à jour ; il se retire seulement si ce qu'il vérifie n'existe plus ou est déjà vérifié ailleurs, avec la raison écrite. Lent ou capricieux ne veut pas dire dépassé.
 - Celui qui corrige ne modifie pas l'essai qui le juge. Si l'essai est faux, le dire et le corriger à part.
 - Un essai n'est bon que s'il a tourné : code 0, **et** sa ligne de fin (« FINI ») présente, **et** aucune erreur affichée.
 - Après avoir accéléré un essai, **remettre une faute exprès** : il doit la voir. Puis retirer la faute.
 - Un essai compte en étapes, pas en secondes. « Tant que moins de 15 s » contrôle moins sur une machine chargée, et dit quand même « bon ». La limite de temps est un secours : l'atteindre est un échec.
-- La **série complète** passe une fois avant chaque livraison, sans rien sauter.
+- La **série complète** passe une fois par version, sans rien sauter. Si elle est longue, l'essentiel et les essais touchés passent d'abord et décident de la livraison ; le reste suit derrière, et ses ratés sont notés, jamais tus (voir cas 6).
 
 ## 1. Mesurer où part le temps
 Les scripts sont dans `${CLAUDE_SKILL_DIR}/scripts/` (si ce nom s'affiche tel quel : le dossier `scripts/` à côté de ce fichier). Exemple :
@@ -81,6 +82,9 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Faire** : l'essai le plus court qui montre la faute, puis les voisins touchés, puis la série complète **une seule fois**, juste avant de livrer. Pendant la mise au point, `plusieurs.py --stop` s'arrête à la première faute.
 - **Jeu** : une marche d'escalier changée : cet escalier, puis le trajet entier, puis la série.
 - **Application** : un calcul de taxe changé : son essai, puis panier et facture, puis la série.
+- **Série longue** : la couper en deux. D'abord l'essentiel (démarrer, enregistrer et reprendre, les gestes de base) plus les essais que la version touche : quelques minutes. Le reste derrière, lancé par un script, sans agent qui attend. Un raté bloque s'il empêche de se servir du programme ou abîme des données ; les autres vont dans la version suivante.
+- **En cascade, pas en force brute** : 1. le programme se lit sans erreur ; 2. ce qu'on vient de faire marche ; 3. ce qui y est relié marche encore (chercher qui utilise les fichiers changés) ; 4. l'essentiel ; 5. le reste, derrière. Arrêt au premier étage qui rate, et reprise à cet étage. Un raté trouvé à l'étage 5 montre un lien oublié : l'ajouter à l'étage 3.
+- **Version fermée** : dès que ses essais commencent, rien de neuf n'y entre. Une nouveauté va dans la suivante, sinon tout est rejoué à chaque ajout.
 - **Piège** : oublier un voisin. Le chercher par qui utilise le fichier changé, pas de mémoire. `--stop` ne sert jamais pour la série de livraison.
 
 ### Cas 7. On explore pour découvrir ce que les données disent déjà
@@ -89,6 +93,13 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Jeu** : où marcher, tomber, s'accrocher, s'abriter. Tous les toits d'un quartier : 143 s, au lieu d'environ 2 h 14 (extrapolé).
 - **Application** : les droits de chacun lus dans la table des rôles, puis quelques comptes essayés, au lieu de rejouer chaque parcours.
 - **Piège** : une règle fausse se trompe partout à la fois. Comparer à une partie déjà explorée, remettre des fautes, faire passer un vrai corps. Méthode, preuves et idée pour les mouvements : [marquer.md](references/marquer.md).
+
+### Cas 8. L'IA dépense, le résultat n'avance pas
+- **Signe** : agents relancés sur le même sujet, version qui reste ouverte, même correction refaite ailleurs, longues relectures.
+- **Avant de lancer** : ce travail doit-il être fait maintenant ? Déjà fait ailleurs ? Une tâche est-elle ouverte ? Un travail en double bien optimisé reste un gaspillage.
+- **Faire** : une tâche ouverte à la fois, une livraison par sujet, une seule copie du projet. Seul par défaut ; un agent reçoit les fichiers et les lignes utiles. Ce qui se compte passe par un script.
+- **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
+- **Piège** : trop comprimer ce que l'IA lit. Dans une étude, 38 % de sorties d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
 
 ## 3. Prouver le gain
 ```bash
@@ -108,13 +119,24 @@ Accélérer le programme lui-même suit la même boucle : le profileur du langag
 - Deux tentatives sur le même poste sans gain prouvé : le dire et passer à autre chose.
 - Aucun poste ne domine : revenir au vrai travail. Fixer la durée de l'optimisation **avant** de commencer.
 
-## 5. Compte rendu, même décevant
+## 5. S'améliorer à chaque version (REX)
+Un REX est un retour d'expérience : ce qui a coûté du temps, pourquoi, et ce qu'on change. Un seul fichier par projet, `REX.md`, à côté des consignes communes (jamais dans ce skill : il contient le détail du projet).
+1. **Avant une version** : lire les règles en tête du REX et ses trois dernières fiches.
+2. **Après chaque version**, ou dès que plus de 15 minutes sont parties pour rien : une fiche de cinq lignes au plus. Ce qui s'est passé, le coût (mesuré, ou « pas mesuré »), la cause, ce qu'on change, et comment on verra que ça marche.
+3. **Une seule amélioration par version** : celle du plus gros poste mesuré, prouvée comme au point 3. Les autres attendent dans la liste « prochaines chasses ».
+4. **À la version suivante**, remesurer. Gain prouvé : on garde. Pas de gain : on retire, et on l'écrit.
+5. **La même cause revient deux fois** : la règle écrite n'a pas suffi. En faire un contrôle dans un script.
+6. **Celui qui est jugé ne choisit pas le juge** : l'indicateur, les essais et le seuil sont fixés avant, et l'IA ne les change pas pour réussir.
+7. Une leçon qui vaut pour tout projet monte dans ce skill, en une ligne, à la place d'une ligne moins utile. Le skill ne doit pas grossir.
+- **Piège** : passer plus de temps à améliorer qu'à livrer. Une fiche prend cinq minutes, et la chasse ne retarde jamais une version prête.
+
+## 6. Compte rendu, même décevant
 | Quoi | Avant (médiane, écart) | Après (médiane, écart) | Passages | Même résultat ? | Gardé ? |
 |---|---|---|---|---|---|
 
 Ajouter : machine et date ; nombre de contrôles avant et après ; faute remise exprès, vue ou non ; ce qui a été annulé et pourquoi ; ce qui n'a pas été essayé. Chaque chiffre dit s'il est **mesuré**, **documenté** (source) ou **rapporté** (source). Un gain nul s'écrit « aucun gain ».
 
-## Les six scripts
+## Les sept scripts
 Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne toutes les options. La commande vient après `--`.
 
 | Script | Usage | À savoir |
@@ -124,17 +146,20 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | `file-places.py` | `[--groupe NOM] [--places N] [--libre MO] [--ecart S] [--ressource NOM] [--seul] [--patience S] [--duree S] [--dossier D] -- CMD` ou `--etat` | Code 75 : jamais partie. Code 124 : arrêtée. Pas de Windows sans WSL. |
 | `plusieurs.py` | `[-j N] [--libre MO] [--duree S] [--attendu FINI] [--interdit ERREUR] [--stop] [--nettoie] [--journaux D] LISTE.txt` ou `-- "cmd 1" "cmd 2"` | Liste : `nom :: commande` par ligne. Donne `ESSAI_PLACE` et `ESSAI_DOSSIER` à chacun. Code 0 si toutes ont réussi. |
 | `avant-apres.py` | `--avant CMD --apres CMD [--passages N] [--chauffe N] [--prepare CMD] [--sortie-identique] [--produit-avant C --produit-apres C] [--lancements N --minutes M] [--journal F]` ou `--durees-avant F --durees-apres F` | Code 0 : plus rapide. 1 : pas prouvé. 3 : résultat différent ou pas comparable. 4 : une commande a échoué. |
-| `verifie.py` | sans option, ou un nom d'outil | Contrôle les cinq autres, pas `scripts/godot/` ni l'atelier. À lancer sur une nouvelle machine ou après avoir touché un script. |
+| `cout-par-tache.py` | `TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS... [--reprise "B=A"] [--json]` | Lecture seule. Une ligne par tâche : `nom`, `debut`, `fin`, et `abandon` ou `reprise_de`. Compte aussi un travail étranger fait à la même heure : donner le dossier du projet seulement. Code 2 : pas de réponse possible. |
+| `verifie.py` | sans option, ou un nom d'outil | Contrôle les six autres, pas `scripts/godot/` ni l'atelier. À lancer sur une nouvelle machine ou après avoir touché un script. |
 
 À part, `atelier-objet.py` montre un objet en cubes sous quatre angles, sans ouvrir de moteur. C'est le seul qui demande NumPy et Pillow ; il exécute le fichier `.py` qu'on lui donne. Voir la fiche « modeliser ».
 
 ## Fiches à lire seulement si besoin
 - Projet **Godot** (un fichier `project.godot`) : lire la fiche du problème, pas les quatre. [Ouverture](references/godot-ouverture.md), [graphismes](references/godot-graphismes.md), [foule et physique](references/godot-foule-physique.md), [essais](references/godot-essais.md).
+- **Gros projet**, version qui n'en finit pas, série de plus de 30 minutes : [gros-projets.md](references/gros-projets.md). Petites versions fermées, essais en cascade, tri des ratés.
+- **Trop de tokens**, l'IA lance, attend et relit : [qui-fait-quoi.md](references/qui-fait-quoi.md). La machine répète, l'IA réfléchit, l'humain décide.
 - **Calculer** des passages, des prises, des abris, ou préparer des mouvements : [marquer.md](references/marquer.md).
+- **Fabriquer** un bâtiment, un objet, une arme ou un véhicule : [modeliser.md](references/modeliser.md).
 - **Régler un geste** qui rate selon l'endroit (grimpe, prise, abri) : [petit-morceau.md](references/petit-morceau.md).
 - **Trop de copies, ou quelqu'un essaie pendant qu'on corrige** : [en-direct.md](references/en-direct.md). Un seul dossier, copies jetables, fichiers rechargés sans fermer le programme.
 - **Trouver les défauts** d'une animation, d'un contact ou d'une cinématique : [plusieurs-cameras.md](references/plusieurs-cameras.md). La scène se joue une fois, six caméras la filment côte à côte.
-- **Fabriquer** un bâtiment, un objet, une arme ou un véhicule : [modeliser.md](references/modeliser.md).
 
 ## Gains réels, sur un jeu Godot qui charge une ville
 Médianes, mêmes résultats d'essai des deux côtés. Mesurés par l'auteur de chaque partie, avant de tout réunir ; la dernière ligne, sur la version réunie. Le gain réel sera relevé à la fin du développement. Un autre projet gagnera plus ou moins : mesurer, ne pas promettre ces chiffres.

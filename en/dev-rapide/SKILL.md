@@ -21,7 +21,8 @@ The loop, in this order:
 - A test only passes if it really ran: code 0, **and** its end line ("FINI", meaning "done") present, **and** no error displayed.
 - After speeding up a test, **put a fault back on purpose**: the test must catch it. Then remove the fault.
 - A test counts in steps, not in seconds. "While less than 15 s" checks less on a busy machine, and still says "passed". The time limit is a safety net: reaching it is a failure.
-- The **full series** runs once before every delivery, skipping nothing.
+- **Tidy up at each version**: an outdated test is updated; it is removed only if what it checks no longer exists or is already checked elsewhere, with the reason written down. Slow or flaky does not mean outdated.
+- The **full series** runs once per version, skipping nothing. If it is long, the essentials and the affected tests go first and decide the delivery; the rest follows behind, and its failures are written down, never hidden (see case 6).
 
 ## 1. Measure where the time goes
 The scripts are in `${CLAUDE_SKILL_DIR}/scripts/` (if that name shows up as is: the `scripts/` folder next to this file). They print their messages in French. Example, with `DOSSIER_DE_TRANSCRIPTIONS` = transcript folder and `nom-du-lanceur` = name of your test launcher:
@@ -79,6 +80,9 @@ For reference: across 55 agents on a game project, about 75% of the time went to
 - **Do**: the shortest test that shows the fault, then the neighbours affected, then the full series **only once**, just before delivering. While you are still working on it, `plusieurs.py --stop` stops at the first failure.
 - **Game**: a stair step changed: that staircase, then the whole route, then the series.
 - **Application**: a tax calculation changed: its test, then cart and invoice, then the series.
+- **Long series**: cut it in two. First the essentials (start, save and resume, the basic actions) plus the tests this version touches: a few minutes. The rest runs behind, launched by a script, with no agent waiting. A failure blocks if it stops people using the program or damages data; the others go to the next version.
+- **A cascade, not brute force**: 1. the program parses without errors; 2. what we just did works; 3. what is linked to it still works (look for who uses the changed files); 4. the essentials; 5. the rest, behind. Stop at the first level that fails, and resume there. A failure found only at level 5 reveals a forgotten link: add it to level 3.
+- **Closed version**: once its tests start, nothing new gets in. Anything new goes to the next one, otherwise everything is replayed at each addition.
 - **Pitfall**: forgetting a neighbour. Find it by looking at who uses the changed file, not from memory. `--stop` is never used for the delivery series.
 
 ### Case 7. Exploring to discover what the data already says
@@ -87,6 +91,13 @@ For reference: across 55 agents on a game project, about 75% of the time went to
 - **Game**: where to walk, fall, hold on, take cover. All the roofs of a district: 143 s, instead of about 2 h 14 (extrapolated).
 - **Application**: each person's rights read from the roles table, then a few accounts tried.
 - **Pitfall**: a wrong rule is wrong everywhere at once. Compare with a part already explored, put faults back, walk a real body. Method and evidence: [marquer.md](references/marquer.md).
+
+### Case 8. The AI spends, the result does not move
+- **Sign**: agents relaunched on the same subject, a version that stays open, the same fix redone elsewhere, long rereading.
+- **Before launching**: does this work need doing now? Already done elsewhere? Is a task open? Duplicate work, however well optimized, is still waste.
+- **Do**: one open task at a time, one delivery per subject, one copy of the project. Alone by default; an agent gets the useful files and lines. Whatever can be counted goes through a script.
+- **Judge** by the cost per task that **stayed good**, rework and abandoned tasks included (`cout-par-tache.py`), never by the number of tokens alone. A check that avoids rework stays, even if it costs.
+- **Pitfall**: squeezing too hard what the AI reads. In one study, 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
 
 ## 3. Prove the gain
 ```bash
@@ -106,13 +117,24 @@ Speeding up the program itself follows the same loop: the language's profiler po
 - Two attempts on the same item without a proven gain: say so and move on.
 - No item dominates: go back to the real work. Set how long the optimization may last **before** starting.
 
-## 5. Report, even when disappointing
+## 5. Improve at each version (lessons learned)
+What cost time, why, and what we change. One file per project, `REX.md`, next to the shared instructions (never in this skill: it holds the project's details).
+1. **Before a version**: read the rules at the top of the file and its last three entries.
+2. **After each version**, or as soon as more than 15 minutes went for nothing: an entry of five lines at most. What happened, the cost (measured, or "not measured"), the cause, what we change, and how we will see it works.
+3. **One improvement per version**: the biggest measured item, proven as in point 3. The others wait in a list.
+4. **At the next version**, measure again. Proven gain: keep. No gain: remove, and write it down.
+5. **The same cause comes back twice**: the written rule was not enough. Turn it into a check in a script.
+6. **Whoever is judged does not choose the judge**: the indicator, the tests and the threshold are set beforehand, and the AI does not change them to succeed.
+7. A lesson that holds for any project moves up into this skill, in one line, replacing a less useful one. The skill must not grow.
+- **Pitfall**: spending more time improving than delivering. An entry takes five minutes, and it never delays a version that is ready.
+
+## 6. Report, even when disappointing
 | What | Before (median, spread) | After (median, spread) | Runs | Same result? | Kept? |
 |---|---|---|---|---|---|
 
 Add: machine and date; number of checks before and after; fault put back on purpose, caught or not; what was undone and why; what was not tried. Each number says whether it is **measured**, **documented** (source) or **reported** (source). A zero gain is written "no gain".
 
-## The six scripts
+## The seven scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives all the options. The command comes after `--`.
 
 Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom` or `NOM` name, `CHEMIN` path, `MOTIF` pattern, `ERREUR` error text, `MO` megabytes, `S` seconds, `D` folder, `F` or `LISTE.txt` file, `C` file or folder produced, `CMD` command, `N` a number, `M` minutes.
@@ -124,12 +146,15 @@ Words in capitals are yours to replace: `HEURES` hours, `EXPR` expression, `nom`
 | `file-places.py` | `[--groupe NOM] [--places N] [--libre MO] [--ecart S] [--ressource NOM] [--seul] [--patience S] [--duree S] [--dossier D] -- CMD` or `--etat` | Code 75: never started. Code 124: stopped. No Windows without WSL. |
 | `plusieurs.py` | `[-j N] [--libre MO] [--duree S] [--attendu FINI] [--interdit ERREUR] [--stop] [--nettoie] [--journaux D] LISTE.txt` or `-- "cmd 1" "cmd 2"` | List: `nom :: commande` (name :: command), one per line. Gives `ESSAI_PLACE` and `ESSAI_DOSSIER` to each. Code 0 if all passed. |
 | `avant-apres.py` | `--avant CMD --apres CMD [--passages N] [--chauffe N] [--prepare CMD] [--sortie-identique] [--produit-avant C --produit-apres C] [--lancements N --minutes M] [--journal F]` or `--durees-avant F --durees-apres F` | Code 0: faster. 1: not proven. 3: different result or not comparable. 4: a command failed. |
-| `verifie.py` | no option, or the name of a tool | Checks the other five, not `scripts/godot/` nor the workshop (`atelier-objet.py`). Run it on a new machine or after touching a script. |
+| `cout-par-tache.py` | `TACHES.jsonl TRANSCRIPT_FOLDER... [--reprise "B=A"] [--json]` | Read-only. One line per task: `nom` (name), `debut` (start), `fin` (end), and `abandon` or `reprise_de` (repairs which task). Unrelated work done at the same time is counted too: give the project's folder only. Code 2: no answer possible. |
+| `verifie.py` | no option, or the name of a tool | Checks the other six, not `scripts/godot/` nor the workshop (`atelier-objet.py`). Run it on a new machine or after touching a script. |
 
 Separately, `atelier-objet.py` shows an object made of cubes from four angles, without opening an engine. It is the only one that needs NumPy and Pillow; it executes the `.py` file you give it. See the "modeliser" sheet.
 
 ## Sheets to read only if needed
 - **Godot** project (it has a `project.godot`): read the sheet for your problem, not all four. [Startup](references/godot-ouverture.md), [graphics](references/godot-graphismes.md), [crowds and physics](references/godot-foule-physique.md), [tests](references/godot-essais.md).
+- **Large project**, a version that never ends, a series over 30 minutes: [gros-projets.md](references/gros-projets.md). Small closed versions, cascading tests, sorting failures.
+- **Too many tokens**, the AI launches, waits and rereads: [qui-fait-quoi.md](references/qui-fait-quoi.md). The machine repeats, the AI thinks, the human decides.
 - **Building** a building, an object, a weapon or a vehicle: [modeliser.md](references/modeliser.md).
 - **Computing** passages, holds, cover: [marquer.md](references/marquer.md).
 - **Tuning a movement** that fails depending on the place: [petit-morceau.md](references/petit-morceau.md).
