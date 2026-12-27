@@ -1,6 +1,6 @@
 ---
 name: lean-token
-description: The lean method applied to working with an AI, on any project: software, website, data, documents, research. Fewer tokens, less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version or a file never ends, when agents wait, get in each other's way or go wrong, before launching several agents, a long computation or a long test series, when tests or startup are too slow, when a gain must be proven, or on hearing "it takes too long", "it burns tokens", "scrap rate", "waste", "lean", "DMAIC", "optimize the tests". Contains eleven scripts: where tokens and time go, old outputs reread, memory paid twice, cost per task, overwritten code, test already passed, queue, parallel tests, before / after. Not for finding the cause of a failure.
+description: The lean method applied to working with an AI, on any project (software, website, data, documents, research). Fewer tokens and less time, without checking anything less. Load it when the AI spends too much, rereads or redoes, when a version never ends, when agents wait or get in each other's way, before launching several agents or a long test run, when a gain must be proven, or on hearing "it takes too long", "it eats tokens", "scrap", "waste", "lean", "DMAIC", "OEE", "yield". Eleven measuring and testing scripts. Not for finding the cause of a failure.
 ---
 
 # Lean Token: fewer tokens, less time, without checking anything less
@@ -25,8 +25,9 @@ Holds for any project run with an AI, even without code.
 - **Before launching**: does this work need doing now? Already done elsewhere? Is a task open? Duplicate work, however well optimized, is still waste.
 - **Do**: one open task at a time, one delivery per subject, one copy of the project. Alone by default. An agent wears blinkers: never a task larger than what it can see; tell it what is around, with the useful lines ([how](references/qui-fait-quoi.md)). Whatever can be counted goes through a script.
 - **Between two unrelated tasks**: a new session, with a one-page sheet. Cutting without lightening saves next to nothing ([measurement](references/dmaic.md)).
-- **An agent never waits more than 5 minutes.** Beyond that its cache expires and it pays for its whole context again. On our side: 29 to 36% of the cost of agents. It launches, it hands back; a program waits ([formule.md](references/formule.md)).
+- **An agent never waits more than 5 minutes.** Beyond that its cache expires and it pays for its whole context again. On our side: 36 to 44% of the cost of agents. It launches, it hands back; a program waits ([formule.md](references/formule.md)).
 - **Cut long outputs at the entrance**: everything into a file, read only the verdict and the error lines. An output read once is reread at every later answer ([lire-moins.md](references/lire-moins.md)).
+- **The token yield**, the OEE of an AI: Memory × Length × Quality, a single percentage. `memoire-perdue.py` gives M, `cout-par-tache.py` gives Q = 1 − scrap. **Before adding an agent, look at the yield of those running**: at 50%, raise the yield instead of buying a second machine ([formule.md](references/formule.md)).
 - **Judge** by the cost per task that **stayed good**, rework and abandoned tasks included (`cout-par-tache.py`), never by the number of tokens alone. A check that avoids rework stays, even if it costs.
 - **Pitfall**: squeezing too hard what the AI reads. In one study (arXiv 2607.12161), 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **The full approach**, for any project (define, measure, analyse, improve, control): [dmaic.md](references/dmaic.md).

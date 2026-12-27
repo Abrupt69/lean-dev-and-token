@@ -1,6 +1,6 @@
 ---
 name: lean-token
-description: La méthode lean appliquée au travail avec une IA, sur n'importe quel projet : logiciel, site, données, documents, recherche. Moins de tokens, moins de temps, sans rien contrôler de moins. À charger quand l'IA dépense trop, relit ou refait, quand une version ou un dossier n'en finit pas, quand des agents attendent, se gênent ou se trompent, avant de lancer plusieurs agents, un long calcul ou une longue série d'essais, quand les essais ou le démarrage sont trop longs, quand il faut prouver un gain, ou quand on entend « c'est trop long », « ça bouffe des tokens », « taux de rebut », « gaspillage », « lean », « DMAIC », « optimise les tests ». Contient onze scripts : où partent les tokens et le temps, vieilles sorties relues, mémoire repayée, coût par tâche, code écrasé, essai déjà bon, file, essais en parallèle, avant / après. Pas pour chercher la cause d'une panne.
+description: La méthode lean appliquée au travail avec une IA, sur tout projet (logiciel, site, données, documents, recherche). Moins de tokens et de temps, sans rien contrôler de moins. À charger quand l'IA dépense trop, relit ou refait, quand une version n'en finit pas, quand des agents attendent ou se gênent, avant de lancer plusieurs agents ou une longue série d'essais, quand il faut prouver un gain, ou quand on entend « c'est trop long », « ça bouffe des tokens », « rebut », « gaspillage », « lean », « DMAIC », « TRS », « rendement ». Onze scripts de mesure et d'essais. Pas pour chercher la cause d'une panne.
 ---
 
 # Lean Token : moins de tokens, moins de temps, sans rien contrôler de moins
@@ -25,8 +25,9 @@ Vaut pour tout projet mené avec une IA, même sans code.
 - **Avant de lancer** : ce travail doit-il être fait maintenant ? Déjà fait ailleurs ? Une tâche est-elle ouverte ? Un travail en double bien optimisé reste un gaspillage.
 - **Faire** : une tâche ouverte à la fois, une livraison par sujet, une seule copie du projet. Seul par défaut. Un agent a des œillères : jamais une tâche plus grande que ce qu'il voit ; lui dire ce qui est autour, avec les lignes utiles ([comment](references/qui-fait-quoi.md)). Ce qui se compte passe par un script.
 - **Entre deux tâches sans lien** : session neuve, avec une fiche d'une page. Couper sans alléger ne rapporte presque rien ([mesure](references/dmaic.md)).
-- **Un agent n'attend jamais plus de 5 minutes.** Au-delà, son cache expire et il repaie tout son contexte. Chez nous : 29 à 36 % du coût des agents. Il lance, il rend la main ; un programme attend ([formule.md](references/formule.md)).
+- **Un agent n'attend jamais plus de 5 minutes.** Au-delà, son cache expire et il repaie tout son contexte. Chez nous : 36 à 44 % du coût des agents. Il lance, il rend la main ; un programme attend ([formule.md](references/formule.md)).
 - **Couper les longues sorties à l'entrée** : tout dans un fichier, ne lire que le verdict et les lignes en erreur. Une sortie lue une fois est relue à chaque réponse suivante ([lire-moins.md](references/lire-moins.md)).
+- **Le rendement du token**, le TRS d'une IA : Mémoire × Longueur × Qualité, un seul pourcentage. `memoire-perdue.py` donne M, `cout-par-tache.py` donne Q = 1 − rebut. **Avant d'ajouter un agent, regarder le rendement de ceux qui tournent** : à 50 %, on monte le rendement au lieu d'acheter une deuxième machine ([formule.md](references/formule.md)).
 - **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
 - **Piège** : trop comprimer ce que l'IA lit. Dans une étude (arXiv 2607.12161), 38 % de tokens d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **Démarche complète**, pour tout projet (définir, mesurer, analyser, améliorer, contrôler) : [dmaic.md](references/dmaic.md).
@@ -73,7 +74,7 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 | Les outils marchent-ils ici ? | `verifie.py` |
 
 ## Fiches à lire seulement si besoin
-- **La formule du coût**, la bonne longueur de session, le prix d'une attente : [formule.md](references/formule.md).
+- **La formule du coût**, la bonne longueur de session, le prix d'une attente, le rendement : [formule.md](references/formule.md).
 - **Longues sorties de commandes** qui restent en mémoire : [lire-moins.md](references/lire-moins.md).
 - **Jeu vidéo, Godot, 3D** : le supplément `lean-token-jeux`, un skill à part, à installer seulement si besoin.
 - **Gros projet**, version qui n'en finit pas, série de plus de 30 minutes : [gros-projets.md](references/gros-projets.md). Petites versions fermées, essais en cascade, tri des ratés.

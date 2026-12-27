@@ -42,7 +42,7 @@ o={}
 for A in cout:
     s=sum(v for (a,_),v in sur.items() if a==A)
     o[A]=dict(cout_millions=round(cout[A]/1e6,2),surcout_millions=round(s/1e6,2),part=round(s/cout[A],3),reponses=tot[A],sans_cache=sum(v for (a,_),v in nb.items() if a==A),apres_une_attente={k:nb[A,k] for k in cl})
-o['part_du_total']=round(sum(sur.values())/sum(cout.values()),3)
+o['part_du_total']=round(sum(sur.values())/sum(cout.values()),3); o['M']=round(1-o['part_du_total'],3)
 if js: print(json.dumps(o,ensure_ascii=False)); sys.exit(0)
 for A in cout: d=o[A]; print(f"{A} : {d['surcout_millions']} M repayés sur {d['cout_millions']} M, soit {d['part']:.0%} ; {d['sans_cache']} réponse(s) sur {d['reponses']} sans cache, après une attente de : "+', '.join(f'{k} {v}' for k,v in d['apres_une_attente'].items()))
-print(f"TOTAL : {o['part_du_total']:.0%} du coût. Un cache dure 5 min ou 1 h selon l'outil : comparer aux attentes ci-dessus.")
+print(f"TOTAL : {o['part_du_total']:.0%} du coût, donc M (mémoire, dans le rendement) = {o['M']:.0%}. Un cache dure 5 min ou 1 h selon l'outil : comparer aux attentes ci-dessus.")

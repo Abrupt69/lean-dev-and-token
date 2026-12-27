@@ -38,6 +38,8 @@ The cost of a task that stayed good becomes **K = useful cost ÷ (Yield × good 
 
 On our side: **M = 71%**, measured. **L ≈ 95 to 98%**, estimated. **Q: not measured yet.** The yield is therefore at most about 70%. Fictional example: with 10% scrap it would be 0.71 × 0.97 × 0.90 = **62%**.
 
+**Before buying a second machine.** A machine at 50% OEE no longer keeps up: people often buy another one, when going from 50 to 75% gives half as much output again. With an AI, the temptation is to add agents. Raising M from 71 to 90% would give about 27% more work on the same budget, if the rest does not change and if tokens really are the limit. This is a calculation, not a result. And one more machine also brings its own breakdowns and scrap: an agent costs its start (55,000 tokens on our side), instructions to understand and a result to check. Two agents that are right 90% of the time, if independent, are both right in only 81% of cases.
+
 Limit: the yield does not see a useless task done well. "Should it have been launched?" stays a human question. And only compare measurements made with the same prices and the same model.
 
 ## What it gives on our sessions

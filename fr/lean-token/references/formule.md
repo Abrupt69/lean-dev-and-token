@@ -38,6 +38,8 @@ Le coût d'une tâche restée bonne devient **K = coût utile ÷ (Rendement × t
 
 Chez nous : **M = 71 %**, mesuré. **L ≈ 95 à 98 %**, estimé. **Q : pas encore mesuré.** Le rendement ne dépasse donc pas 70 % environ. Exemple fictif : avec 10 % de rebut, il serait de 0,71 × 0,97 × 0,90 = **62 %**.
 
+**Avant d'acheter une deuxième machine.** Une machine à 50 % de TRS ne suffit plus : on en achète souvent une autre, alors que passer de 50 à 75 % donne moitié plus de production. Avec une IA, la tentation est d'ajouter des agents. Passer M de 71 à 90 % donnerait environ 27 % de travail en plus avec le même budget, si le reste ne change pas et si les tokens sont bien ce qui limite. C'est un calcul, pas un résultat. Et une machine de plus, c'est aussi ses pannes et ses rebuts : un agent coûte son départ (55 000 tokens chez nous), une consigne à comprendre et un résultat à contrôler. Deux agents bons à 90 %, indépendants, ne réussissent ensemble que dans 81 % des cas.
+
 Limite : le rendement ne voit pas une tâche inutile mais bien faite. La question « fallait-il la lancer ? » reste humaine. Et on ne compare que des mesures faites avec les mêmes prix et le même modèle.
 
 ## Ce que ça donne sur nos sessions
