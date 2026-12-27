@@ -205,6 +205,7 @@ python3 /path/to/lean-token/atelier/une-tache.py installe
 |---|---|
 | [Instructions to copy](INSTRUCTIONS.en.md) | The text to paste into Claude and Claude Code |
 | [DMAIC for tokens](en/lean-token/references/dmaic.md) | The approach step by step, on any project |
+| [Lean methods for an AI](en/lean-token/references/methodes.md) | Muri, Mura, Muda, 5 whys, PDCA, takt, 5S, SMED: which one for which problem |
 | [The tools](TOOLS.md) | Every script, our before / after test by test, limits, sources |
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |

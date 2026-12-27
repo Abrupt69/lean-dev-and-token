@@ -6,7 +6,7 @@ DMAIC is the lean six sigma approach: define, measure, analyse, improve, control
 |---|---|---|---|
 | **D**efine | What costs without moving forward? | One sentence, one target figure, one date. Say what must not drop: quality, tests. | The sentence still works without the word "AI". |
 | **M**easure | Where do the tokens go? | The three counters below, before touching anything. | You have a dated "before". |
-| **A**nalyse | Why? | Five whys on the biggest item. End at a missing or unenforced rule, not at a person. | The cause explains the figure, and you know what would prove it wrong. |
+| **A**nalyse | Why? | [Five whys](methodes.md) on the biggest item, evidence for each. End at a missing or unenforced rule, not at a person. | The cause explains the figure, and you know what would prove it wrong. |
 | **I**mprove | What is the smallest change? | **One** change, preferably a program that says yes or no. | At least five tasks of similar size were done with it. |
 | **C**ontrol | Does it hold? | Same counters, same settings. It helps: lock it in. It does not: remove it and write that down. | The saving holds on the next version. |
 

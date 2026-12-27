@@ -30,7 +30,8 @@ Vaut pour tout projet mené avec une IA, même sans code.
 - **Le rendement du token**, le TRS d'une IA : Mémoire × Longueur × Qualité, un seul pourcentage. `memoire-perdue.py` donne M, `cout-par-tache.py` donne Q = 1 − rebut. **Avant d'ajouter un agent, regarder le rendement de ceux qui tournent** : à 50 %, on monte le rendement au lieu d'acheter une deuxième machine ([formule.md](references/formule.md)).
 - **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
 - **Piège** : trop comprimer ce que l'IA lit. Dans une étude (arXiv 2607.12161), 38 % de tokens d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
-- **Démarche complète**, pour tout projet (définir, mesurer, analyser, améliorer, contrôler) : [dmaic.md](references/dmaic.md).
+- **Une erreur qui revient** : 5 pourquoi, une preuve à chaque réponse, puis un programme qui la bloque. Rendement en baisse : surcharge (Muri), irrégularité (Mura), puis gaspillage (Muda). Avec le budget par tâche (takt), le 5S et le SMED : [methodes.md](references/methodes.md).
+- **Démarche complète**, pour tout projet : [dmaic.md](references/dmaic.md).
 
 ## Le temps part dans les essais ou le démarrage
 Mesurer d'abord : `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" DOSSIER_DE_TRANSCRIPTIONS --depuis 24`. Les « pistes » affichées portent ces numéros. Puis lire **un seul** cas dans [cas.md](references/cas.md), avec ses exemples et ses pièges.
@@ -54,7 +55,7 @@ Mesurer d'abord : `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" DO
 - Aucun poste ne domine : revenir au vrai travail. Fixer la durée de l'optimisation **avant** de commencer.
 
 ## S'améliorer à chaque version
-Un fichier `REX.md` par projet : lu avant une version, complété de cinq lignes après. **Une seule amélioration par version**, celle du plus gros poste mesuré, remesurée à la suivante, puis gardée ou retirée. La même cause deux fois : en faire un contrôle dans un script. Celui qui est jugé ne choisit pas le juge. Détail : [rex.md](references/rex.md).
+Un fichier `REX.md` par projet : lu avant une version, complété de cinq lignes après. **Une seule amélioration par version**, celle du plus gros poste mesuré, remesurée à la suivante, puis gardée ou retirée. Celui qui est jugé ne choisit pas le juge. Détail : [rex.md](references/rex.md).
 
 ## Les onze scripts
 Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne les options, [outils.md](references/outils.md) les codes rendus et les limites. La commande vient après `--`.

@@ -30,7 +30,8 @@ Holds for any project run with an AI, even without code.
 - **The token yield**, the OEE of an AI: Memory × Length × Quality, a single percentage. `memoire-perdue.py` gives M, `cout-par-tache.py` gives Q = 1 − scrap. **Before adding an agent, look at the yield of those running**: at 50%, raise the yield instead of buying a second machine ([formule.md](references/formule.md)).
 - **Judge** by the cost per task that **stayed good**, rework and abandoned tasks included (`cout-par-tache.py`), never by the number of tokens alone. A check that avoids rework stays, even if it costs.
 - **Pitfall**: squeezing too hard what the AI reads. In one study (arXiv 2607.12161), 38% fewer tool-output tokens gave a bill 6.8% higher. Wastes, causes and evidence: [qui-fait-quoi.md](references/qui-fait-quoi.md).
-- **The full approach**, for any project (define, measure, analyse, improve, control): [dmaic.md](references/dmaic.md).
+- **A mistake that comes back**: 5 whys, evidence for each answer, then a program that blocks it. Yield dropping: overload (Muri), unevenness (Mura), then waste (Muda). With the budget per task (takt), 5S and SMED: [methodes.md](references/methodes.md).
+- **The full approach**, for any project: [dmaic.md](references/dmaic.md).
 
 ## Time goes into tests or startup
 Measure first: `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" TRANSCRIPT_FOLDER --depuis 24`. The leads it prints carry these numbers. Then read **a single** case in [cas.md](references/cas.md), with its examples and pitfalls.
@@ -54,7 +55,7 @@ Measure first: `python3 "${CLAUDE_SKILL_DIR}/scripts/ou-passe-le-temps.py" TRANS
 - No item dominates: go back to the real work. Set how long the optimization may last **before** starting.
 
 ## Improving at every version
-One `REX.md` file per project: read before a version, completed with five lines after. **A single improvement per version**, the one for the largest measured item, measured again at the next, then kept or removed. The same cause twice: make it a check in a script. Whoever is judged does not choose the judge. Detail: [rex.md](references/rex.md).
+One `REX.md` file per project: read before a version, completed with five lines after. **A single improvement per version**, the one for the largest measured item, measured again at the next, then kept or removed. Whoever is judged does not choose the judge. Detail: [rex.md](references/rex.md).
 
 ## The eleven scripts
 Python 3.8 or later, no dependencies, tried on Linux only. `--help` gives the options, [outils.md](references/outils.md) the exit codes and limits. The command comes after `--`.

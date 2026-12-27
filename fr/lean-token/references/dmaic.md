@@ -6,7 +6,7 @@ Le DMAIC est la démarche du lean six sigma : définir, mesurer, analyser, amél
 |---|---|---|---|
 | **D**éfinir | Qu'est-ce qui coûte sans avancer ? | Une phrase, un chiffre visé, une date. Dire ce qui ne doit pas baisser : la qualité, les essais. | La phrase tient sans le mot « IA ». |
 | **M**esurer | Où partent les tokens ? | Les trois compteurs ci-dessous, avant de toucher à quoi que ce soit. | On a un « avant » daté. |
-| **A**nalyser | Pourquoi ? | Cinq pourquoi sur le plus gros poste. Arriver à une règle absente ou non tenue, pas à une personne. | La cause explique le chiffre, et on sait ce qui prouverait qu'elle est fausse. |
+| **A**nalyser | Pourquoi ? | [Cinq pourquoi](methodes.md) sur le plus gros poste, une preuve à chacun. Arriver à une règle absente ou non tenue, pas à une personne. | La cause explique le chiffre, et on sait ce qui prouverait qu'elle est fausse. |
 | **I**nnover, améliorer | Quel est le plus petit changement ? | **Un seul** changement, de préférence un programme qui dit oui ou non. | Au moins cinq tâches de taille semblable faites avec. |
 | **C**ontrôler | Est-ce que ça tient ? | Mêmes compteurs, mêmes réglages. Ça aide : on le verrouille. Sinon : on l'enlève et on l'écrit. | Le gain tient à la version suivante. |
 
