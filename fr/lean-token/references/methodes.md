@@ -12,6 +12,7 @@ Une seule méthode à la fois, choisie par le problème. Les traductions sont le
 | Règles, fichiers et outils s'entassent | 5S | ci-dessous |
 | Le démarrage pèse lourd | SMED | ci-dessous |
 | Combien de ce qu'on paie sert ? | TRS du token | [formule.md](formule.md) |
+| Un fait précis à affirmer | Antisèche et preuve | [antiseches.md](antiseches.md) |
 | Trop de choses ouvertes | Une tâche ouverte à la fois | [le skill](../SKILL.md), cas 8 |
 
 ## Muri, Mura, Muda : où chercher la cause

@@ -41,6 +41,7 @@ They also work without Claude, from `en/lean-token/scripts/`. Python 3.8 or late
 | `vieilles-sorties.py` | How much of what is reread comes from old command outputs, plus repeated and failed calls | `python3 vieilles-sorties.py ./TRANSCRIPT_FOLDER` |
 | `ce-qui-reste.py` | Which written lines are still there, and which were overwritten | `python3 ce-qui-reste.py GIT_FOLDER` |
 | `cout-par-tache.py` | What a finished task really costs, rework included | `python3 cout-par-tache.py TASKS.jsonl TRANSCRIPT_FOLDER` |
+| `antiseche.py` | Finds the right passage in cards, then checks that each quoted piece of evidence exists | `python3 antiseche.py --en verifie ANSWER.md` |
 | `verifie.py` | Checks the general tools | `python3 verifie.py` |
 | `atelier-objet.py` | Draws a cube-based object from four angles, without a game engine. Needs NumPy and Pillow | `python3 atelier-objet.py atelier-exemple.py --etape 1` |
 

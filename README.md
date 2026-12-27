@@ -19,6 +19,8 @@ This page tells what we saw, what we measured, and the method that came out of i
 ## In thirty seconds
 - **About 82% of our cost was context, loaded or reread.** Only 18% was writing.
 - **An agent cost 4.3 times more after five days**, while we launched half as many.
+- **Our largest measured leak: about 28% of the cost paid twice**, almost always because an agent had waited more than five minutes.
+- Hence an indicator, [the token yield](en/lean-token/references/formule.md): memory × length × quality, like a machine's OEE. Ours is 70% at best.
 - Making the tests faster worked, and the total still went up.
 - The cause we settled on was not the model. **Nothing stopped us from starting something new before finishing.**
 - So we turned our rules into programs: a queue, a lock, tests before and after, a way back.

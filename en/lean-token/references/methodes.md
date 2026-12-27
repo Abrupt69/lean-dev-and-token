@@ -12,6 +12,7 @@ One method at a time, picked by the problem. The translations are ours; their ef
 | Rules, files and tools pile up | 5S | below |
 | Starting up is heavy | SMED | below |
 | How much of what we pay is useful? | Token yield (OEE) | [formule.md](formule.md) |
+| A precise fact to state | Cheat sheet and evidence | [antiseches.md](antiseches.md) |
 | Too many things open | One open task at a time | [the skill](../SKILL.md), case 8 |
 
 ## Muri, Mura, Muda: where to look for the cause

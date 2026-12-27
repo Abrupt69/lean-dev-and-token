@@ -19,6 +19,8 @@ Cette page raconte ce qu'on a vu, ce qu'on a mesuré, et la méthode qui en est 
 ## En trente secondes
 - **Environ 82 % de notre coût, c'était du contexte chargé ou relu.** L'écriture n'en faisait que 18 %.
 - **Un agent coûtait 4,3 fois plus cher au bout de cinq jours**, alors qu'on en lançait deux fois moins.
+- **Notre plus grosse fuite mesurée : environ 28 % du coût payé deux fois**, presque toujours parce qu'un agent avait attendu plus de cinq minutes.
+- D'où un indicateur, [le rendement du token](fr/lean-token/references/formule.md) : mémoire × longueur × qualité, comme le TRS d'une machine. Chez nous, 70 % au mieux.
 - Accélérer les essais a marché, et le total a continué de monter.
 - La cause retenue n'était pas le modèle. **Rien ne nous empêchait de commencer autre chose avant d'avoir fini.**
 - On a donc transformé nos règles en programmes : une file, un verrou, des essais avant et après, un retour en arrière.
