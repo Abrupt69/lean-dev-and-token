@@ -186,7 +186,7 @@ We read the abstracts of the three papers, not the full texts. What we add is a 
 
 ## Install the skill
 
-The skill is called `lean-token`, with `lean-token-jeux` for games and `lean-token-web` for the web (on trial).
+The skill is called `lean-token`, with `lean-token-jeux` for games, `lean-token-web` for the web (on trial) and `lean-token-qualite` for quality (on trial).
 The simplest first: [copy the instructions](INSTRUCTIONS.en.md) into Claude, with nothing to install. For the tools and the full method:
 
 Download this repository, open a terminal in its folder, then:
@@ -212,6 +212,7 @@ python3 /path/to/lean-token/atelier/une-tache.py installe
 | [Lean methods for an AI](en/lean-token/references/methodes.md) | Muri, Mura, Muda, 5 whys, PDCA, takt, 5S, SMED: which one for which problem |
 | [Expert cheat sheets](en/lean-token/references/antiseches.md) | Evidence instead of memory: a small model went from 2 to 9 right answers out of 10 |
 | [Mistakes already paid for](en/lean-token/references/deja-paye.md) | Eleven mistakes that cost us, and what to do instead |
+| [Checking the check](en/lean-token-qualite/references/rex.md) | Eleven mistakes we made with tests and checks, and five questions before saying "proven" |
 | [The tools](TOOLS.md) | Every script, our before / after test by test, limits, sources |
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |

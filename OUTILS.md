@@ -12,6 +12,7 @@
 - **Tout projet mené avec une IA** : logiciel, site, données, documents, recherche. C'est `lean-token`. Il est né sur un jeu vidéo, il n'en dépend plus.
 - **Les jeux et la 3D**, surtout Godot 4.7 : un supplément à part, `lean-token-jeux`.
 - **Le web et les applications**, C#/Angular et PHP : un supplément **en essai**, `lean-token-web`.
+- **La qualité et l'amélioration continue** : un supplément **en essai**, `lean-token-qualite`. À partir d'un tableau enregistré en CSV : Pareto, TRS, carte de contrôle, Cp/Cpk, R&R. Le programme calcule, l'IA explique, la personne décide. Pas encore essayé sur de vraies données.
 - Limite : nous ne l'avons éprouvé que sur un jeu et sur de petits projets fabriqués exprès. Un retour sur un autre métier nous intéresse.
 
 ## Installer
@@ -24,6 +25,8 @@ python3 ~/.claude/skills/lean-token/scripts/verifie.py
 La troisième ligne contrôle les outils sur votre machine, en une minute environ. La version anglaise est dans `en/lean-token` : prendre l'une ou l'autre, elles portent le même nom. Les scripts affichent leurs messages en français dans les deux.
 
 Pour un jeu, ajouter le supplément : `cp -r fr/lean-token-jeux ~/.claude/skills/`.
+
+Pour la qualité : `cp -r fr/lean-token-qualite ~/.claude/skills/`, puis `python3 ~/.claude/skills/lean-token-qualite/essais/verifier.py` pour le contrôler.
 
 Ensuite, dans Claude Code : `/lean-token`, ou simplement « les essais sont trop longs ».
 

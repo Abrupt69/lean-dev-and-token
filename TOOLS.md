@@ -12,6 +12,7 @@
 - **Any project run with an AI**: software, website, data, documents, research. That is `lean-token`. It was born on a video game and no longer depends on it.
 - **Games and 3D**, mostly Godot 4.7: a separate supplement, `lean-token-jeux`.
 - **Websites and applications**, C#/Angular and PHP: a supplement **on trial**, `lean-token-web`.
+- **Quality and continuous improvement**: a supplement **on trial**, `lean-token-qualite`. From a table saved as CSV: Pareto, OEE, control chart, Cp/Cpk, gage R&R. The program calculates, the AI explains, the person decides. The programs answer in French. Not yet tried on real data.
 - Limit: we have only tried it on a game and on small projects made for the purpose. Feedback from another trade is welcome.
 
 ## Install
@@ -24,6 +25,8 @@ python3 ~/.claude/skills/lean-token/scripts/verifie.py
 The third line checks the tools on your machine, in about a minute. The French version is in `fr/lean-token`: pick one or the other, they share the same name. The scripts print their messages in French in both.
 
 For a game, add the supplement: `cp -r en/lean-token-jeux ~/.claude/skills/`.
+
+For quality: `cp -r en/lean-token-qualite ~/.claude/skills/`, then `python3 ~/.claude/skills/lean-token-qualite/essais/verifier.py` to check it.
 
 Then, in Claude Code: `/lean-token`, or simply "the tests take too long".
 
