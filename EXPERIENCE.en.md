@@ -127,4 +127,4 @@ Better scores, for about a third more tokens. Three objects on each side, all di
 - Why the shutdown hangs.
 - How much waiting the agents have left now. The same measurement will have to be redone.
 
-The method drawn from that night is in the `dev-rapide` skill: see [README.md](README.md).
+The method drawn from that night is in the `lean-token` skill: see [README.md](README.md).

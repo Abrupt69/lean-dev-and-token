@@ -37,6 +37,6 @@ But : aucun token qui ne résout rien, sans jamais baisser les essais ni la qual
 ```
 
 ## À savoir
-- Les raisons, les mesures et les études derrière ces lignes : [le DMAIC du token](fr/dev-rapide/references/dmaic.md).
+- Les raisons, les mesures et les études derrière ces lignes : [le DMAIC du token](fr/lean-token/references/dmaic.md).
 - C'est une consigne, pas un verrou : l'IA peut l'oublier. Si le même gaspillage revient deux fois, en faire un programme, comme [`atelier/une-tache.py`](atelier/une-tache.py).
 - Le gain de ces instructions n'est **pas encore mesuré**.

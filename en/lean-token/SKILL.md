@@ -1,5 +1,5 @@
 ---
-name: dev-rapide
+name: lean-token
 description: Moves a project forward faster and with fewer tokens, without checking anything less. Load it when tests or startup are too slow, when tests are rerun for nothing, when agents wait or get in each other's way, when the AI spends too much, rereads or redoes, when a version never ends, before starting a long test series, a long computation or several agents, when a gain must be proven, or when you hear "it takes too long", "it burns tokens", "scrap rate", "waste", "lean", "DMAIC", "optimize the tests". Works for any language. Has scripts: where the time goes, where the tokens go, cost per task, overwritten code, test already passed, queue, parallel tests, before / after. Sheets for Godot (startup, stuttering frames, crowds, physics, headless tests), modelling from coarse to detailed, passages and cover computed instead of explored. Not for tracking down the cause of a bug.
 ---
 

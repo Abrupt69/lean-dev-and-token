@@ -1,5 +1,5 @@
 ---
-name: dev-rapide
+name: lean-token
 description: Fait avancer un projet plus vite et avec moins de tokens, sans rien contrôler de moins. À charger quand les essais ou le démarrage sont trop longs, quand on rejoue des essais pour rien, quand des agents attendent ou se gênent, quand l'IA dépense trop, relit ou refait, quand une version n'en finit pas, avant de lancer une longue série d'essais, un long calcul ou plusieurs agents, quand il faut prouver un gain, ou quand on entend « c'est trop long », « ça bouffe des tokens », « taux de rebut », « gaspillage », « lean », « DMAIC », « optimise les tests ». Vaut pour tout langage. Contient des scripts : où part le temps, où partent les tokens, coût par tâche, code écrasé, essai déjà bon, file, essais en parallèle, avant / après. Fiches Godot (ouverture, image saccadée, foule, physique, essais sans image), modélisation du grossier vers le détail, passages et abris calculés au lieu d'explorés. Pas pour chercher la cause d'une panne.
 ---
 

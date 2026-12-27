@@ -138,7 +138,7 @@ La démarche ne dépend ni du jeu, ni du langage. C'est le DMAIC du lean six sig
 
 On a passé les mêmes compteurs sur cinq projets de la même personne. **Partout, 81 à 96 % du coût part à charger et relire du contexte.** Le travail écrasé, lui, reste minoritaire : 3 à 22 % des lignes de code, sur les quatre projets où on a pu le compter. Lire est souvent nécessaire : on ne sait pas encore quelle part est inutile.
 
-[Le guide complet](fr/dev-rapide/references/dmaic.md) donne les commandes, les pistes et les quatre questions à se poser avant de lancer une IA.
+[Le guide complet](fr/lean-token/references/dmaic.md) donne les commandes, les pistes et les quatre questions à se poser avant de lancer une IA.
 
 ## Combien peut-on gagner ?
 *Corrigé le 27 décembre : la première version annonçait 8 à 15 %, avec un redémarrage supposé trop léger.*
@@ -185,10 +185,10 @@ Le plus simple d'abord : [copier les instructions](INSTRUCTIONS.md) dans Claude,
 Téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :
 ```bash
 mkdir -p ~/.claude/skills
-cp -r fr/dev-rapide ~/.claude/skills/
-python3 ~/.claude/skills/dev-rapide/scripts/verifie.py
+cp -r fr/lean-token ~/.claude/skills/
+python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
-La troisième ligne contrôle les outils sur votre machine, en une minute environ. Ensuite, dans Claude Code : `/dev-rapide`, ou simplement « les tests sont trop longs ». La version anglaise est dans `en/dev-rapide` : prenez l'une ou l'autre.
+La troisième ligne contrôle les outils sur votre machine, en une minute environ. Ensuite, dans Claude Code : `/lean-token`, ou simplement « les tests sont trop longs ». La version anglaise est dans `en/lean-token` : prenez l'une ou l'autre.
 
 Pour essayer le verrou seul, depuis un dépôt git :
 ```bash
@@ -201,12 +201,12 @@ Pas besoin de faire un jeu : la méthode et les scripts généraux ne dépendent
 | Page | Ce qu'on y trouve |
 |---|---|
 | [Les instructions à copier](INSTRUCTIONS.md) | Le texte à coller dans Claude et dans Claude Code |
-| [Le DMAIC du token](fr/dev-rapide/references/dmaic.md) | La démarche pas à pas, sur n'importe quel projet |
+| [Le DMAIC du token](fr/lean-token/references/dmaic.md) | La démarche pas à pas, sur n'importe quel projet |
 | [Les outils](OUTILS.md) | Chaque script, nos avant / après essai par essai, les limites, les sources |
 | [Une nuit sur les essais](EXPERIENCE.md) | Ce qui a marché, ce qui n'a rien donné, nos erreurs |
 | [Les preuves](PREUVES.md) | Ce qu'on a contrôlé et comment |
-| [Qui fait quoi](fr/dev-rapide/references/qui-fait-quoi.md) | Confier une tâche répétée à un programme |
-| [Gros projets](fr/dev-rapide/references/gros-projets.md) | Petites versions fermées, essais en cascade |
+| [Qui fait quoi](fr/lean-token/references/qui-fait-quoi.md) | Confier une tâche répétée à un programme |
+| [Gros projets](fr/lean-token/references/gros-projets.md) | Petites versions fermées, essais en cascade |
 
 ## Licence
 [MIT](LICENSE).

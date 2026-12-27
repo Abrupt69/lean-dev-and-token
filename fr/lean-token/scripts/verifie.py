@@ -336,7 +336,7 @@ if __name__ == "__main__":
     if {"-h", "--help"} & set(sys.argv[1:]): print(__doc__); sys.exit(0)
     voulus = sys.argv[1:] or OUTILS
     if set(voulus) - set(OUTILS): sys.exit(__doc__)
-    with tempfile.TemporaryDirectory(prefix="dev-rapide-") as t:
+    with tempfile.TemporaryDirectory(prefix="lean-token-") as t:
         T = os.path.realpath(t); ENV = dict(os.environ, HOME=T, DEJA_BON=f"{T}/memo", FILE_PLACES=f"{T}/file")
         for x in ("TOUT", "FILE_PLACES_DEDANS", "PYTHONIOENCODING"): ENV.pop(x, None)
         for x in voulus: globals()["essaie_" + x.replace("-", "_")]()

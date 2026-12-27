@@ -16,15 +16,15 @@
 Download this repository, open a terminal in its folder, then:
 ```bash
 mkdir -p ~/.claude/skills
-cp -r en/dev-rapide ~/.claude/skills/
-python3 ~/.claude/skills/dev-rapide/scripts/verifie.py
+cp -r en/lean-token ~/.claude/skills/
+python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
-The third line checks the tools on your machine, in about a minute. The French version is in `fr/dev-rapide`: pick one or the other, they share the same name. The scripts print their messages in French in both.
+The third line checks the tools on your machine, in about a minute. The French version is in `fr/lean-token`: pick one or the other, they share the same name. The scripts print their messages in French in both.
 
-Then, in Claude Code: `/dev-rapide`, or simply "the tests take too long".
+Then, in Claude Code: `/lean-token`, or simply "the tests take too long".
 
 ## The tools
-They also work without Claude, from `en/dev-rapide/scripts/`. Python 3.8 or later, on Linux. `--help` lists the options, in French.
+They also work without Claude, from `en/lean-token/scripts/`. Python 3.8 or later, on Linux. `--help` lists the options, in French.
 
 | Tool | What it does | Example |
 |---|---|---|
@@ -87,7 +87,7 @@ This is not a controlled experiment: the work was not the same before and after.
 | Tune a movement on a small piece of the real scenery | one picture, one case | 90 cases and 5 settings in 50 s | measured, no figure for "before" |
 | One scene filmed by six cameras at once | six renders | one 3-minute render | gain not measured |
 
-And a box inside the game: the player types what is wrong, the agent receives the sentence with a picture of the view, fixes it, and the game changes before their eyes. All in [en-direct.md](en/dev-rapide/references/en-direct.md).
+And a box inside the game: the player types what is wrong, the agent receives the sentence with a picture of the view, fixes it, and the game changes before their eyes. All in [en-direct.md](en/lean-token/references/en-direct.md).
 
 ## Our before / after, test by test
 Measured by us on 24 December 2026, on a Godot 4.7.2 game that loads a whole city. Laptop: 6 cores, mid-range mobile graphics card. Desktop: 4 cores, fast desktop graphics card. Median of three runs unless stated. Each figure was measured by its author on their own part, before everything was merged. The full report will come at the end of the game's development.

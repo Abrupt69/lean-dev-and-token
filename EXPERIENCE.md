@@ -127,4 +127,4 @@ Meilleures notes, pour environ un tiers de tokens en plus. Trois objets de chaqu
 - Pourquoi la fermeture s'accroche.
 - Combien de temps d'attente il reste aux agents maintenant. La même mesure sera à refaire.
 
-La méthode tirée de cette nuit est dans le skill `dev-rapide` : voir [LISEZMOI.md](LISEZMOI.md).
+La méthode tirée de cette nuit est dans le skill `lean-token` : voir [LISEZMOI.md](LISEZMOI.md).

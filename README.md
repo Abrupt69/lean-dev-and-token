@@ -138,7 +138,7 @@ The approach depends on neither the game nor the language. It is DMAIC, from lea
 
 We ran the same counters on five projects by the same person. **Everywhere, 81 to 96% of the cost goes to loading and rereading context.** Overwritten work is a minority: 3 to 22% of code lines, on the four projects where we could count it. Reading is often necessary: we do not know yet which share is useless.
 
-[The full guide](en/dev-rapide/references/dmaic.md) gives the commands, the leads and the four questions to ask before launching an AI.
+[The full guide](en/lean-token/references/dmaic.md) gives the commands, the leads and the four questions to ask before launching an AI.
 
 ## How much can be saved?
 *Corrected on December 27: the first version said 8 to 15%, with a restart assumed too light.*
@@ -185,10 +185,10 @@ The simplest first: [copy the instructions](INSTRUCTIONS.en.md) into Claude, wit
 Download this repository, open a terminal in its folder, then:
 ```bash
 mkdir -p ~/.claude/skills
-cp -r en/dev-rapide ~/.claude/skills/
-python3 ~/.claude/skills/dev-rapide/scripts/verifie.py
+cp -r en/lean-token ~/.claude/skills/
+python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
-The third line checks the tools on your machine, in about a minute. Then, in Claude Code: `/dev-rapide` ("fast dev" in French), or simply "the tests take too long". The French version is in `fr/dev-rapide`: pick one. The scripts print in French in both.
+The third line checks the tools on your machine, in about a minute. Then, in Claude Code: `/lean-token`, or simply "the tests take too long". The French version is in `fr/lean-token`: pick one. The scripts print in French in both.
 
 To try the lock on its own, from inside a git repository:
 ```bash
@@ -201,12 +201,12 @@ It works without a game: the method and the general scripts depend on no engine.
 | Page | What is in it |
 |---|---|
 | [Instructions to copy](INSTRUCTIONS.en.md) | The text to paste into Claude and Claude Code |
-| [DMAIC for tokens](en/dev-rapide/references/dmaic.md) | The approach step by step, on any project |
+| [DMAIC for tokens](en/lean-token/references/dmaic.md) | The approach step by step, on any project |
 | [The tools](TOOLS.md) | Every script, our before / after test by test, limits, sources |
 | [One night on the tests](EXPERIENCE.en.md) | What worked, what gave nothing, our mistakes |
 | [The proof](PROOF.md) | What we checked and how |
-| [Who does what](en/dev-rapide/references/qui-fait-quoi.md) | Handing a repeated task to a program |
-| [Large projects](en/dev-rapide/references/gros-projets.md) | Small closed versions, cascading tests |
+| [Who does what](en/lean-token/references/qui-fait-quoi.md) | Handing a repeated task to a program |
+| [Large projects](en/lean-token/references/gros-projets.md) | Small closed versions, cascading tests |
 
 ## Licence
 [MIT](LICENSE).

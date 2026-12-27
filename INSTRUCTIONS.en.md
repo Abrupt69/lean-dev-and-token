@@ -37,6 +37,6 @@ Goal: no token that solves nothing, without ever lowering tests or quality.
 ```
 
 ## Good to know
-- The reasons, measurements and studies behind these lines: [DMAIC for tokens](en/dev-rapide/references/dmaic.md).
+- The reasons, measurements and studies behind these lines: [DMAIC for tokens](en/lean-token/references/dmaic.md).
 - This is an instruction, not a lock: the AI can forget it. If the same waste comes back twice, turn it into a program, like [`atelier/une-tache.py`](atelier/une-tache.py).
 - The savings from these instructions are **not measured yet**.

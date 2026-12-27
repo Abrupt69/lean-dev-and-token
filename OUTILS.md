@@ -16,15 +16,15 @@
 Télécharger ce dépôt, ouvrir un terminal dans son dossier, puis :
 ```bash
 mkdir -p ~/.claude/skills
-cp -r fr/dev-rapide ~/.claude/skills/
-python3 ~/.claude/skills/dev-rapide/scripts/verifie.py
+cp -r fr/lean-token ~/.claude/skills/
+python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
-La troisième ligne contrôle les outils sur votre machine, en une minute environ. La version anglaise est dans `en/dev-rapide` : prendre l'une ou l'autre, elles portent le même nom. Les scripts affichent leurs messages en français dans les deux.
+La troisième ligne contrôle les outils sur votre machine, en une minute environ. La version anglaise est dans `en/lean-token` : prendre l'une ou l'autre, elles portent le même nom. Les scripts affichent leurs messages en français dans les deux.
 
-Ensuite, dans Claude Code : `/dev-rapide`, ou simplement « les essais sont trop longs ».
+Ensuite, dans Claude Code : `/lean-token`, ou simplement « les essais sont trop longs ».
 
 ## Les outils
-Ils marchent aussi sans Claude, depuis `fr/dev-rapide/scripts/`. Python 3.8 ou plus, sous Linux. `--help` donne les options.
+Ils marchent aussi sans Claude, depuis `fr/lean-token/scripts/`. Python 3.8 ou plus, sous Linux. `--help` donne les options.
 
 | Outil | À quoi il sert | Exemple |
 |---|---|---|
@@ -87,7 +87,7 @@ Ce n'est pas une expérience contrôlée : le travail n'était pas le même avan
 | Régler un geste sur un petit morceau du vrai décor | une photo, un cas | 90 cas et 5 réglages en 50 s | mesuré, pas de « avant » chiffré |
 | Une scène filmée par six caméras à la fois | six rendus | un rendu de 3 min | gain non mesuré |
 
-Et une boîte dans le jeu : le joueur écrit ce qui ne va pas, l'agent reçoit la phrase avec la photo de ce qu'il regarde, corrige, et le jeu change sous ses yeux. Tout est dans [en-direct.md](fr/dev-rapide/references/en-direct.md).
+Et une boîte dans le jeu : le joueur écrit ce qui ne va pas, l'agent reçoit la phrase avec la photo de ce qu'il regarde, corrige, et le jeu change sous ses yeux. Tout est dans [en-direct.md](fr/lean-token/references/en-direct.md).
 
 ## Notre avant / après, essai par essai
 Mesuré par nous, le 24/12/2026, sur un jeu Godot 4.7.2 qui charge toute une ville. Portable : 6 cœurs, carte graphique mobile de milieu de gamme. Fixe : 4 cœurs, carte de bureau rapide. Médiane de trois passages, sauf mention. Chaque chiffre a été mesuré par son auteur sur sa partie, avant de tout réunir. Le bilan complet viendra à la fin du développement du jeu.

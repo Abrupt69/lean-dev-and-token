@@ -7,7 +7,7 @@ What we checked, how, and what failed. It all comes from a real voxel game in Go
 ## 1. Run it yourself
 The tools check themselves, without Godot and without Claude, in one to two minutes:
 ```bash
-python3 en/dev-rapide/scripts/verifie.py
+python3 en/lean-token/scripts/verifie.py
 ```
 On our side, on 27 December 2026: **133 checks passed, 0 failed**. They do not only cover what works. They kill commands midway, fill the disk, and compare two identical commands twenty times to see whether the tool invents a gain. The scripts print in French; `bon` means passed, `raté` means failed. Excerpt:
 ```text
