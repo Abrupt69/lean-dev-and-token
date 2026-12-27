@@ -1,6 +1,7 @@
 # Lean Token
 
-**Du brouillard à la méthode : la chasse aux tokens qui ne résolvent rien.**
+**Mettre la méthode lean dans les tokens.**\
+Du brouillard à la méthode : la chasse aux tokens qui ne résolvent rien.
 
 *[English](README.md)*
 

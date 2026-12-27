@@ -1,6 +1,7 @@
 # Lean Token
 
-**From fog to method: hunting the tokens that solve nothing.**
+**Add the lean method to the token.**\
+From fog to method: hunting the tokens that solve nothing.
 
 *[Français](LISEZMOI.md)*
 
