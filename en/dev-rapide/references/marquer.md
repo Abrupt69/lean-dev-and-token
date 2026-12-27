@@ -39,5 +39,21 @@ Roofs and balconies of a whole district (8.2 million cells).
 
 Three rules were wrong at first and the comparison showed it: a foot holds on an edge even when its middle is over the void; one cell can have two levels; a drop along a wall must also look at the next cell. At the time of the measurement, no body of the game had walked on these marks yet.
 
-## The same order elsewhere: code, leave a little bounded chance, correct
-Hands on an object, behaviours, furnishing a flat, movements: write as a rule what is known, draw a little chance within bounds, and let the loop fix only the rest. Our gain is measured for passages only.
+## The same order elsewhere: code, leave a little chance, correct
+| Work | We code | Chance, bounded | The loop only |
+|---|---|---|---|
+| Hands on a weapon or object | two grip points and the direction of each finger, written in the model | none | brings the fingers into contact, within 2 mm |
+| Behaviours | gauges (fear, anger, discipline) and rules that choose a mark | character drawn per person | adjusts a few thresholds |
+| Furnishing a flat | what goes against a wall, what stays clear in front of a door | furniture, wear, mess | checks that you can get through everywhere |
+| Tuning a difficulty | the formula, with its units | drawing of events | plays a hundred games by computation, then a real one |
+
+Gain measured for passages only (above). For the other rows, the order is our working rule, not a measurement.
+
+## The same for movements: an idea to try, gain not measured
+Learning a gesture from scratch forces the machine to rediscover what is already known. The proposed order:
+1. **Code the gesture**: four to eight key poses, their durations, where feet and hands bear. The marks give the target (edge, cover, step).
+2. **A little chance, bounded**: duration ±10%, side, range, head, small imbalance. Drawn from the character's identity, so that it keeps its gait. The bounds are those of the joints.
+3. **A short reinforcement, only to correct**: it starts from the coded gesture and adds only a small limited correction (ground, push, weight). It may not redo the gesture.
+4. **Do without it** when the coded gesture already holds. Reinforcement is for gestures that touch the world: getting up, taking a hit, stumbling, pulling oneself up.
+
+Measure it on **one gesture** before extending it: time to 95% success, from scratch against starting from the coded gesture, same empty set, same score. Look at the picture too: a good score with an ugly gesture is a failure.

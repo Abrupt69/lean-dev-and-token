@@ -333,6 +333,7 @@ def essaie_ce_qui_reste():
 
 
 if __name__ == "__main__":
+    if {"-h", "--help"} & set(sys.argv[1:]): print(__doc__); sys.exit(0)
     voulus = sys.argv[1:] or OUTILS
     if set(voulus) - set(OUTILS): sys.exit(__doc__)
     with tempfile.TemporaryDirectory(prefix="dev-rapide-") as t:

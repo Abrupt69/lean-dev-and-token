@@ -21,9 +21,12 @@ The scene plays **once**. Six cameras film it at the same time, side by side in 
 5. Note second, view, defect, supposed cause. Fix **all** the defects of the scene, then film again once.
 
 ## Pitfalls
-- **A defect the player cannot see is not urgent.**
+- **A defect the player cannot see is not urgent.** Note it, do not stop everything for it. It matters if the game ever shows that side.
 - What is tuned on the player's camera (face detail, distance detail) stays tuned on it.
+- What exists only for the player (arms with no body) looks cut off in the other views. The blue marker shows where the player stands.
+- A camera inside a wall shows nothing: the script stops 12 cm before the obstacle.
 - Frames per second measured during this control are worthless: the scene is drawn six times.
+- The program can stay open after the end. Close it as soon as the end line is written, or it keeps its place in the queue.
 
 ## Seen with it (a Godot game, 2026-12-25)
 A 33 s struggle, already watched several times through the player's eyes: on the first pass, the side view showed a coat stuck to each thigh and split at the back. Six views rendered in about 3 minutes, 1920 x 1080, 30 frames per second, RTX 3070 Ti. Time saved against six separate renders **not measured**.

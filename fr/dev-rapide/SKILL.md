@@ -1,6 +1,6 @@
 ---
 name: dev-rapide
-description: Raccourcit la boucle « je modifie, j'essaie, je recommence » d'un projet, sans rien contrôler de moins. À charger quand les essais ou le démarrage sont trop longs, quand on rejoue des essais pour rien, quand des agents attendent ou se gênent, avant de lancer une longue série d'essais ou un long calcul, quand il faut prouver un gain avant / après, ou quand on entend « c'est trop long », « accélère le développement », « optimise les tests ». Vaut pour tout langage. Contient des scripts prêts à l'emploi (où part le temps, essai déjà bon, file d'attente, essais en parallèle, comparaison avant / après, contrôle des outils). Sur un projet Godot, charger aussi pour une ouverture lente, une image saccadée, une foule ou une physique trop lourde, des essais sans image. Contient aussi la méthode « marquer au lieu d'explorer » (passages, chutes, prises, abris lus dans les données). Contient une fiche pour modéliser bâtiments, objets, armes et véhicules du grossier vers le détail. Pas pour chercher la cause d'une panne.
+description: Fait avancer un projet plus vite et avec moins de tokens, sans rien contrôler de moins. À charger quand les essais ou le démarrage sont trop longs, quand on rejoue des essais pour rien, quand des agents attendent ou se gênent, quand l'IA dépense trop, relit ou refait, quand une version n'en finit pas, avant de lancer une longue série d'essais, un long calcul ou plusieurs agents, quand il faut prouver un gain, ou quand on entend « c'est trop long », « ça bouffe des tokens », « taux de rebut », « gaspillage », « lean », « DMAIC », « optimise les tests ». Vaut pour tout langage. Contient des scripts : où part le temps, où partent les tokens, coût par tâche, code écrasé, essai déjà bon, file, essais en parallèle, avant / après. Fiches Godot (ouverture, image saccadée, foule, physique, essais sans image), modélisation du grossier vers le détail, passages et abris calculés au lieu d'explorés. Pas pour chercher la cause d'une panne.
 ---
 
 # Développer plus vite, sans rien contrôler de moins
@@ -12,6 +12,8 @@ La boucle, dans cet ordre :
 4. **Prouver** : plus rapide que l'écart entre passages, et même résultat.
 5. **Garder ou annuler.** Pas de gain prouvé : on annule et on le dit.
 6. **Mesurer encore**, ou s'arrêter (voir « Quand s'arrêter »).
+
+**C'est la dépense en tokens qui gêne, pas l'attente ?** Aller droit au cas 8 : même boucle, autres compteurs.
 
 **Coder d'abord, renforcer ensuite.** Avant de lancer une boucle d'essais, d'apprentissage ou d'agents, écrire en règle ce qu'on sait déjà. La boucle ne corrige que le reste, avec une limite de tours fixée avant. Trois tours sans progrès : la règle est fausse, la revoir au lieu de continuer (cas 7).
 
@@ -85,7 +87,7 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Série longue** : la couper en deux. D'abord l'essentiel (démarrer, enregistrer et reprendre, les gestes de base) plus les essais que la version touche : quelques minutes. Le reste derrière, lancé par un script, sans agent qui attend. Un raté bloque s'il empêche de se servir du programme ou abîme des données ; les autres vont dans la version suivante.
 - **En cascade, pas en force brute** : 1. le programme se lit sans erreur ; 2. ce qu'on vient de faire marche ; 3. ce qui y est relié marche encore (chercher qui utilise les fichiers changés) ; 4. l'essentiel ; 5. le reste, derrière. Arrêt au premier étage qui rate, et reprise à cet étage. Un raté trouvé à l'étage 5 montre un lien oublié : l'ajouter à l'étage 3.
 - **Version fermée** : dès que ses essais commencent, rien de neuf n'y entre. Une nouveauté va dans la suivante, sinon tout est rejoué à chaque ajout.
-- **Piège** : oublier un voisin. Le chercher par qui utilise le fichier changé, pas de mémoire. `--stop` ne sert jamais pour la série de livraison.
+- **Piège** : oublier un voisin. Le chercher par qui utilise le fichier changé, pas de mémoire. L'arrêt se fait **entre** deux étages : dans un étage, on va au bout pour avoir tous les ratés d'un coup. `--stop` ne sert donc que pendant la mise au point.
 
 ### Cas 7. On explore pour découvrir ce que les données disent déjà
 - **Signe** : un long calcul essaie des milliers de cas (passages, chutes, prises, combinaisons) alors que la forme ou la règle est connue.
@@ -99,7 +101,7 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Avant de lancer** : ce travail doit-il être fait maintenant ? Déjà fait ailleurs ? Une tâche est-elle ouverte ? Un travail en double bien optimisé reste un gaspillage.
 - **Faire** : une tâche ouverte à la fois, une livraison par sujet, une seule copie du projet. Seul par défaut ; un agent reçoit les fichiers et les lignes utiles. Ce qui se compte passe par un script.
 - **Juger** au coût par tâche **restée bonne**, reprises et abandons compris (`cout-par-tache.py`), jamais au nombre de tokens seul. Un contrôle qui évite une reprise se garde, même s'il coûte.
-- **Piège** : trop comprimer ce que l'IA lit. Dans une étude, 38 % de sorties d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
+- **Piège** : trop comprimer ce que l'IA lit. Dans une étude (arXiv 2607.12161), 38 % de tokens d'outils en moins ont donné 6,8 % de facture en plus. Gaspillages, causes et preuves : [qui-fait-quoi.md](references/qui-fait-quoi.md).
 - **Démarche complète**, pour tout projet (définir, mesurer, analyser, améliorer, contrôler) : [dmaic.md](references/dmaic.md).
 
 ## 3. Prouver le gain
@@ -138,21 +140,19 @@ Un REX est un retour d'expérience : ce qui a coûté du temps, pourquoi, et ce 
 Ajouter : machine et date ; nombre de contrôles avant et après ; faute remise exprès, vue ou non ; ce qui a été annulé et pourquoi ; ce qui n'a pas été essayé. Chaque chiffre dit s'il est **mesuré**, **documenté** (source) ou **rapporté** (source). Un gain nul s'écrit « aucun gain ».
 
 ## Les neuf scripts
-Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne toutes les options. La commande vient après `--`.
+Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` donne les options, [outils.md](references/outils.md) les codes rendus et les limites. La commande vient après `--`.
 
-| Script | Usage | À savoir |
-|---|---|---|
-| `ou-passe-le-temps.py` | `SOURCES... [--depuis HEURES] [--essais EXPR] [--regle "nom=EXPR"] [--longues N]` ou `--note F.tsv -- CMD` | Lecture seule, sauf `--note` qui lance la commande et rend son code. « Dort ou attend » : avec `--note` seulement, pas sous Windows. La sortie montre des commandes : la relire avant de la partager. |
-| `deja-bon.py` | `NOM [--dep CHEMIN]... [--exclut MOTIF] [--env NOM] [--attendu FINI] [--interdit ERREUR] [--perime HEURES] [--exact] [--tout] -- CMD` | `--tout` (ou `TOUT=1`) rejoue tout : pour la livraison. Textes cherchés à la lettre près, majuscules comprises. Ne voit ni base, ni réseau, ni heure. Au-delà de 20 Mo, taille et date seulement, sauf `--exact`. |
-| `file-places.py` | `[--groupe NOM] [--places N] [--libre MO] [--ecart S] [--ressource NOM] [--seul] [--patience S] [--duree S] [--dossier D] -- CMD` ou `--etat` | Code 75 : jamais partie. Code 124 : arrêtée. Pas de Windows sans WSL. |
-| `plusieurs.py` | `[-j N] [--libre MO] [--duree S] [--attendu FINI] [--interdit ERREUR] [--stop] [--nettoie] [--journaux D] LISTE.txt` ou `-- "cmd 1" "cmd 2"` | Liste : `nom :: commande` par ligne. Donne `ESSAI_PLACE` et `ESSAI_DOSSIER` à chacun. Code 0 si toutes ont réussi. |
-| `avant-apres.py` | `--avant CMD --apres CMD [--passages N] [--chauffe N] [--prepare CMD] [--sortie-identique] [--produit-avant C --produit-apres C] [--lancements N --minutes M] [--journal F]` ou `--durees-avant F --durees-apres F` | Code 0 : plus rapide. 1 : pas prouvé. 3 : résultat différent ou pas comparable. 4 : une commande a échoué. |
-| `cout-par-tache.py` | `TACHES.jsonl DOSSIER_DE_TRANSCRIPTIONS... [--reprise "B=A"] [--json]` | Lecture seule. Une ligne par tâche : `nom`, `debut`, `fin`, et `abandon` ou `reprise_de`. Compte aussi un travail étranger fait à la même heure : donner le dossier du projet seulement. Code 2 : pas de réponse possible. |
-| `ou-partent-les-tokens.py` | `./DOSSIER_DE_TRANSCRIPTIONS... [--jours 7] [--json]` | Lecture seule. Relu ou écrit, agents ou session principale, par jour. Dit où ça part, pas si c'était utile. |
-| `ce-qui-reste.py` | `[DOSSIER_GIT] [--jours 30] [--ext .py,.ts] [--sans MOTIF] [--json]` | Lecture seule. Lignes écrites, encore là ou écrasées depuis. Ne voit pas ce qui est refait avant d'être enregistré. |
-| `verifie.py` | sans option, ou un nom d'outil | Contrôle les huit autres, pas `scripts/godot/` ni l'atelier. À lancer sur une nouvelle machine ou après avoir touché un script. |
-
-À part, `atelier-objet.py` montre un objet en cubes sous quatre angles, sans ouvrir de moteur. C'est le seul qui demande NumPy et Pillow ; il exécute le fichier `.py` qu'on lui donne. Voir la fiche « modeliser ».
+| Question | Script |
+|---|---|
+| Où part le temps ? | `ou-passe-le-temps.py` |
+| Où partent les tokens ? | `ou-partent-les-tokens.py` |
+| Combien coûte une tâche restée bonne, et quel rebut ? | `cout-par-tache.py` |
+| Qu'est-ce qui a été écrit puis écrasé ? | `ce-qui-reste.py` |
+| Cet essai est-il déjà bon ? | `deja-bon.py` |
+| Comment partager la machine ? | `file-places.py` |
+| Comment lancer plusieurs essais ? | `plusieurs.py` |
+| Est-ce vraiment plus rapide ? | `avant-apres.py` |
+| Les outils marchent-ils ici ? | `verifie.py` |
 
 ## Fiches à lire seulement si besoin
 - Projet **Godot** (un fichier `project.godot`) : lire la fiche du problème, pas les quatre. [Ouverture](references/godot-ouverture.md), [graphismes](references/godot-graphismes.md), [foule et physique](references/godot-foule-physique.md), [essais](references/godot-essais.md).
@@ -163,15 +163,3 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 - **Régler un geste** qui rate selon l'endroit (grimpe, prise, abri) : [petit-morceau.md](references/petit-morceau.md).
 - **Trop de copies, ou quelqu'un essaie pendant qu'on corrige** : [en-direct.md](references/en-direct.md). Un seul dossier, copies jetables, fichiers rechargés sans fermer le programme.
 - **Trouver les défauts** d'une animation, d'un contact ou d'une cinématique : [plusieurs-cameras.md](references/plusieurs-cameras.md). La scène se joue une fois, six caméras la filment côte à côte.
-
-## Gains réels, sur un jeu Godot qui charge une ville
-Médianes, mêmes résultats d'essai des deux côtés. Mesurés par l'auteur de chaque partie, avant de tout réunir ; la dernière ligne, sur la version réunie. Le gain réel sera relevé à la fin du développement. Un autre projet gagnera plus ou moins : mesurer, ne pas promettre ces chiffres.
-
-| Quoi | Avant | Après | Passages | Matériel, date |
-|---|---|---|---|---|
-| Ouvrir une ville entière, sans image : données calculées gardées sur disque | 13,2 s | 3,2 s | 3 | portable 6 cœurs, 24/12/2026 |
-| Ouvrir seulement le morceau utile, sans ce qui ne sert qu'à l'œil | 14,3 s | 0,96 s | 3 | portable 6 cœurs, 24/12/2026 |
-| Le plus court essai du joueur : décor vide au lieu de la ville | 16,4 s | 3,3 s | 3 | portable 6 cœurs, 24/12/2026 |
-| Trois essais : une seule ouverture au lieu de trois, départ allégé | 62,7 s | 11,1 s | 3 | fixe 4 cœurs, 24/12/2026 |
-| Un essai de porte, décor vide au lieu du village : **aucun gain** | 13,9 s | 14,0 s | 3 | portable 6 cœurs, 24/12/2026 |
-| 13 essais courants du jeu, somme de leurs durées, départ allégé | 298 s | 173 s | 1 | portable 6 cœurs, 24/12/2026 |

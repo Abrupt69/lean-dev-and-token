@@ -34,7 +34,7 @@
 - Preuve que la cascade voit juste : remettre une faute exprès. L'étage 2 ou 3 doit la trouver.
 
 ## Ce qu'on a mesuré, et ce qu'on ne sait pas encore
-Jeu Godot qui charge une ville, fixe 8 cœurs, 27/12/2026.
+Jeu Godot qui charge une ville, fixe 4 cœurs, 8 fils, 27/12/2026.
 - **Mesuré** (durées d'un passage déjà fait) : 105 essais, 3,8 h de calcul, soit environ 1 h 55 en deux moitiés côte à côte. Dans une série complète, monter tous les appartements prend 63 min et parcourir les rues 34 min.
 - **Estimé** : 15 essais essentiels, environ 15 min avant de décider, au lieu d'environ 1 h 55.
 - **Pas encore prouvé** : le gain de la cascade entière. À remplir après la première version livrée avec elle : durée du lot posé à la livraison, essais joués, bugs trouvés seulement à l'étage 5.

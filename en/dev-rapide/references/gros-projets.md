@@ -34,7 +34,7 @@ Read this when a version never ends, when the test series goes over 30 minutes, 
 - Proof that the cascade sees well: put a fault back on purpose. Level 2 or 3 must find it.
 
 ## What we measured, and what we do not know yet
-A Godot game that loads a city, 8-thread desktop, 27 December 2026.
+A Godot game that loads a city, 4-core, 8-thread desktop, 27 December 2026.
 - **Measured** (durations of a run already done): 105 tests, 3.8 h of computation, so about 1 h 55 in two halves side by side. In a full series, climbing every flat takes 63 min and walking the streets 34 min.
 - **Estimated**: 15 essential tests, about 15 min before deciding, instead of about 1 h 55.
 - **Not proven yet**: the gain of the whole cascade. To be filled in after the first version delivered with it.
