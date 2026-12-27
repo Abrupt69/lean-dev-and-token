@@ -1,7 +1,7 @@
 <h1 align="center">Lean Dev and Token</h1>
 
-<p align="center"><b>A token saved is not always a token well used.</b><br>
-The lean method, from the factory floor: develop faster and spend fewer tokens.<br>
+<p align="center"><b>The lean method, applied to building software with AI.</b><br>
+The whole journey, from the first problem to the final number.<br>
 Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in English and French.</p>
 
 <picture>
@@ -9,55 +9,9 @@ Free skills for <a href="https://code.claude.com/docs">Claude Code</a>, in Engli
   <img src="images/banniere-en-clair.svg" alt="A tangled line becomes a straight line with seven steps: queue, snapshot, before, change, after, enter, done" width="100%">
 </picture>
 
-<p align="center"><a href="#get-started">Get started</a> · <a href="#the-four-skills">The skills</a> · <a href="#the-method">The method</a> · <a href="SUMMARY.md">In one page</a> · <a href="STORY.md">The story</a> · <a href="LISEZMOI.md">Français</a></p>
+<p align="center"><a href="#get-started">Get started</a> · <a href="#the-journey">The journey</a> · <a href="#where-it-leads-the-oee-of-a-token">OEE</a> · <a href="#where-this-could-go">What's next</a> · <a href="#the-four-skills">The skills</a> · <a href="SUMMARY.md">In one page</a> · <a href="LISEZMOI.md">Français</a></p>
 
-One person was building a video game with two AIs. At first, it moved fast. Five days later, every step cost more, and one version never got finished. So we measured where the money was going:
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/chiffres-en-sombre.svg">
-  <img src="images/chiffres-en-clair.svg" alt="82% of the cost is context loaded or reread; an agent costs 4.3 times more after five days; 28% of the cost is paid twice, because of waiting" width="100%">
-</picture>
-
-The cause was not the model. **Nothing stopped us from starting something new before finishing what was open.** So we turned our rules into programs. [Read the story and the numbers](STORY.md)
-
-## Factory methods, applied to an AI
-
-Before buying a second machine, a good factory checks how well the first one is running. We did the same with tokens: find the waste, find its cause, and block it.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/usine-en-sombre.svg">
-  <img src="images/usine-en-clair.svg" alt="Before, over 7 days: 25% of the cost paid twice. Since, over the first 16 hours: under 1%" width="100%">
-</picture>
-
-**First numbers, still rough** (27 December 2026):
-
-| | Before, 7 days | Since, first 16 hours |
-|---|---|---|
-| Cost paid twice, after a wait | 25% | under 1% |
-| Time spent waiting | 25% | close to 0% |
-| Tokens saved (estimate) | | 3 to 24% |
-
-Read these numbers with caution: the count is partial, and we have also launched far fewer agents since, which explains most of the drop. So 24% is the high estimate; comparing like with like, the saving is about 3%. Quality is not included yet.
-
-### The OEE of a token
-
-Everyone counts the tokens they save. But a token saved is not always a token **well used**: skip a useful check, and you may have to redo the work. Factories have a metric for this: OEE (overall equipment effectiveness), the share of planned time a machine spends making good parts. We adapted it to AI: the share of spending that did real work. [Explained without jargon, in one page](SUMMARY.md)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/cent-en-sombre.svg">
-  <img src="images/cent-en-clair.svg" alt="Out of 100 tokens paid for: before, at best 73 did real work; since, at best 97" width="100%">
-</picture>
-
-The three rates are multiplied, so a single bad one drags the whole result down.
-
-| **Yield = M × L × Q** | The question | Before | Since |
-|---|---|---|---|
-| **M**, memory | Was context paid again after a wait? | 75% | 99% |
-| **L**, length | Are sessions the right length? (estimated) | 97% | 97% |
-| **Q**, quality | Did the work hold up? | not measured | not measured |
-| **M × L** | The yield, without quality | **73%** | **97%** |
-
-Until quality is measured, 97% is a ceiling, not our OEE: if 10% of the work had to be redone, it would drop to 87%. And as noted above, M rose mostly because we launched almost no agents. [How it is calculated](en/lean-token/references/formule.md)
+Building with AI is very fast, at first. Then too many things are open at once, you wait, you redo work, and every step costs more. A continuous improvement engineer recognized a factory-floor problem, and applied factory-floor methods to it.
 
 ## Get started
 
@@ -72,6 +26,104 @@ python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
 
 The last line checks the tools on your machine in about a minute. Then, in Claude Code, just say "the tests take too long" or type `/lean-token`. You need Python 3.8 or later. Tested on Linux only. The scripts still print in French.
+
+## The journey
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/dmaic-en-sombre.svg">
+  <img src="images/dmaic-en-clair.svg" alt="DMAIC in five steps: define, measure, analyze, improve, control" width="100%">
+</picture>
+
+### D. Define: everything is going in all directions
+
+After a few days, every step cost more than the last, and one version never got finished.
+
+> "Let's stop everything and take stock. It's going in all directions, isn't it?"
+
+### M. Measure: where does the money really go?
+
+One week of work, counted:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chiffres-en-sombre.svg">
+  <img src="images/chiffres-en-clair.svg" alt="82% of the cost is context loaded or reread; an agent costs 4.3 times more after five days; 28% of the cost is paid twice, because of waiting" width="100%">
+</picture>
+
+The AI spends most of its budget reading, not writing. And when an agent waits more than five minutes, its cache expires: it reads everything again, and you pay for everything again.
+
+### A. Analyze: find the cause, not the culprit
+
+| | In a factory | With an AI |
+|---|---|---|
+| **Muda** | waste | rereading, waiting, redoing |
+| **Muri** | overload | too many agents, too many open topics |
+| **Mura** | unevenness | launching everything at once, then waiting |
+
+Five whys later, the cause was not the model. **Nothing stopped us from starting something new before finishing what was open.** [The five whys](STORY.md)
+
+And one trap: **a token saved is not always a token well used.** Skip a useful check, and you may have to redo the work and pay again.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/trois-en-sombre.svg">
+  <img src="images/trois-en-clair.svg" alt="A well-used token moves the work forward. A truly saved token is never missed. A false saving comes back to be paid for." width="100%">
+</picture>
+
+### I. Improve: one task starts, one task ends
+
+This is one-piece flow. And because people forget rules, a program enforces this one, like a mistake-proofing device (poka-yoke): with no open task, the commit is refused.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/methode-en-sombre.svg">
+  <img src="images/methode-en-clair.svg" alt="Seven steps: queue, snapshot, tests before, change in a copy, tests after, enter as one block, done. A failure leads to a second attempt, then back to the queue" width="100%">
+</picture>
+
+1. **One open task.** Anything that changes the project is done one at a time. Anything that only reads it can run in parallel.
+2. **Compare before and after.** Known failures are recorded, so a new one stands out.
+3. **Two attempts, then roll back.** Never patch a patch.
+
+To try the lock on its own, from inside a git repository: `python3 /path/to/lean-dev-and-token/atelier/une-tache.py installe`.
+
+We also prepare once what never changes (SMED), and load only what is needed:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/resultats-en-sombre.svg">
+  <img src="images/resultats-en-clair.svg" alt="Durations before and after, on four tasks" width="100%">
+</picture>
+
+### C. Control: faster, but still as good?
+
+We replayed 12 everyday tests on the old and new versions: same answers, apart from compute times and added checks. Then we introduced seven faults on purpose to see whether the tests would catch them. Two slipped through, and we fixed the checks. [The evidence](PROOF.md)
+
+## Where it leads: the OEE of a token
+
+In a factory, OEE (overall equipment effectiveness) is the share of planned time a machine spends making good parts. Adapted to AI: out of 100 tokens paid for, how many did real work?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/cent-en-sombre.svg">
+  <img src="images/cent-en-clair.svg" alt="Out of 100 tokens paid for: before, at best 73 did real work; since, at best 97" width="100%">
+</picture>
+
+| **Yield = M × L × Q** | The question | Before, 7 days | Since, first 16 hours |
+|---|---|---|---|
+| **M**, memory | Was context paid for again after a wait? | 75% | 99% |
+| **L**, length | Are sessions the right length? (estimated) | 97% | 97% |
+| **Q**, quality | Did the work hold up? | not measured | not measured |
+| **M × L** | The yield, without quality | **73%** | **97%** |
+
+**97% is a ceiling, not our OEE yet**: if 10% of the work had to be redone, it would drop to 87%. M rose mostly because we launch far fewer agents. Comparing like with like, the token saving is about 3%; the high estimate is 24%. [How it is calculated](en/lean-token/references/formule.md)
+
+It reads the same way as on the shop floor: before buying a second machine, check how well the first one is running. The same goes for adding an agent.
+
+## Where this could go
+
+This is very new, and we do not know yet how the skill will be used elsewhere. These are ideas, not promises:
+
+1. **Measure quality**, by counting the tasks that had to be redone, to get a complete OEE.
+2. **Try it on other projects**: a website, an application, documents. Do the same leaks show up?
+3. **Track a team's OEE**: several people, several agents, one number, and an alert when it drops.
+4. **Go the other way**: bring AI back to the shop floor with [`lean-token-qualite`](en/lean-token-qualite/SKILL.md) (Pareto, OEE, control charts), still experimental.
+
+Trying it on another project? [Tell us how it went](https://github.com/Abrupt69/lean-dev-and-token/issues), especially if it did nothing. No confidential data, please: a small made-up file is enough.
 
 ## The four skills
 
@@ -101,36 +153,12 @@ Pareto sur 6 ligne(s), total 200, colonne « nombre »
 
 The program calculates, the AI explains, the person decides.
 
-## The method
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/methode-en-sombre.svg">
-  <img src="images/methode-en-clair.svg" alt="Seven steps: queue, snapshot, tests before, change in a copy, tests after, enter as one block, done. A failure leads to a second attempt, then back to the queue" width="100%">
-</picture>
-
-1. **One open task.** Anything that changes the project is done one at a time. Anything that only reads it can run in parallel.
-2. **Compare before and after.** Known failures are recorded, so a new one stands out.
-3. **Two attempts, then roll back.** Never patch a patch.
-
-**Tests run from fastest to slowest** and stop at the first failure: the code loads, the change works, whatever depends on it works, the essentials work, and everything else runs afterwards.
-
-| Who | What for |
-|---|---|
-| The program | Count, compare, keep the queue, hold the lock, say yes or no |
-| The AI | Understand, find the cause, write the fix and the program |
-| The human | Direction, taste, priorities, risk, and the final "yes, that's good" |
-
-To try the lock on its own, from inside a git repository: `python3 /path/to/lean-token/atelier/une-tache.py installe`.
-
 ## What we have not proven
 - **The gain.** The first numbers above cover 16 hours of a partial count. They show a trend, not proof. We will add the next ones, good or bad.
 - **Anywhere but here.** One main project, one team, no control group.
 - **Quality on real data.** The calculations match published examples, but the skill has not been used on a shop floor yet.
 
 The AI that wrote this page also took part in the work. [Our calculations, our mistakes and their corrections](STORY.md#how-much-can-be-saved)
-
-## Try it, and tell us what breaks
-Tell us what is wrong, unclear or useless: it helps more than a compliment. [Open an issue](https://github.com/Abrupt69/lean-dev-and-token/issues), without any confidential data. A small made-up file that shows the problem is enough.
 
 ## Read more
 | Page | What is in it |

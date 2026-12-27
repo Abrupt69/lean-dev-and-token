@@ -1,7 +1,7 @@
 <h1 align="center">Lean Dev and Token</h1>
 
-<p align="center"><b>Un token économisé n'est pas forcément un token bien utilisé.</b><br>
-La méthode lean, venue de l'usine, pour développer plus vite et dépenser moins de tokens.<br>
+<p align="center"><b>La méthode lean, appliquée au développement avec une IA.</b><br>
+Toute la démarche, du premier problème au dernier chiffre.<br>
 Des skills gratuits pour <a href="https://code.claude.com/docs">Claude Code</a>, en français et en anglais.</p>
 
 <picture>
@@ -9,61 +9,15 @@ Des skills gratuits pour <a href="https://code.claude.com/docs">Claude Code</a>,
   <img src="images/banniere-fr-clair.svg" alt="Un trait emmêlé devient une ligne droite avec sept étapes : file, photo, avant, modifier, après, entrée, fini" width="100%">
 </picture>
 
-<p align="center"><a href="#commencer">Commencer</a> · <a href="#les-quatre-skills">Les skills</a> · <a href="#la-méthode">La méthode</a> · <a href="SYNTHESE.md">En une page</a> · <a href="HISTOIRE.md">L'histoire</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="#commencer">Commencer</a> · <a href="#la-démarche">La démarche</a> · <a href="#larrivée--le-trs-dun-token">Le TRS</a> · <a href="#où-ça-peut-aller">La suite</a> · <a href="#les-quatre-skills">Les skills</a> · <a href="SYNTHESE.md">En une page</a> · <a href="README.md">English</a></p>
 
-Une personne construit un jeu vidéo avec deux IA. Au début, ça va vite. Cinq jours plus tard, chaque pas coûte plus cher et la version ne finit plus. On a compté où partait la dépense :
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/chiffres-fr-sombre.svg">
-  <img src="images/chiffres-fr-clair.svg" alt="82 % du coût est du contexte chargé ou relu ; un agent coûte 4,3 fois plus au bout de cinq jours ; 28 % du coût est payé deux fois, à force d’attendre" width="100%">
-</picture>
-
-La cause n'était pas le modèle. **Rien ne nous empêchait de commencer autre chose avant d'avoir fini.** On a donc transformé nos règles en programmes. [Lire l'histoire et les calculs](HISTOIRE.md)
-
-## Les méthodes de l'usine, appliquées à une IA
-
-Avant d'acheter une deuxième machine, un bon atelier regarde le rendement de la première. Nous avons fait de même avec les tokens : trouver le gaspillage, trouver sa cause, puis la bloquer.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/usine-fr-sombre.svg">
-  <img src="images/usine-fr-clair.svg" alt="Avant, sur 7 jours : 25 % du coût payé deux fois. Depuis, sur les 16 premières heures : moins de 1 %" width="100%">
-</picture>
-
-**Premiers chiffres, encore approximatifs** (27 décembre 2026) :
-
-| | Avant, 7 jours | Depuis, 16 premières heures |
-|---|---|---|
-| Coût payé deux fois, après une attente | 25 % | moins de 1 % |
-| Temps passé à attendre | 25 % | presque 0 % |
-| Tokens économisés (estimation) | | 3 à 24 % |
-
-Ces chiffres sont à lire avec prudence : la mesure est partielle, et nous avons aussi lancé beaucoup moins d'agents depuis, ce qui explique l'essentiel de la baisse. 24 % est donc l'estimation haute ; à travail comparable, l'économie est d'environ 3 %. La qualité n'est pas encore comptée.
-
-### Le TRS d'un token
-
-Tout le monde compte les tokens économisés. Mais un token économisé n'est pas forcément un token **bien utilisé** : si l'on supprime un contrôle utile, on risque de devoir refaire le travail. L'usine a un indicateur pour cela : le TRS (taux de rendement synthétique), la part du temps prévu pendant laquelle une machine produit de bonnes pièces. Nous l'avons adapté à l'IA : la part de la dépense qui a vraiment servi. [L'explication sans jargon, en une page](SYNTHESE.md)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/cent-fr-sombre.svg">
-  <img src="images/cent-fr-clair.svg" alt="Sur 100 tokens payés : avant, 73 au mieux ont servi ; depuis, 97 au mieux" width="100%">
-</picture>
-
-Les trois taux se multiplient : un seul mauvais taux suffit à faire chuter le résultat.
-
-| **Rendement = M × L × Q** | La question | Avant | Depuis |
-|---|---|---|---|
-| **M**, mémoire | A-t-on repayé du contexte après une attente ? | 75 % | 99 % |
-| **L**, longueur | Les sessions ont-elles la bonne longueur ? (estimé) | 97 % | 97 % |
-| **Q**, qualité | Le travail est-il resté bon ? | non mesurée | non mesurée |
-| **M × L** | Le rendement, sans la qualité | **73 %** | **97 %** |
-
-Tant que la qualité n'est pas mesurée, 97 % est un plafond et non notre TRS : avec 10 % de travail à refaire, il tomberait à 87 %. De plus, comme expliqué plus haut, M a surtout augmenté parce que nous n'avons presque plus lancé d'agents. [Le détail du calcul](fr/lean-token/references/formule.md)
+Développer avec une IA va très vite, au début. Puis on ouvre trop de sujets, on attend, on refait, et chaque étape coûte plus cher. Un ingénieur amélioration continue y a reconnu un problème d'atelier, et lui a appliqué les méthodes de l'atelier.
 
 ## Commencer
 
-**Sans rien installer :** [copiez les instructions](INSTRUCTIONS.md) dans les réglages de Claude.
+**Sans rien installer :** [copiez les instructions](INSTRUCTIONS.md) dans les réglages de Claude.
 
-**Avec les outils :** téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :
+**Avec les outils :** téléchargez ce dépôt, ouvrez un terminal dans son dossier, puis :
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -71,7 +25,105 @@ cp -r fr/lean-token ~/.claude/skills/
 python3 ~/.claude/skills/lean-token/scripts/verifie.py
 ```
 
-La dernière ligne contrôle les outils sur votre machine, en une minute environ. Ensuite, dans Claude Code, dites simplement « les tests sont trop longs », ou tapez `/lean-token`. Il faut Python 3.8 ou plus. Essayé sous Linux seulement.
+La dernière ligne contrôle les outils sur votre machine, en une minute environ. Ensuite, dans Claude Code, dites simplement « les tests sont trop longs », ou tapez `/lean-token`. Il faut Python 3.8 ou plus. Essayé sous Linux seulement.
+
+## La démarche
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/dmaic-fr-sombre.svg">
+  <img src="images/dmaic-fr-clair.svg" alt="DMAIC en cinq étapes : définir, mesurer, analyser, innover, contrôler" width="100%">
+</picture>
+
+### D. Définir : ça part dans tous les sens
+
+Au bout de quelques jours, chaque étape coûtait plus cher que la précédente, et une version ne finissait plus.
+
+> « Viens on arrête tout, on fait un point après, ça part dans tous les sens un peu, non ? »
+
+### M. Mesurer : où part vraiment la dépense ?
+
+Une semaine de travail, comptée :
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chiffres-fr-sombre.svg">
+  <img src="images/chiffres-fr-clair.svg" alt="82 % du coût est du contexte chargé ou relu ; un agent coûte 4,3 fois plus au bout de cinq jours ; 28 % du coût est payé deux fois, à force d’attendre" width="100%">
+</picture>
+
+L'IA passe l'essentiel de son budget à lire, pas à écrire. Et quand un agent attend plus de cinq minutes, sa mémoire temporaire expire : il relit tout, et on repaie tout.
+
+### A. Analyser : la cause, pas le coupable
+
+| | En usine | Avec une IA |
+|---|---|---|
+| **Muda** | le gaspillage | relire, attendre, refaire |
+| **Muri** | la surcharge | trop d'agents, trop de sujets ouverts |
+| **Mura** | l'irrégularité | tout lancer d'un coup, puis attendre |
+
+Cinq « pourquoi ? » plus tard, la cause n'était pas le modèle. **Rien ne nous empêchait de commencer autre chose avant d'avoir fini.** [Les cinq pourquoi](HISTOIRE.md)
+
+Et un piège : **un token économisé n'est pas forcément un token bien utilisé.** Si l'on supprime un contrôle utile, il faut parfois refaire le travail, et l'on repaie.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/trois-fr-sombre.svg">
+  <img src="images/trois-fr-clair.svg" alt="Un token bien utilisé fait avancer le travail. Un token vraiment économisé n’a jamais manqué. Une fausse économie revient se faire payer." width="100%">
+</picture>
+
+### I. Innover : une tâche commence, une tâche finit
+
+C'est le pièce à pièce. Et comme une règle s'oublie, un programme la fait respecter, comme un détrompeur (poka-yoke) : sans tâche ouverte, l'enregistrement est refusé.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/methode-fr-sombre.svg">
+  <img src="images/methode-fr-clair.svg" alt="Sept étapes : file, photo, essais avant, modification dans une copie, essais après, entrée d’un seul bloc, fini. Un raté mène à une deuxième tentative, puis au retour dans la file" width="100%">
+</picture>
+
+1. **Une seule tâche ouverte.** Ce qui change le projet passe l'un après l'autre. Ce qui le lit seulement peut avancer en parallèle.
+2. **Comparer avant et après.** Les anciens ratés sont connus, donc un nouveau se voit.
+3. **Deux tentatives, puis retour.** On ne répare jamais par-dessus une réparation.
+
+Pour essayer le verrou seul, depuis un dépôt git : `python3 /chemin/vers/lean-dev-and-token/atelier/une-tache.py installe`.
+
+On prépare aussi une seule fois ce qui ne change pas (SMED), et l'on ne charge que le nécessaire :
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/resultats-fr-sombre.svg">
+  <img src="images/resultats-fr-clair.svg" alt="Durées avant et après, sur quatre tâches" width="100%">
+</picture>
+
+### C. Contrôler : plus vite, mais toujours aussi bien ?
+
+12 essais courants, rejoués sur l'ancienne et la nouvelle version : mêmes réponses, à part les temps de calcul et les contrôles ajoutés. Puis sept fautes introduites exprès, pour voir si les essais les trouvaient : deux sont passées au travers, et les contrôles ont été corrigés. [Les preuves](PREUVES.md)
+
+## L'arrivée : le TRS d'un token
+
+En usine, le TRS (taux de rendement synthétique) dit quelle part du temps prévu une machine passe à produire de bonnes pièces. Adapté à l'IA : sur 100 tokens payés, combien ont vraiment servi ?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/cent-fr-sombre.svg">
+  <img src="images/cent-fr-clair.svg" alt="Sur 100 tokens payés : avant, 73 au mieux ont servi ; depuis, 97 au mieux" width="100%">
+</picture>
+
+| **Rendement = M × L × Q** | La question | Avant, 7 jours | Depuis, 16 premières heures |
+|---|---|---|---|
+| **M**, mémoire | A-t-on repayé du contexte après une attente ? | 75 % | 99 % |
+| **L**, longueur | Les sessions ont-elles la bonne longueur ? (estimé) | 97 % | 97 % |
+| **Q**, qualité | Le travail est-il resté bon ? | non mesurée | non mesurée |
+| **M × L** | Le rendement, sans la qualité | **73 %** | **97 %** |
+
+**97 % est un plafond, pas encore notre TRS** : avec 10 % de travail à refaire, il tomberait à 87 %. M a surtout augmenté parce que nous lançons beaucoup moins d'agents. À travail comparable, l'économie de tokens est d'environ 3 % ; l'estimation haute est de 24 %. [Le calcul](fr/lean-token/references/formule.md)
+
+Il se lit comme en atelier : avant d'acheter une deuxième machine, on regarde le rendement de la première. Avant d'ajouter un agent, c'est pareil.
+
+## Où ça peut aller
+
+C'est tout jeune, et nous ne savons pas encore comment ce skill sera utilisé ailleurs. Voici des pistes, pas des promesses :
+
+1. **Mesurer la qualité**, en comptant les tâches qu'il a fallu refaire, pour obtenir un TRS complet.
+2. **L'essayer sur d'autres projets** : un site, une application, des documents. Les mêmes fuites reviennent-elles ?
+3. **Suivre le TRS d'une équipe** : plusieurs personnes, plusieurs agents, un même chiffre, une alerte quand il baisse.
+4. **Faire le chemin inverse** : ramener l'IA dans l'atelier, avec [`lean-token-qualite`](fr/lean-token-qualite/SKILL.md) (Pareto, TRS, cartes de contrôle), encore à l'essai.
+
+Vous l'essayez sur un autre projet ? [Racontez-nous](https://github.com/Abrupt69/lean-dev-and-token/issues), surtout si ça n'a rien donné. Sans données confidentielles : un petit fichier inventé suffit.
 
 ## Les quatre skills
 
@@ -101,36 +153,12 @@ Pareto sur 6 ligne(s), total 200, colonne « nombre »
 
 Le programme calcule, l'IA explique, la personne décide.
 
-## La méthode
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/methode-fr-sombre.svg">
-  <img src="images/methode-fr-clair.svg" alt="Sept étapes : file, photo, essais avant, modification dans une copie, essais après, entrée d’un seul bloc, fini. Un raté mène à une deuxième tentative, puis au retour dans la file" width="100%">
-</picture>
-
-1. **Une seule tâche ouverte.** Ce qui change le projet passe l'un après l'autre. Ce qui le lit seulement peut avancer en parallèle.
-2. **Comparer avant et après.** Les anciens ratés sont connus, donc un nouveau se voit.
-3. **Deux tentatives, puis retour.** On ne répare jamais par-dessus une réparation.
-
-**Les essais vont du plus rapide au plus long**, avec arrêt au premier raté : ça se lit, ce qu'on a fait marche, ce qui y est relié marche, l'essentiel marche, puis tout le reste derrière.
-
-| Qui | Pour quoi |
-|---|---|
-| Le programme | Compter, comparer, ranger la file, tenir le verrou, dire oui ou non |
-| L'IA | Comprendre, trouver la cause, écrire la correction et le programme |
-| L'humain | La direction, le goût, la priorité, le risque, le « c'est bon » |
-
-Pour essayer le verrou seul, depuis un dépôt git : `python3 /chemin/vers/lean-token/atelier/une-tache.py installe`.
-
 ## Ce qu'on n'a pas prouvé
 - **Le gain.** Les premiers chiffres donnés plus haut couvrent 16 heures d'une mesure partielle. C'est une tendance, pas une preuve. Les suivants seront ajoutés, bons ou mauvais.
 - **Ailleurs que chez nous.** Un projet principal, une seule équipe, pas de groupe témoin.
 - **La qualité sur de vraies données.** Les calculs retrouvent des exemples publiés, mais le skill n'a pas encore servi en atelier.
 
 L'IA qui a rédigé cette page a aussi participé au travail. [Nos calculs, nos erreurs et leurs corrections](HISTOIRE.md#combien-peut-on-gagner-)
-
-## Essayez-le, et dites-nous ce qui casse
-Ce qui est faux, pas clair ou inutile nous intéresse plus qu'un compliment. [Écrivez-le ici](https://github.com/Abrupt69/lean-dev-and-token/issues), sans données confidentielles : un petit fichier inventé qui montre le problème suffit.
 
 ## Pour aller plus loin
 | Page | Ce qu'on y trouve |

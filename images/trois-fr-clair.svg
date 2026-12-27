@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 318" role="img" aria-label="Un token bien utilisé fait avancer le travail. Un token vraiment économisé n’a jamais manqué. Une fausse économie revient se faire payer." font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<style>.t{animation:9s ease-in-out infinite both}.u{animation-name:u}.v{animation-name:v}.w{animation-name:w}.f{animation:9s ease-out infinite both}.fu{animation-name:fu}.fw{animation-name:fw}@keyframes u{0%,6%{transform:translateX(0)}30%,100%{transform:translateX(346px)}}@keyframes v{0%,42%{transform:translateX(0);opacity:0}45%{transform:translateX(0);opacity:1}64%,100%{transform:translateX(346px);opacity:1}}@keyframes w{0%,52%{transform:translateX(0);opacity:0}55%{transform:translateX(0);opacity:1}76%,100%{transform:translateX(346px);opacity:1}}@keyframes fu{0%,29%{opacity:0}33%,100%{opacity:1}}@keyframes fw{0%,75%{opacity:0}80%,100%{opacity:1}}@media (prefers-reduced-motion:reduce){.t{animation:none;transform:translateX(346px)}.f{animation:none}}</style>
+<text x="2" y="46" font-size="23" font-weight="600" fill="#1f2328">Bien utilisé</text><text x="2" y="72" font-size="18" fill="#59636e">il a fait avancer le travail</text>
+<path d="M352 52H652" stroke="#d1d9e0" stroke-width="2"/>
+<rect x="668" y="34" width="36" height="36" fill="none" stroke="#59636e" stroke-width="2"/>
+<text x="726" y="58" font-size="18" fill="#2a78d6">payé une fois</text>
+<rect class="f fu" x="673" y="39" width="26" height="26" fill="#2a78d6"/>
+<circle class="t u" cx="340" cy="52" r="8" fill="#2a78d6"/>
+<path d="M0 104H900" stroke="#d1d9e0"/>
+<text x="2" y="152" font-size="23" font-weight="600" fill="#1f2328">Vraiment économisé</text><text x="2" y="178" font-size="18" fill="#59636e">il n’a jamais manqué</text>
+<path d="M352 158H652" stroke="#d1d9e0" stroke-width="2"/>
+<rect x="668" y="140" width="36" height="36" fill="none" stroke="#59636e" stroke-width="2"/>
+<text x="726" y="164" font-size="18" fill="#2a78d6">jamais payé</text>
+<rect  x="673" y="145" width="26" height="26" fill="#2a78d6"/>
+<circle cx="340" cy="158" r="8" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M0 210H900" stroke="#d1d9e0"/>
+<text x="2" y="258" font-size="23" font-weight="600" fill="#1f2328">Fausse économie</text><text x="2" y="284" font-size="18" fill="#59636e">il a manqué, il faut refaire</text>
+<path d="M352 264H652" stroke="#d1d9e0" stroke-width="2"/>
+<rect x="668" y="246" width="36" height="36" fill="none" stroke="#59636e" stroke-width="2"/>
+<text x="726" y="270" font-size="18" fill="#c2410c">repayé plus tard</text>
+<rect class="f fw" x="673" y="251" width="26" height="26" fill="#c2410c"/>
+<circle cx="340" cy="264" r="8" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/>
+<circle class="t v" cx="340" cy="264" r="8" fill="#c2410c"/><circle class="t w" cx="340" cy="264" r="8" fill="#c2410c"/>
+</svg>
