@@ -60,7 +60,7 @@ Takt tells you what you can spend. The estimate tells you what the task will pro
 1. **Before**: the AI looks at the files involved, then writes its first guess, in minutes and tokens. It never touches it again. In a Git repository, `une-tache.py commence "name" --qui ME --idee 40` (from the [repository](https://github.com/Abrupt69/lean-dev-and-token/tree/main/atelier)) keeps the log by itself: times, guess, failed tests.
 2. `devis.py LOG --duree 40` corrects it, and gives a range, the usual quality and the confidence.
 3. **After**: note the actual time and how many times the check refused the work. Without the tool, one line per task is enough: `{"nom": "door", "debut": "2026-12-27 05:07", "fin": "2026-12-27 06:40", "idee": 60, "refus": 0}`. Tokens are read with `--transcriptions FOLDER`.
-4. `devis.py LOG --bilan` tells how many tasks ended within the range, and whether the gap is shrinking.
+4. `devis.py LOG --bilan` compares announced with actual: delivered early, on time or late, by how much, and expected cost against actual cost. It also tells whether the corrected guess is off by less than the first one. For cost, note `--idee-tokens` when starting.
 
 | The estimate | Where it comes from |
 |---|---|
@@ -99,7 +99,7 @@ Six families of indicators, as on the shop floor. One figure per line, read once
 |---|---|---|
 | **S**afety | Did the AI do anything risky without approval? | payments, publications, deletions without a yes: zero |
 | **Q**uality | Right first time? | tasks without refusal or rework (`devis.py`) |
-| **D**elivery | Done at the announced time? | tasks finished within the range (`devis.py --bilan`) |
+| **D**elivery | Done at the announced time? | tasks delivered on time, and by how much (`devis.py --bilan`) |
 | **C**ost | How many tokens were useful? | yield, and cost per task that stayed good compared with takt |
 | **E**nvironment | How much energy? | watt-hours per answer, only if they can be measured |
 | **P**eople | Is the team the right size, and the person at ease? | number of agents at once; one question to the person, at each version |

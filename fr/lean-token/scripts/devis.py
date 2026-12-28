@@ -22,6 +22,9 @@ Limites : une pause pendant la tâche compte dans le réel. Un travail d'un genr
 Projet entier : --duree = la somme des idées du chemin critique, pas de toutes les tâches si certaines se font en parallèle.
 --transcriptions DOSSIER (répétable) : remplit « tokens » tout seul depuis les transcriptions de Claude Code, sans toucher au carnet.
 atelier/une-tache.py écrit ce carnet tout seul : début, fin, idée, refus. « prix » sur une ligne : le modèle de cette tâche coûte autre chose.
+--bilan : annoncé contre réel. Annoncé = le probable du « devis », sinon « idee » ; en coût, « idee_tokens » contre « tokens ».
+En avance ou en retard = plus de 10 % d'écart (seuil choisi) ; entre les deux, à l'heure. « À temps » réunit en avance et à l'heure.
+Il rejoue aussi le passé : chaque tâche prévue avec les seules tâches finies avant elle, pour voir si corriger l'idée aide vraiment.
 Lecture seule. Code 0 ; 1 si le coût probable dépasse le takt ; 2 si les données ne permettent pas de répondre."""
 import argparse, json, statistics as st, sys
 from datetime import datetime
@@ -119,12 +122,33 @@ def duree(m):
 def large(b, h): return b <= 0 or h / b > 4        # seuil choisi, pas mesuré : du simple au quadruple, un devis n'aide plus à décider
 
 
+def tenues(P):
+    """P = [(annoncé, réel)]. En avance, à l'heure, en retard, avec l'écart du milieu de chaque côté."""
+    A = [a - r for a, r in P if r < .9 * a]; R = [r - a for a, r in P if r > 1.1 * a]
+    return {"taches": len(P), "a_temps": len(P) - len(R), "en_avance": len(A), "avance": round(st.median(A), 2) if A else None, "en_retard": len(R), "retard": round(st.median(R), 2) if R else None,
+            "annonce": round(sum(a for a, _ in P), 2), "reel": round(sum(r for _, r in P), 2)}
+
+
+def rejoue(T, idee, reel):
+    """[tâches, erreur du milieu de la première idée, erreur de l'idée corrigée] : chacune prévue avec les seules tâches finies avant son début, trois au moins."""
+    D = [d for d in T if d.get(idee) and d.get(reel)]; brut, corrige = [], []
+    for d in D:
+        K = [x[reel] / x[idee] for x in D if x["f"] <= d["d"]][-20:]
+        if len(K) >= 3: brut.append(abs(d[reel] - d[idee])); corrige.append(abs(d[reel] - d[idee] * st.median(K)))
+    return [len(brut), round(st.median(brut), 2), round(st.median(corrige), 2)] if brut else None
+
+
 def bilan(T):
-    """Part des tâches finies dans la fourchette, et écart au devis probable : première moitié contre seconde."""
+    """Annoncé contre réel, en temps et en coût ; puis part des tâches dans la fourchette : première moitié contre seconde."""
+    r = {}
+    for nom, P, k in (("temps", [(d["devis"][1] if d.get("devis") else d["idee"], d["reel"]) for d in T if d.get("devis") or d.get("idee")], ("idee", "reel")),
+                      ("cout", [(d["idee_tokens"], d["tokens"]) for d in T if d.get("idee_tokens") and d.get("tokens") is not None], ("idee_tokens", "tokens"))):
+        if P: r[nom] = tenues(P); r[nom]["rejoue"] = rejoue(T, *k)
+    if not r: stop("aucune tâche finie n'a d'annonce : ni « devis », ni « idee », ni « idee_tokens »")
     D = [d for d in T if d.get("devis")]
-    if not D: stop("aucune tâche finie n'a de « devis »")
+    if not D: return r
     E = [abs(d["reel"] - d["devis"][1]) / d["devis"][1] for d in D]; n = len(D); m = n // 2
-    r = {"taches": n, "dans_la_fourchette": sum(d["devis"][0] <= d["reel"] <= d["devis"][2] for d in D), "ecart_median": round(st.median(E), 3), "trop_larges": sum(large(d["devis"][0], d["devis"][2]) for d in D)}
+    r |= {"taches": n, "dans_la_fourchette": sum(d["devis"][0] <= d["reel"] <= d["devis"][2] for d in D), "ecart_median": round(st.median(E), 3), "trop_larges": sum(large(d["devis"][0], d["devis"][2]) for d in D)}
     if n >= 10: r["avant"], r["apres"] = round(st.median(E[:m]), 3), round(st.median(E[-m:]), 3)
     return r
 
@@ -163,6 +187,14 @@ def main():
     if o.bilan:
         r = bilan(T)
         if o.json: print(json.dumps(r)); return 0
+        M = lambda x: f"{x:.2f} M"
+        for nom, k, dit, avant, apres in (("Délai", "temps", duree, "en avance", "en retard"), ("Coût", "cout", M, "sous le prévu", "au-dessus")):
+            x = r.get(k)
+            if not x: print(f"{nom} : aucune tâche finie avec l'annonce et le réel"); continue
+            print(f"{nom} : {x['a_temps']} tâches sur {x['taches']} " + ("à temps" if k == "temps" else "dans le prévu") + (f" ; {x['en_avance']} {avant}, d'environ {dit(x['avance'])}" if x["en_avance"] else "") + (f" ; {x['en_retard']} {apres}, d'environ {dit(x['retard'])}" if x["en_retard"] else ""))
+            print(f"  annoncé {dit(x['annonce'])} en tout, réel {dit(x['reel'])}")
+            if x["rejoue"]: print(f"  erreur habituelle sur {x['rejoue'][0]} tâches : {dit(x['rejoue'][1])} avec la première idée, {dit(x['rejoue'][2])} une fois corrigée par le passé")
+        if "taches" not in r: return 0
         if r["trop_larges"]: print(f"ATTENTION : {r['trop_larges']} fourchette(s) trop large(s) pour aider à décider, y tomber ne prouve rien")
         print(f"{r['dans_la_fourchette']} tâches sur {r['taches']} finies dans la fourchette annoncée ; écart habituel {r['ecart_median']:.0%}")
         print(f"Première moitié {r['avant']:.0%}, seconde moitié {r['apres']:.0%}" if "avant" in r else "Moins de 10 devis : trop tôt pour dire si la prévision s'améliore")

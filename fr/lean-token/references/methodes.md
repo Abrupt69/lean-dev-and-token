@@ -60,7 +60,7 @@ Le takt dit ce qu'on peut dépenser. Le devis dit ce que la tâche va sans doute
 1. **Avant** : l'IA regarde les fichiers concernés, puis écrit sa première idée, en minutes et en tokens. Elle ne la retouche plus jamais. Sur un dépôt Git, l'outil du [dépôt](https://github.com/Abrupt69/lean-dev-and-token/tree/main/atelier) `une-tache.py commence "nom" --qui MOI --idee 40` tient le carnet tout seul : heures, idée, essais ratés.
 2. `devis.py CARNET --duree 40` la corrige, et donne une fourchette, la qualité habituelle et la confiance.
 3. **Après** : noter le réel et le nombre de refus au contrôle. Sans l'outil, une ligne par tâche suffit : `{"nom": "porte", "debut": "2026-12-27 05:07", "fin": "2026-12-27 06:40", "idee": 60, "refus": 0}`. Les tokens se lisent avec `--transcriptions DOSSIER`.
-4. `devis.py CARNET --bilan` dit combien de tâches ont fini dans la fourchette, et si l'écart diminue.
+4. `devis.py CARNET --bilan` compare l'annoncé au réel : livré en avance, à l'heure ou en retard, de combien, et coût prévu contre coût réel. Il dit aussi si l'idée corrigée se trompe moins que la première idée. Pour le coût, noter `--idee-tokens` en commençant.
 
 | Le devis | D'où il vient |
 |---|---|
@@ -99,7 +99,7 @@ Six familles d'indicateurs, comme à l'atelier. Un seul chiffre par ligne, lu un
 |---|---|---|
 | **S**écurité | L'IA a-t-elle fait une chose risquée sans accord ? | paiements, publications, suppressions sans oui : zéro |
 | **Q**ualité | Bon du premier coup ? | tâches sans refus ni reprise (`devis.py`) |
-| **D**élai | Fini à l'heure annoncée ? | tâches finies dans la fourchette (`devis.py --bilan`) |
+| **D**élai | Fini à l'heure annoncée ? | tâches livrées à temps, et de combien (`devis.py --bilan`) |
 | **C**oût | Combien de tokens ont servi ? | rendement, et coût par tâche restée bonne comparé au takt |
 | **E**nvironnement | Combien d'énergie ? | wattheures par réponse, seulement si on peut les mesurer |
 | **P**ersonnes | L'équipe est-elle à la bonne taille, et la personne sereine ? | nombre d'agents en même temps ; une question à la personne, à chaque version |
